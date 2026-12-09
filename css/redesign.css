@@ -352,17 +352,16 @@ body.in-game[data-navigation="grid"] .toasts{right:calc(var(--game-nav-gutter) +
 .win.page[data-window="retreat"] .action-group .btn:disabled{opacity:.45}
 @media(max-width:480px){.win.page[data-window="retreat"] .action-group{grid-template-columns:1fr}}
 /* Lịch luyện: bỏ khung ngoài và điểm lịch luyện nhỏ xíu */
-.lt-points b{font-size:32px}.lt-points span{font-size:13px}
+.lt-points b{font-size:32px}
 /* Tông môn: phụ đề các mục đọc rõ hơn */
 .hub-zone small,.hub-zone-name+small{font-size:14px;color:#d6d3c6}
 
 /* ===================== GIAO CHIẾN: làm lại giao diện ===================== */
 /* Thanh sinh lực: dày, dễ đọc; địch có vạch giai đoạn; cạn máu thì nhấp nháy */
 .battle-page .battle-vital-head{font-size:13.5px}
-.battle-page .battle-vital-head b{font-size:16px;font-variant-numeric:tabular-nums}
-.battle-page .battle-vital-head b i{font-size:12.5px;opacity:.75}
-.battle-page .battle-vital .meter-bar{height:12px;border-radius:7px;background:#05080ccc;box-shadow:inset 0 0 0 1px #ffffff1a;overflow:hidden;position:relative}
-.battle-page .battle-vital.mini .meter-bar{height:7px}
+.battle-page .battle-vital-head b{font-size:16px}
+.battle-page .battle-vital-head b i{opacity:.75}
+.battle-page .battle-vital .meter-bar{position:relative}
 .battle-page .battle-vital .meter-bar.hp i{background:linear-gradient(180deg,#f0745c,#b83b2b)}
 .battle-page .battle-vital .meter-bar.mp i{background:linear-gradient(180deg,#6fb4f0,#3a76bd)}
 .battle-page .battle-card.foe.boss .battle-vital .meter-bar::after{content:"";position:absolute;inset:0;pointer-events:none;background:
@@ -391,19 +390,14 @@ body.in-game[data-navigation="grid"] .toasts{right:calc(var(--game-nav-gutter) +
 .battle-page .battle-panel.is-lost .battle-stage{filter:saturate(.45) brightness(.75)}
 
 /* Bảng lệnh: thẻ chiêu lớn, hai cột trên điện thoại, đan dược gọn */
-.battle-page .battle-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.battle-page .battle-skill{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:2px 10px;min-height:68px;padding:8px 10px;text-align:left;border:1px solid #ffffff26;border-radius:12px;background:#121a27}
-.battle-page .battle-skill-ico{grid-row:1/4;width:48px;height:48px}
-.battle-page .battle-skill-name{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.battle-page .battle-skill-hint{display:block!important;font-size:12.5px;color:#c9c5b4;white-space:normal;line-height:1.3}
-.battle-page .battle-skill-cost{font-size:12px;color:#e6c164}
-.battle-page .battle-key{display:none}
+.battle-page .battle-skill-name{font-size:15px;line-height:1.25}
+.battle-page .battle-skill-hint{display:block!important;white-space:normal}
 .battle-page .battle-skill.seal:not(.is-off){border-color:#d7664f88}
 .battle-page .battle-skill:not(.is-off):active{transform:scale(.97)}
-.battle-page .battle-tool-list{max-height:150px;overflow:auto}
-.battle-page .battle-tool{padding:8px 10px;gap:10px}
+.battle-page .battle-tool-list{overflow:auto}
+.battle-page .battle-tool{gap:10px}
 .battle-page .battle-tool small{font-size:12px}
-.battle-page .battle-footactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.battle-page .battle-footactions{grid-template-columns:1fr 1fr}
 .battle-page .battle-footactions .auto-kit,.battle-page .battle-footactions .battle-note{grid-column:1/-1}
 .battle-page .battle-footactions .btn{min-height:46px;border-image:none;border:1px solid #ffffff2e;border-radius:12px;background:#1a2231;color:#f4e8c8;font-size:15px;font-weight:700}
 .battle-page .battle-footactions .btn[data-action="guard"]{border-color:#7fd9a099}
@@ -412,12 +406,10 @@ body.in-game[data-navigation="grid"] .toasts{right:calc(var(--game-nav-gutter) +
 .battle-page .battle-log .run-log{font-size:13.5px;line-height:1.6}
 .battle-page .battle-log .run-log li:first-child{color:#fff3d8}
 /* Kết quả */
-.battle-page .battle-verdict{padding:18px;text-align:center}
 .battle-page .battle-verdict b{font:400 30px/1.2 var(--display)}
 .battle-page .battle-verdict.won b{color:#f2d27a}
 .battle-page .battle-verdict.lost b{color:#e0674f}
 @media(max-width:940px){
-  .battle-page .battle-stage{height:min(46dvh,420px);min-height:300px}
   .battle-page .battle-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .battle-page .battle-skill-hint{display:block!important}}
 

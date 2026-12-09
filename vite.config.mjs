@@ -40,8 +40,8 @@ export default defineConfig(({ mode, command }) => {
     throw new Error('VITE_HCAPTCHA_SITEKEY không hợp lệ.');
 
   const build = buildId();
-  const minify = mode !== 'readable';
   const withCsp = html => html.replaceAll(cspSlot, url);
+  const withoutHtmlComments = html => html.replace(/<!--[\s\S]*?-->/g, '');
   return {
     oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
     root,
@@ -53,7 +53,11 @@ export default defineConfig(({ mode, command }) => {
       ])),
       'import.meta.env.VITE_BUILD_ID': JSON.stringify(build)
     },
-    build: { minify, cssMinify: minify, assetsInlineLimit: 0, target: 'es2020' },
+    build: {
+      minify: true, cssMinify: true, sourcemap: false,
+      assetsInlineLimit: 0, target: 'es2020',
+      rolldownOptions: { output: { comments: false } }
+    },
     plugins: [{
       name: 'hu-classic-frontend',
       resolveId(id) {
@@ -70,7 +74,7 @@ export default defineConfig(({ mode, command }) => {
           const page = withCsp(html);
           return command === 'serve'
             ? page.replace("connect-src 'self'", "connect-src 'self' ws://127.0.0.1:* ws://localhost:*")
-            : page;
+            : withoutHtmlComments(page);
         }
       },
       async writeBundle(options) {
@@ -92,8 +96,11 @@ export default defineConfig(({ mode, command }) => {
           }
         }
         copyMedia('media');
-        for (const file of ['css/legal.css', 'client/legal/privacy.html', 'client/legal/release.html'])
-          copy(file);
+        copy('css/legal.css', (await transform(fs.readFileSync(path.join(root, 'css/legal.css'), 'utf8'), {
+          loader: 'css', minify: true, legalComments: 'none', target: 'es2020'
+        })).code);
+        for (const file of ['client/legal/privacy.html', 'client/legal/release.html'])
+          copy(file, withoutHtmlComments(fs.readFileSync(path.join(root, file), 'utf8')));
         copy('robots.txt');
         copy('version.json', JSON.stringify({ build, builtAt: new Date().toISOString() }) + '\n');
         media.packMedia({ root, out });
@@ -104,7 +111,7 @@ export default defineConfig(({ mode, command }) => {
             throw new Error('Invalid classic script path: ' + file);
           const source = fs.readFileSync(file === 'client/assets/packs.js'
             ? path.join(out, file) : path.join(root, file), 'utf8');
-          const code = minify ? (await transform(source, { minify, target: 'es2020' })).code : source;
+          const code = (await transform(source, { minify: true, legalComments: 'none', target: 'es2020' })).code;
           copy(file, code);
         }));
         copy('_headers', withCsp(fs.readFileSync(path.join(root, '_headers'), 'utf8')));

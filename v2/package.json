@@ -1,0 +1,22 @@
+{
+  "name": "hu-gioi",
+  "version": "2.0.0-alpha.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "check": "pnpm typecheck && pnpm test",
+    "web:dev": "pnpm --filter @hu-gioi/web dev",
+    "api:dev": "pnpm --filter @hu-gioi/api dev"
+  },
+  "devDependencies": {
+    "turbo": "2.11.14",
+    "typescript": "5.9.3"
+  }
+}

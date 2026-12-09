@@ -339,7 +339,7 @@ body.in-battle[data-navigation] .battle-page .bp-bar{padding:0}
 
 @media(max-width:760px){
   .lt-body{grid-template-columns:minmax(0,1fr)}
-  .lt-dest{order:-1;position:static;min-height:300px}
+  .lt-dest{order:-1;position:static}
   .lt-zones{max-height:none}
   .lt-points{text-align:left}
   .lt-journey .event-choice{grid-template-columns:1fr}}

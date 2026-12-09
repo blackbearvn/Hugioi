@@ -67,7 +67,6 @@
   border:1px solid transparent;
   border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 / 13px / 8px stretch;
 }
-#game[data-layout="wide"] #status{background:#0a0f1bc4;padding:8px 8px 10px}
 /* Cửa sổ nổi: khung đặc, nền xanh đêm có vân giấy */
 .win{
   border:solid transparent;border-width:22px;border-radius:0;
@@ -85,17 +84,15 @@
 #game[data-layout="wide"] .vital-row .meter>i,
 #game[data-layout="wide"] #status .status-progress .bar>i{height:100%;border-radius:4px;opacity:1;box-shadow:inset 0 1px 0 #fff4}
 #game[data-layout="wide"] .vital-row{padding-bottom:7px}
-#game[data-layout="wide"] .vital-row .vital-label{display:block;margin-bottom:2px;color:#d9cdb0;font-size:12.5px}
+#game[data-layout="wide"] .vital-row .vital-label{display:block;margin-bottom:2px}
 #game[data-layout="wide"] .vital-row .meter small.bar-text,
 #game[data-layout="wide"] #status .status-progress .bar>.bar-text{position:absolute;left:auto;right:0;top:auto;bottom:calc(100% + 3px);display:block;inset:auto 0 calc(100% + 3px) auto;font-size:12px;color:#f3ead4;text-shadow:0 1px 2px #000}
 #game[data-layout="wide"] #status .status-progress .bar{overflow:visible}
-#game[data-layout="wide"] #status .status-progress{padding-bottom:6px}
 #game[data-layout="wide"] #status .status-progress .bar>.bar-text{inset:calc(100% + 2px) 0 auto auto;bottom:auto;color:#cfc6ad}
 #game[data-layout="wide"] #status .status-progress{padding-bottom:20px}
 
 /* Bảng trạng thái có khung nên rộng hơn một chút để tên cảnh giới không xuống dòng */
-#game[data-layout="wide"] #status{width:278px}
-#game[data-layout="wide"] #status .status-title h2{white-space:nowrap;font-size:21px;overflow:hidden;text-overflow:ellipsis}
+#game[data-layout="wide"] #status .status-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 
 /* ===== Màn loading: thanh tiến độ cùng kiểu, lời gợi ý trong khung ===== */
@@ -120,7 +117,7 @@
 .inventory-items .inventory-cell:has(img[data-q="2"]){--slot:url("../media/assets/ui/kit/slot_gold.webp")}
 .inventory-items .inventory-cell:has(img[data-q="3"]){--slot:url("../media/assets/ui/kit/slot_blue.webp")}
 .inventory-items .inventory-cell:hover,.inventory-items .inventory-cell:focus-visible{background:none;filter:brightness(1.22)}
-.inventory-items .inventory-cell.selected{border-image:url("../media/assets/ui/kit/slot_select.webp") 44 fill / 12px / 7px stretch;box-shadow:none;filter:none}
+.inventory-items .inventory-cell.selected{border-image:url("../media/assets/ui/kit/slot_select.webp") 44 fill / 12px / 7px stretch;filter:none}
 .inventory-items .inventory-cell img{width:72%;height:72%}
 .inventory-items .inventory-cell .inv-count{background:#07080bd9;border-radius:2px;right:5px;bottom:4px}
 
@@ -129,7 +126,6 @@
   border:1px solid transparent;border-radius:0;box-shadow:none;background:none;
   border-image:url("../media/assets/ui/kit/slot_base.webp") 44 fill / 14px / 0 stretch}
 .gear-stage .gear-slot:hover,.manual-gear-slot:hover{filter:brightness(1.2)}
-.gear-stage .gear-slot.empty,.manual-gear-slot.empty{color:#b7a574}
 
 /* ===== Công tắc: gạt vàng/xanh đêm của bộ kit ===== */
 .win.page[data-window="settings"] .settings-switch,.settings-switch,input.fox-chatter-toggle{
@@ -168,7 +164,7 @@ input[type=checkbox]:not(.settings-switch):not(.fox-chatter-toggle):checked{back
 .form-grid input.field:focus{outline:0;filter:drop-shadow(0 0 5px #f1c86a99)}
 
 /* Màn tạo nhân vật: bỏ cột giới thiệu bên trái, biểu mẫu nằm giữa trên nền cảnh */
-.welcome-card.create-screen{grid-template-columns:minmax(0,1fr);width:min(760px,100%);margin-inline:auto}
+.welcome-card.create-screen{grid-template-columns:minmax(0,1fr);margin-inline:auto}
 .create-right{border-left:0;border-top:0}
 .create-heading .create-rebirth{margin:6px 0 0;font:400 13px/1.45 var(--font);color:#c9bfa6;text-align:left}
 @media(max-width:760px),(max-height:520px) and (orientation:landscape){.create-heading .create-rebirth{display:none}}

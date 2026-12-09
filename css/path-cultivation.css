@@ -10,7 +10,7 @@
 .cultivation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:3px 0 15px;border-bottom:1px solid #ad986b44}
 .cultivation-heading>div{min-width:0}.cultivation-heading .eyebrow{color:var(--cult-accent);font-size:10px;letter-spacing:.1em}
 .cultivation-heading h3{margin:5px 0 7px;color:var(--cult-accent);font:400 clamp(27px,3.5vw,38px)/1.2 var(--display,var(--serif))}
-.cultivation-heading p{max-width:700px;margin:0;color:var(--dim,#abb3b7);font-size:13px;line-height:1.6}
+.cultivation-heading p{max-width:700px;margin:0;color:var(--dim,#abb3b7);line-height:1.6}
 .cultivation-realm-badge{flex:none;margin-top:7px;padding:6px 12px;border:1px solid #bca16d66;border-radius:3px;color:var(--cult-accent);font-size:12px;white-space:nowrap;background:#b99a5210}
 .cultivation-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:24px;align-items:start;min-width:0}
 .cultivation-scene{min-width:0;overflow:hidden;border:1px solid #a18b5d38;border-radius:5px;
@@ -36,9 +36,8 @@
   color:var(--cult-accent);border-color:var(--cult-accent);box-shadow:0 0 0 3px #b59d6418,0 0 17px color-mix(in srgb,var(--cult-glow) 24%,transparent)}
 .cultivation-node:focus-visible{outline:2px solid var(--cult-accent);outline-offset:4px;border-radius:4px}
 .cultivation-node.is-etched .cultivation-node-glyph{color:var(--cult-accent);background:linear-gradient(145deg,#3a3122f2,#171b20f5)}
-.cultivation-node-label{position:absolute;top:45px;left:50%;transform:translateX(-50%);min-width:64px;max-width:104px;padding:2px 5px;color:#ddd7c9;background:#0e151beb;
-  border-radius:2px;font:600 11px/1.3 var(--font);white-space:nowrap;text-align:center;pointer-events:none}
-.cultivation-node-level{position:absolute;top:64px;left:50%;transform:translateX(-50%);font:500 10px/1.3 var(--font);color:var(--dim,#aab2b5);white-space:nowrap;pointer-events:none}
+.cultivation-node-label{position:absolute;left:50%;transform:translateX(-50%);font:600 11px/1.3 var(--font);white-space:nowrap;text-align:center;pointer-events:none}
+.cultivation-node-level{position:absolute;left:50%;transform:translateX(-50%);font:500 10px/1.3 var(--font);white-space:nowrap;pointer-events:none}
 .cultivation-node.is-selected .cultivation-node-label{color:var(--cult-accent)}
 .cultivation-bone-node .cultivation-node-glyph{width:28px;height:28px;border-radius:50%;font-size:17px;background:#181b18ee}
 .cultivation-bone-node .cultivation-node-label{top:38px;font-size:10.5px}
@@ -46,7 +45,7 @@
 .cultivation-bone-lines{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .cultivation-bone-lines path{fill:none;stroke:#51472b99;stroke-width:.45;stroke-linecap:round;stroke-dasharray:1.2 1.5}
 .cultivation-milestones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:21px 10px 0;padding:0}
-.cultivation-milestones li{position:relative;display:flex;align-items:center;flex-direction:column;gap:7px;min-width:0;color:#858d92;text-align:center;font-size:10.5px;line-height:1.3}
+.cultivation-milestones li{position:relative;display:flex;align-items:center;flex-direction:column;gap:7px;min-width:0;color:#858d92;text-align:center;line-height:1.3}
 .cultivation-milestones li::before{content:"";position:absolute;top:10px;left:-50%;width:100%;border-top:1px solid #a18b5d42}
 .cultivation-milestones li:first-child::before{display:none}
 .cultivation-milestone-mark{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #7b755f80;border-radius:50%;background:#11191e;color:#93998f;font-size:10px}
@@ -62,14 +61,14 @@
 .cultivation-operation-label{margin:0 0 17px;padding:13px 0 14px;border-bottom:1px solid #a18b5d42;color:var(--cult-accent);font:700 15px/1.3 var(--serif)}
 .cultivation-track-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 20px}
 .cultivation-track-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;min-width:0;padding:7px 4px;border:1px solid #58616b70;border-radius:3px;background:#111a20;color:#b3bbbc;font:500 11.5px/1.3 var(--font);cursor:pointer}
-.cultivation-track-picker button small{font-size:10px;color:#8f9ba2}.cultivation-track-picker button.is-active{border-color:#c1ac777a;color:var(--cult-accent);background:#bca16d0e}
+.cultivation-track-picker button small{color:#8f9ba2}.cultivation-track-picker button.is-active{border-color:#c1ac777a;color:var(--cult-accent);background:#bca16d0e}
 .cultivation-detail-heading{display:flex;align-items:center;gap:11px;min-width:0;margin:1px 0 8px}
 .cultivation-detail-glyph{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #a18b5d80;border-radius:3px;background:radial-gradient(circle,#b9a16818,transparent);color:var(--cult-accent);font:500 29px/1 "Noto Serif CJK SC","Noto Serif CJK TC","Songti SC",serif}
 .cultivation-detail-heading>div{min-width:0}.cultivation-detail-kicker{margin:0 0 3px;color:var(--dim,#aab2b5);font-size:10.5px;line-height:1.5}
 .cultivation-detail-heading h4{margin:0;color:#ece0c3;font:700 20px/1.3 var(--serif);overflow-wrap:anywhere}
 .cultivation-level{flex:none;margin-left:auto;color:var(--cult-accent);font:700 20px/1.3 var(--serif);font-variant-numeric:tabular-nums}
 .cultivation-level small{color:#909ba2;font:500 11px var(--font)}
-.cultivation-track-desc{min-height:38px;margin:7px 0 17px;color:#aeb8bb;font-size:12px;line-height:1.6}
+.cultivation-track-desc{min-height:38px;margin:7px 0 17px;color:#aeb8bb;line-height:1.6}
 .cultivation-progress{position:relative;height:5px;border-radius:4px;background:#ffffff12}
 .cultivation-progress>i{display:block;height:100%;border-radius:4px;background:var(--cult-accent);box-shadow:0 0 8px #d8ba6138}
 .cultivation-progress>span{position:absolute;top:-3px;height:11px;border-left:1px solid #e4d6a9}
@@ -77,7 +76,7 @@
 .cultivation-limit b{color:#b9b49c;font-weight:600;font-variant-numeric:tabular-nums}
 .cultivation-effects{display:grid;gap:12px;margin:0 0 18px}
 .cultivation-effects>div{display:grid;grid-template-columns:63px minmax(0,1fr);gap:10px;align-items:baseline}
-.cultivation-effects dt{color:#99a7ad;font-size:11px}.cultivation-effects dd{margin:0;color:#c5d3c2;font:600 12.5px/1.6 var(--font);overflow-wrap:anywhere;text-align:right}
+.cultivation-effects dt{color:#99a7ad}.cultivation-effects dd{margin:0;color:#c5d3c2;font:600 12.5px/1.6 var(--font);overflow-wrap:anywhere;text-align:right}
 .cultivation-effects>div:last-child dd{color:var(--cult-accent)}
 .cultivation-upgrade{display:grid;gap:12px;padding-top:14px;border-top:1px solid #a18b5d42}
 .cultivation-cost{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a8b3b7;font-size:12px}

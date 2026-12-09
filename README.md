@@ -43,8 +43,8 @@ Mở địa chỉ Vite in ra trong terminal. Một số tính năng trực tuy�
 | `npm run check` | Kiểm tra dữ liệu, nguồn, asset và kiểu TypeScript |
 | `npm test` | Chạy các kiểm thử Node trong `tests/` |
 | `npm run typecheck` | Kiểm tra TypeScript của client và engine |
-| `npm run build` | Build frontend ở chế độ dễ đọc vào `dist/` |
-| `npm run build:min` | Build tối ưu và kiểm tra kích thước CSS |
+| `npm run build` | Build tối ưu vào `dist/`, kiểm tra CSS và loại comment/source map khỏi HTML/JS/CSS phát hành |
+| `npm run build:min` | Tương đương `npm run build` |
 | `npm run preview` | Chạy thử bản build bằng Vite |
 | `npm run build:edge` | Đóng gói API cho Supabase Edge |
 | `npm run check:schema` | Kiểm tra schema dữ liệu |

@@ -2,8 +2,7 @@
  * Hộp thoại chung, cửa sổ chi tiết vật phẩm, Pháp bảo, Công pháp và tooltip dùng cùng một kiểu với trang Nhân vật:
  * nền mực, một đường đồng cổ ở mép trên, tiêu đề bút lông, chỉ số là dòng có đường chấm, không ô lồng ô.
  * Dẫn truyện và nguồn gốc vật phẩm không còn ở đây, sẽ nằm trong wiki riêng. Nạp sau mọi tệp khác. */
-.game-modal{--pu-rule:#2c363d;--pu-paper:#ebe2cd;--pu-dim:#a5a99f;--pu-bronze:#c9a24e;--pu-cinnabar:#d0553d;--pu-jade:#62b49d;
-  border:0;border-top:2px solid var(--pu-bronze);border-radius:2px;background:#0c1013f5;box-shadow:0 24px 64px #000d;padding:30px 26px 24px}
+.game-modal{--pu-rule:#2c363d;--pu-paper:#ebe2cd;--pu-dim:#a5a99f;--pu-bronze:#c9a24e;--pu-cinnabar:#d0553d;--pu-jade:#62b49d;border-top:2px solid var(--pu-bronze)}
 .game-modal[data-type]{box-shadow:0 24px 64px #000d}
 .game-modal[data-type="success"]{border-top-color:var(--pu-jade)}
 .game-modal[data-type="danger"]{border-top-color:var(--pu-cinnabar)}

@@ -28,9 +28,9 @@
 #stage{--deck-h:0px}
 
 /* Nút đột phá đại cảnh giới: chỉ hiện khi đã viên mãn và đủ tu vi */
-.peak-cta{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:14px;border:1px solid #f2d679;
-  background:linear-gradient(180deg,#6b4f12,#3a2a08);color:#fff2c2;font:900 17px/1.2 var(--serif);letter-spacing:.04em;
-  box-shadow:0 0 0 1px #0008,0 0 26px #f2c95a66,inset 0 1px 0 #ffe9a655;animation:peakPulse 1.5s ease-in-out infinite}
+.peak-cta{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border:1px solid #f2d679;
+  background:linear-gradient(180deg,#6b4f12,#3a2a08);color:#fff2c2;font:900 17px/1.2 var(--serif);
+  box-shadow:0 0 0 1px #0008,0 0 26px #f2c95a66,inset 0 1px 0 #ffe9a655}
 .peak-cta small{font:700 12px var(--font);letter-spacing:.02em;color:#e8d7a0}
 .peak-cta:hover{filter:brightness(1.12)}
 .peak-cta[hidden]{display:none}
@@ -40,7 +40,7 @@
 
 /* Hero luôn nằm phía trên cụm điều khiển */
 #stage .hero-wrap{bottom:calc(var(--deck-h) + 84px);--hero-unit:clamp(120px,19vmin,185px)}
-#game[data-layout="portrait"] #stage .hero-wrap{bottom:calc(var(--deck-h) + 62px);--hero-unit:clamp(100px,20vmin,140px)}
+#game[data-layout="portrait"] #stage .hero-wrap{--hero-unit:clamp(100px,20vmin,140px)}
 #game[data-stage="combat"] .hero-wrap{bottom:calc(var(--deck-h) + 60px)}
 #stage .enemy-wrap{bottom:calc(var(--deck-h) + 68px)}
 #game[data-layout="portrait"] #stage .enemy-wrap{bottom:calc(var(--deck-h) + 58px)}
@@ -68,13 +68,10 @@
 
 /* ===== THANH TAB DƯỚI / MENU ===== */
 #menu .badge.dot{min-width:9px;width:9px;height:9px;padding:0;top:4px;right:calc(50% - 22px);background:#ff5a3c;box-shadow:0 0 8px #ff5a3c;font-size:0;border:1px solid #242b3b;animation:pulse 1.4s ease-in-out infinite}
-#game[data-layout="portrait"] #menu{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#14171e,#0c0e13);border-color:#46526e;box-shadow:0 -8px 22px #000a;border-radius:14px}
-#game[data-layout="portrait"] #menu button{border:0;border-radius:10px;background:transparent;color:#c0c3c9}
-#game[data-layout="portrait"] #menu button.on{background:linear-gradient(180deg,#191e2a99,transparent 90%);color:var(--gold)}
-#game[data-layout="portrait"] #menu button.on::before{content:"";position:absolute;top:-4px;left:20%;right:20%;height:3px;border-radius:0 0 4px 4px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#game[data-layout="portrait"] #menu{border-color:#46526e}
+#game[data-layout="portrait"] #menu button.on::before{content:"";position:absolute}
 #game[data-layout="portrait"] #menu button.on img{transform:translateY(-2px) scale(1.1);transition:transform .15s}
 #game[data-layout="portrait"] #menu button .hu-game-icon{width:27px;height:27px}
-#game:not([data-layout="portrait"]) #menu button.on{box-shadow:0 0 16px #e6c16433}
 
 /* ===== MOBILE: gọn thanh trạng thái, ưu tiên sân khấu ===== */
 #game:not([data-layout="wide"]) .status-talents,
@@ -96,25 +93,23 @@
 #game.page-open #stage,#game.page-open #logPanel,#game.page-open #status,#game.page-open #menu{visibility:hidden}
 .win.page{position:fixed;inset:0;left:0!important;top:0!important;width:auto!important;height:auto!important;max-width:none;
   border:0;border-radius:0;box-shadow:none;min-width:0;min-height:0;animation:pageIn .18s ease-out;
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-  background:linear-gradient(160deg,#13151c,#0b0d12)}
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}}
 .win.page.top{border:0;box-shadow:none}
 /* position + z-index: backdrop-filter biến header thành stacking context; nếu không nâng z-index
    thì dropdown điều hướng bên trong bị kẹt dưới các nút (.btn position:relative) của nội dung. */
-.win.page>header{position:relative;z-index:30;cursor:default;touch-action:auto;padding:8px clamp(10px,2vw,22px);gap:12px;justify-content:flex-start;background:linear-gradient(180deg,#161a22f2,#101218d9);backdrop-filter:blur(6px);border-bottom:1px solid #39435b}
+.win.page>header{position:relative;z-index:30;cursor:default;touch-action:auto;padding:8px clamp(10px,2vw,22px);gap:12px;justify-content:flex-start;backdrop-filter:blur(6px);border-bottom:1px solid #39435b}
 .win.page>.win-body{position:relative;z-index:0}
-.win.page>header>b{flex:0 1 auto;font-size:18px}
+.win.page>header>b{font-size:18px}
 .win.page>header .win-close{display:none}
 .page-back{display:inline-flex;align-items:center;gap:5px;padding:8px 14px 8px 10px;border-radius:10px;border:1px solid #505e7e;background:#141820;color:#ece4d6;font:750 14px var(--font);white-space:nowrap}
 .page-back:hover{border-color:var(--gold);color:var(--gold)}
 .page-nav{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0}
 .page-nav-menu{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .page-nav-menu::-webkit-scrollbar{display:none}
-.page-nav button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;border:1px solid #3c465e;background:#12141bcc;color:#c0c3c9;font:650 13.5px var(--font);white-space:nowrap}
+.page-nav button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;border:1px solid #3c465e;font:650 13.5px var(--font);white-space:nowrap}
 .page-nav button .hu-game-icon{width:22px;height:22px}
 .page-nav button:hover{color:var(--gold);border-color:#485573}
-.page-nav button.on{color:var(--gold);border-color:var(--gold);background:#191e2a99}
 .page-nav .page-nav-toggle{display:none}
 .win.page .win-body{padding:16px clamp(12px,3vw,40px) 28px}
 .win.page .win-body>*{max-width:1280px;margin-left:auto;margin-right:auto}

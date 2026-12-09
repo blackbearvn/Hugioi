@@ -31,3 +31,4 @@ assert.match(fs.readFileSync(path.join(dist, '_headers'), 'utf8'),
   /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
 console.log('CSS release: ' + sourceSheets.length + ' → ' + builtSheets.length +
   ' request, ' + content.length + ' bytes trước nén HTTP.');
+require('./check-client-bundle.cjs');

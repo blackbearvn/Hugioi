@@ -31,9 +31,9 @@
 .spell-vfx .sword-flight.finisher .hilt { left: 14px; top: 10px; width: 30px; height: 8px; }
 .spell-vfx .sword-flight.finisher .tail { width: 250px; left: -205px; top: 10px; height: 8px; }
 .spell-vfx .vfx-slash { width: 180px; height: 60px; border-top: 3px solid #fff5d6; border-radius: 50%; filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 15px currentColor); }
-.spell-vfx .fireball { width: 76px; height: 76px; background: radial-gradient(ellipse at 60% 50%,#fff7d2 0 9%,#ffdf6c 15%,currentColor 32%,transparent 68%); filter: drop-shadow(0 0 8px currentColor); }
-.spell-vfx .fireball::before { position: absolute; right: 40px; top: 18px; width: 180px; height: 40px; background: linear-gradient(90deg,transparent,currentColor,#fff4bd); clip-path: polygon(0 35%,40% 10%,22% 37%,77% 0,65% 30%,100% 24%,100% 80%,60% 70%,35% 100%,50% 67%,10% 76%); content: ''; opacity: .7; }
-.spell-vfx .fire-petal { width: 45px; height: 115px; transform-origin: 50% 100%; border-radius: 100% 0 100% 0; background: radial-gradient(ellipse at 85% 75%,#fff0c6,currentColor 32%,color-mix(in srgb,currentColor 30%,transparent) 60%,transparent 85%); border-right: 1px solid color-mix(in srgb,currentColor 80%,white); mix-blend-mode: screen; }
+.spell-vfx .fireball { width: 76px; height: 76px; background: radial-gradient(ellipse at 60% 50%,#fff7d2 0 9%,#ffdf6c 15%,currentColor 32%,transparent 68%); }
+.spell-vfx .fireball::before { position: absolute; right: 40px; content: ''; }
+.spell-vfx .fire-petal { border-radius: 100% 0 100% 0; mix-blend-mode: screen; }
 .spell-vfx .fire-tongue { width: 23px; height: 75px; border-radius: 80% 5% 65% 30%; background: linear-gradient(0deg,transparent,currentColor 40%,#ffe6a0 85%,transparent); filter: blur(.6px); }
 .spell-vfx .fire-smoke { width: 130px; height: 90px; background: radial-gradient(ellipse,color-mix(in srgb,currentColor 20%,#25181a),transparent 66%); border-radius: 50%; filter: blur(5px); }
 .spell-vfx .storm-cloud { width: 330px; height: 110px; background: radial-gradient(ellipse at 25% 60%,#46597755,transparent 45%),radial-gradient(ellipse at 56% 55%,#7c8ba955,transparent 40%),radial-gradient(ellipse at 80% 50%,#425d7955,transparent 40%); filter: blur(5px); }
@@ -56,7 +56,7 @@
 .spell-vfx .vfx-curve-trails path {fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:.22 1.2;stroke-dashoffset:.25}
 .spell-vfx .vfx-curve-trails .curve-core {stroke-width:1.2;filter:drop-shadow(0 0 4px currentColor)}
 .spell-vfx .vfx-curve-trails .curve-aura {stroke-width:5;filter:blur(3px);opacity:.25}
-.spell-vfx .fireball::before {border-radius:50%;clip-path:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 25%,transparent) 25%,currentColor 78%,#fff0bf);mask-image:radial-gradient(ellipse at 88% 50%,#000 5%,#0009 30%,transparent 70%);height:55px;top:11px;filter:blur(2px)}
+.spell-vfx .fireball::before {border-radius:50%;clip-path:none;top:11px}
 .spell-vfx .fire-petal {width:34px;height:89px;transform-origin:50% 50%;background:linear-gradient(135deg,#fff5c9 0%,#ffd16e 28%,currentColor 58%,color-mix(in srgb,currentColor 10%,transparent) 93%);border-right:1px solid #ffe5a6a6;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 65%,transparent))}
 .spell-vfx .fireball { border-radius: 50%; background: radial-gradient(circle,#fffbd9 0 8%,#ffdd7a 19%,currentColor 35%,color-mix(in srgb,currentColor 50%,transparent) 45%,transparent 67%); filter: drop-shadow(0 0 9px currentColor); }
 .spell-vfx .fireball::before { inset: 9%; width: auto; height: auto; border: 1px solid #ffdf9388; background: none; mask-image: none; filter: none; opacity: .7; }
