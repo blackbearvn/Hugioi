@@ -17,7 +17,7 @@ import UI from './core.js';
   nav.className = 'cs-nav';
   nav.innerHTML = '<button type="button" class="cs-back" aria-label="Trang trước">‹ Trước</button>' +
     '<ol class="cs-dots" aria-label="Tiến độ tạo đạo thân">' + TITLES.map((t, i) => i < FIRST ? '' : '<li data-dot="' + i + '"><button type="button" aria-label="' + t + '"></button></li>').join('') + '</ol>' +
-    '<button type="button" class="cs-next">Tiếp ›</button>';
+    '<button type="button" class="cs-next">Bước sau ›</button>';
   form.appendChild(nav);
   const back = nav.querySelector('.cs-back'), next = nav.querySelector('.cs-next');
   const steps = [...form.querySelectorAll('.cs-step')];
@@ -34,7 +34,7 @@ import UI from './core.js';
     nav.querySelectorAll('[data-dot]').forEach(li => li.classList.toggle('on', +li.dataset.dot === cur));
     back.hidden = cur === FIRST;
     next.hidden = cur === LAST;
-    next.textContent = 'Tiếp ›';
+    next.textContent = 'Bước sau ›';
     steps[cur - 1]?.scrollTo?.(0, 0);
   }
   function go(n, force) {
