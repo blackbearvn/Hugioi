@@ -213,6 +213,11 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         if (!event.repeat) UI.safe(() => next());
       }
     }
+    else if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat &&
+      !event.target.closest?.('input, textarea, select')) {
+      const pick = [...panel.querySelectorAll('.hu-dialogue-choices:not([hidden]) [data-dialogue="answer"]:not(:disabled)')][Number(event.key) - 1];
+      if (pick) { event.preventDefault(); event.stopImmediatePropagation(); pick.click(); }
+    }
     if (event.key !== 'Tab') return;
     const buttons = [...panel.querySelectorAll('button:not(:disabled)')];
     if (!buttons.length) return;
@@ -405,6 +410,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     }
     else if ((event.key === ' ' || event.key === 'Enter') && scene && scene.index < scene.lines.length &&
       !event.target.closest?.('button')) { event.preventDefault(); if (!event.repeat) sceneNext(); }
+    else if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat) {
+      const pick = [...scenePanel.querySelectorAll('.hu-scene-choices:not([hidden]) .hu-scene-choice:not(:disabled)')][Number(event.key) - 1];
+      if (pick) { event.preventDefault(); event.stopImmediatePropagation(); pick.click(); }
+    }
   }, true);
 
   document.addEventListener('visibilitychange', () => {
