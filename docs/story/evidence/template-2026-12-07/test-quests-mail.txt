@@ -1,0 +1,14 @@
+✔ mỗi ngày có danh sách nhiệm vụ do máy chủ chọn (201.389415ms)
+✔ nhiệm vụ chưa đủ tiến độ thì không nhận thưởng được (152.246945ms)
+✔ làm đủ tiến độ rồi nhận thưởng đúng một lần (47.525687ms)
+✔ nhiệm vụ hành trình: chưa đủ tiến độ thì không nhận (21.27778ms)
+✔ điểm danh được một lần mỗi ngày (25.22176ms)
+✔ hộp thư có thư chào mừng (16.87131ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.449246

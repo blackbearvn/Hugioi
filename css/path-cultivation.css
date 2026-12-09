@@ -1,0 +1,119 @@
+/* HƯ GIỚI · CẢNH BỒI DƯỠNG BẢN MỆNH */
+.path-cultivation{
+  --cult-accent:var(--bronze,#c8a76c);--cult-glow:#b79556;--cult-ink:#10161b;
+  display:grid;gap:16px;min-width:0;margin:0 0 18px;color:var(--text,#ece6d9)
+}
+.path-cultivation[data-cultivation="fire"]{--cult-accent:#edb07c;--cult-glow:#d27643}
+.path-cultivation[data-cultivation="sword"]{--cult-accent:#b8cedb;--cult-glow:#739db8}
+.path-cultivation[data-cultivation="seal"]{--cult-accent:#e2c58c;--cult-glow:#c29b55}
+.path-cultivation[data-cultivation="bone"]{--cult-accent:#f0d88c;--cult-glow:#cfaf50}
+.cultivation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:3px 0 15px;border-bottom:1px solid #ad986b44}
+.cultivation-heading>div{min-width:0}.cultivation-heading .eyebrow{color:var(--cult-accent);font-size:10px;letter-spacing:.1em}
+.cultivation-heading h3{margin:5px 0 7px;color:var(--cult-accent);font:400 clamp(27px,3.5vw,38px)/1.2 var(--display,var(--serif))}
+.cultivation-heading p{max-width:700px;margin:0;color:var(--dim,#abb3b7);font-size:13px;line-height:1.6}
+.cultivation-realm-badge{flex:none;margin-top:7px;padding:6px 12px;border:1px solid #bca16d66;border-radius:3px;color:var(--cult-accent);font-size:12px;white-space:nowrap;background:#b99a5210}
+.cultivation-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:24px;align-items:start;min-width:0}
+.cultivation-scene{min-width:0;overflow:hidden;border:1px solid #a18b5d38;border-radius:5px;
+  background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--cult-glow) 11%,transparent),transparent 64%),linear-gradient(180deg,#10191dc2,#0b1116d9)}
+.cultivation-scene-caption{display:flex;justify-content:space-between;gap:8px;padding:13px 16px 0;color:var(--dim,#aab2b5);font-size:11px;line-height:1.4}
+.cultivation-scene-caption>span:first-child{color:var(--cult-accent)}
+.cultivation-visual{position:relative;isolation:isolate;aspect-ratio:1.08;width:min(100%,460px);margin:0 auto;contain:layout}
+.cultivation-art-image{position:absolute;z-index:1;inset:4% 12% 11%;width:76%;height:85%;object-fit:contain;object-position:center;pointer-events:none;filter:drop-shadow(0 8px 20px #0009)}
+.path-cultivation[data-cultivation="fire"] .cultivation-art-image{inset:3% 10% 10%;width:80%;height:87%;filter:drop-shadow(0 0 24px #db803229)}
+.path-cultivation[data-cultivation="sword"] .cultivation-art-image{inset:2% 12% 8%;width:76%;height:90%}
+.path-cultivation[data-cultivation="bone"] .cultivation-art-image{inset:4% 7% 8%;width:86%;height:88%;filter:drop-shadow(0 0 18px #d7ae3022)}
+.cultivation-art-aura{position:absolute;z-index:0;inset:20%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cult-glow) 16%,transparent),transparent 70%);pointer-events:none}
+.cultivation-orbit{position:absolute;z-index:0;border:1px solid color-mix(in srgb,var(--cult-accent) 18%,transparent);border-radius:50%;pointer-events:none}
+.cultivation-orbit-outer{inset:15%;box-shadow:0 0 0 8px #b59d6410,0 0 0 9px #b59d6415}
+.cultivation-orbit-inner{inset:24%;border-style:dashed;opacity:.55}
+.path-cultivation[data-cultivation="bone"] .cultivation-orbit-outer{inset:12% 8% 5%;border-color:#d5bb5c22}
+.path-cultivation[data-cultivation="bone"] .cultivation-orbit-inner{display:none}
+.cultivation-node{--node-x:50%;--node-y:50%;position:absolute;z-index:4;left:var(--node-x);top:var(--node-y);transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:48px;min-width:48px;height:48px;min-height:48px;margin:0;padding:0;overflow:visible;border:0;background:transparent;color:#d0c8b8;cursor:pointer;touch-action:manipulation}
+.cultivation-node-glyph{display:grid;place-items:center;width:36px;height:36px;border:1px solid #9f8e6680;border-radius:4px;
+  background:linear-gradient(145deg,#1b242bef,#0a1016f5);color:#d2c7ac;font:500 23px/1 "Noto Serif CJK SC","Noto Serif CJK TC","Songti SC",serif;box-shadow:0 3px 10px #0008;transition:color .15s,border-color .15s,box-shadow .15s}
+.cultivation-node:hover .cultivation-node-glyph,.cultivation-node:focus-visible .cultivation-node-glyph,.cultivation-node.is-selected .cultivation-node-glyph{
+  color:var(--cult-accent);border-color:var(--cult-accent);box-shadow:0 0 0 3px #b59d6418,0 0 17px color-mix(in srgb,var(--cult-glow) 24%,transparent)}
+.cultivation-node:focus-visible{outline:2px solid var(--cult-accent);outline-offset:4px;border-radius:4px}
+.cultivation-node.is-etched .cultivation-node-glyph{color:var(--cult-accent);background:linear-gradient(145deg,#3a3122f2,#171b20f5)}
+.cultivation-node-label{position:absolute;top:45px;left:50%;transform:translateX(-50%);min-width:64px;max-width:104px;padding:2px 5px;color:#ddd7c9;background:#0e151beb;
+  border-radius:2px;font:600 11px/1.3 var(--font);white-space:nowrap;text-align:center;pointer-events:none}
+.cultivation-node-level{position:absolute;top:64px;left:50%;transform:translateX(-50%);font:500 10px/1.3 var(--font);color:var(--dim,#aab2b5);white-space:nowrap;pointer-events:none}
+.cultivation-node.is-selected .cultivation-node-label{color:var(--cult-accent)}
+.cultivation-bone-node .cultivation-node-glyph{width:28px;height:28px;border-radius:50%;font-size:17px;background:#181b18ee}
+.cultivation-bone-node .cultivation-node-label{top:38px;font-size:10.5px}
+.cultivation-bone-node .cultivation-node-level{top:55px}
+.cultivation-bone-lines{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cultivation-bone-lines path{fill:none;stroke:#51472b99;stroke-width:.45;stroke-linecap:round;stroke-dasharray:1.2 1.5}
+.cultivation-milestones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:21px 10px 0;padding:0}
+.cultivation-milestones li{position:relative;display:flex;align-items:center;flex-direction:column;gap:7px;min-width:0;color:#858d92;text-align:center;font-size:10.5px;line-height:1.3}
+.cultivation-milestones li::before{content:"";position:absolute;top:10px;left:-50%;width:100%;border-top:1px solid #a18b5d42}
+.cultivation-milestones li:first-child::before{display:none}
+.cultivation-milestone-mark{position:relative;z-index:1;display:grid;place-items:center;width:22px;height:22px;border:1px solid #7b755f80;border-radius:50%;background:#11191e;color:#93998f;font-size:10px}
+.cultivation-milestones li.is-unlocked{color:#c2bda9}.cultivation-milestones li.is-unlocked .cultivation-milestone-mark{color:var(--cult-accent);border-color:#ad986b80}
+.cultivation-milestones li.is-current{color:var(--cult-accent);font-weight:700}.cultivation-milestones li.is-current .cultivation-milestone-mark{color:#0d1519;border-color:var(--cult-accent);background:var(--cult-accent);box-shadow:0 0 12px #d6bc5b26}
+.cultivation-scene-hint{max-width:440px;margin:15px auto 0;padding:0 18px 16px;text-align:center;font-size:11.5px;line-height:1.5;color:var(--dim,#aab2b5)}
+.cultivation-detail{display:flex;flex-direction:column;gap:0;min-width:0;padding:0 0 0 22px;border-left:1px solid #a18b5d42}
+.cultivation-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 17px;padding:0 0 12px;border-bottom:1px solid #a18b5d42}
+.cultivation-modes button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px;border:1px solid #53606b80;border-radius:3px;background:#101820;color:var(--dim,#acb5ba);font:600 12px/1.3 var(--font);cursor:pointer}
+.cultivation-modes button .hu-game-icon{width:19px;height:19px;flex:none}
+.cultivation-modes button.is-active{border-color:var(--cult-accent);color:var(--cult-accent);background:#bca16d12}
+.cultivation-modes button:focus-visible,.cultivation-track-picker button:focus-visible{outline:2px solid var(--cult-accent);outline-offset:2px}
+.cultivation-operation-label{margin:0 0 17px;padding:13px 0 14px;border-bottom:1px solid #a18b5d42;color:var(--cult-accent);font:700 15px/1.3 var(--serif)}
+.cultivation-track-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 20px}
+.cultivation-track-picker button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;min-width:0;padding:7px 4px;border:1px solid #58616b70;border-radius:3px;background:#111a20;color:#b3bbbc;font:500 11.5px/1.3 var(--font);cursor:pointer}
+.cultivation-track-picker button small{font-size:10px;color:#8f9ba2}.cultivation-track-picker button.is-active{border-color:#c1ac777a;color:var(--cult-accent);background:#bca16d0e}
+.cultivation-detail-heading{display:flex;align-items:center;gap:11px;min-width:0;margin:1px 0 8px}
+.cultivation-detail-glyph{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #a18b5d80;border-radius:3px;background:radial-gradient(circle,#b9a16818,transparent);color:var(--cult-accent);font:500 29px/1 "Noto Serif CJK SC","Noto Serif CJK TC","Songti SC",serif}
+.cultivation-detail-heading>div{min-width:0}.cultivation-detail-kicker{margin:0 0 3px;color:var(--dim,#aab2b5);font-size:10.5px;line-height:1.5}
+.cultivation-detail-heading h4{margin:0;color:#ece0c3;font:700 20px/1.3 var(--serif);overflow-wrap:anywhere}
+.cultivation-level{flex:none;margin-left:auto;color:var(--cult-accent);font:700 20px/1.3 var(--serif);font-variant-numeric:tabular-nums}
+.cultivation-level small{color:#909ba2;font:500 11px var(--font)}
+.cultivation-track-desc{min-height:38px;margin:7px 0 17px;color:#aeb8bb;font-size:12px;line-height:1.6}
+.cultivation-progress{position:relative;height:5px;border-radius:4px;background:#ffffff12}
+.cultivation-progress>i{display:block;height:100%;border-radius:4px;background:var(--cult-accent);box-shadow:0 0 8px #d8ba6138}
+.cultivation-progress>span{position:absolute;top:-3px;height:11px;border-left:1px solid #e4d6a9}
+.cultivation-limit{display:flex;justify-content:space-between;gap:8px;margin:8px 0 18px;color:#8f9ba2;font-size:10.5px}
+.cultivation-limit b{color:#b9b49c;font-weight:600;font-variant-numeric:tabular-nums}
+.cultivation-effects{display:grid;gap:12px;margin:0 0 18px}
+.cultivation-effects>div{display:grid;grid-template-columns:63px minmax(0,1fr);gap:10px;align-items:baseline}
+.cultivation-effects dt{color:#99a7ad;font-size:11px}.cultivation-effects dd{margin:0;color:#c5d3c2;font:600 12.5px/1.6 var(--font);overflow-wrap:anywhere;text-align:right}
+.cultivation-effects>div:last-child dd{color:var(--cult-accent)}
+.cultivation-upgrade{display:grid;gap:12px;padding-top:14px;border-top:1px solid #a18b5d42}
+.cultivation-cost{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a8b3b7;font-size:12px}
+.cultivation-cost>b{min-width:0;color:var(--cult-accent);font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.cultivation-cost .coin{width:1.25em;height:1.25em}
+.cultivation-upgrade>.btn{width:100%;min-height:46px;font-size:13px}
+.cultivation-upgrade>.btn:disabled{opacity:.5}
+.cultivation-block{margin:10px 0 0;color:#e1b493;font-size:11.5px;line-height:1.55}
+.cultivation-detail-note{margin:15px 0 0;padding-top:12px;border-top:1px solid #a18b5d30;color:#8e9ba3;font-size:11px;line-height:1.6}
+.root-reference{margin:0 0 16px;border:1px solid #424b5d;border-radius:4px;background:#11151c}
+.root-reference>summary{padding:13px 15px;color:#d9c89e;font-weight:700;cursor:pointer;list-style-position:inside}
+.root-reference[open]>summary{border-bottom:1px solid #ffffff13}
+.root-reference>.screen-grid,.root-reference>.root-section-title,.root-reference>.adventure-grid{margin:12px}
+@media(min-width:1200px){
+  .cultivation-layout{grid-template-columns:minmax(420px,1.3fr) minmax(320px,.8fr);gap:32px}
+  .cultivation-detail{padding-left:30px;padding-top:3px}
+}
+@media(max-width:780px){
+  .cultivation-layout{grid-template-columns:minmax(0,1fr);gap:19px}
+  .cultivation-visual{width:min(100%,390px)}
+  .cultivation-detail{padding:0;border-left:0}
+  .cultivation-track-desc{min-height:0}
+  .cultivation-scene-caption{padding:12px 12px 0}
+  .cultivation-heading{gap:9px;padding-bottom:12px}
+  .cultivation-heading h3{font-size:30px}
+  .cultivation-heading p{font-size:12px}
+  .cultivation-realm-badge{padding:5px 8px;font-size:10.5px}
+  .cultivation-scene-hint{font-size:11px}
+  .cultivation-modes{margin-bottom:13px}
+}
+@media(max-width:390px){
+  .cultivation-node-glyph{width:32px;height:32px;font-size:21px}
+  .cultivation-node-label{font-size:10.5px}
+  .cultivation-bone-node .cultivation-node-label{font-size:10px;min-width:58px;padding-inline:3px}
+  .cultivation-milestones{margin-inline:5px}
+  .cultivation-milestones li{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.cultivation-node-glyph{transition:none}}
+body.device-reduced-motion .cultivation-node-glyph{transition:none}

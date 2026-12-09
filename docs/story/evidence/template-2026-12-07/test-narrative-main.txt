@@ -1,0 +1,15 @@
+✔ canon Tiêu Ngọc có đủ chặng tới hồi sinh, khóa chuẩn tách khỏi khóa save cũ (19.571366ms)
+✔ thua Diệp Lăng vẫn tới kết thúc và mở tai họa, không sửa HP hoặc bắt chờ (8.580535ms)
+✔ Tâm Ma phân loại bằng trạng thái trước lựa chọn, sơ tâm kiên định luôn có lối cứu (2.919807ms)
+✔ số liệu truyện có mặc định cho save cũ, kẹp đúng và không tạo lại thưởng (1.185794ms)
+✔ save nhiều tuyến vẫn giữ cờ hồi sinh cuối truyện và cờ nhị phân đúng miền (1.524849ms)
+✔ ân tông chủ 60 là ngưỡng cứu viện; đường thiện ý thực sự đạt được ngưỡng ấy (7.616185ms)
+✔ xem lại chọn được nhánh khác, không sửa save, nhật ký hoặc linh thạch (5.931922ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.048698

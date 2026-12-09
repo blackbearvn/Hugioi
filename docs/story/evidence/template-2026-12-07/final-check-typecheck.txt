@@ -1,0 +1,4 @@
+
+> hu-gioi@0.2.0 typecheck
+> tsc --noEmit && tsc -p tsconfig.engine.json
+

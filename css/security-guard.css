@@ -1,0 +1,14 @@
+/* Màn khóa răn đe phía client; không thay thế kiểm tra phía máy chủ. */
+.security-lock{width:min(100% - 32px,560px);margin:auto;padding:clamp(28px,6vw,56px) clamp(22px,7vw,64px);border:1px solid #80683e;border-radius:20px;color:#f1e7d1;background:radial-gradient(circle at 50% 0,#392f1d 0,#151515 46%,#0d0e0f 100%);box-shadow:0 24px 90px #000c,0 0 0 1px #e3bb6430;isolation:isolate;text-align:center;font-family:var(--font,system-ui,sans-serif)}
+.security-lock::backdrop{background:#060708e8;backdrop-filter:blur(7px)}
+.security-lock__seal{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 17px;border:1px solid #c9a24e80;border-radius:50%;color:#e8c77d;font:31px/1 var(--serif,Georgia,serif);box-shadow:inset 0 0 22px #c9a24e15,0 0 24px #c9a24e16}
+.security-lock__eyebrow{margin:0 0 12px;color:#c9a24e;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.security-lock h1{margin:0;color:#f7edda;font:clamp(27px,5vw,39px)/1.14 var(--serif,Georgia,serif);text-wrap:balance}
+.security-lock__text{max-width:430px;margin:20px auto 0;color:#d1c8b5;font-size:15px;line-height:1.65}
+.security-lock__steps{max-width:370px;margin:21px auto 0;padding:0 0 0 24px;color:#eee3cf;text-align:left;font-size:14px;line-height:1.8}
+.security-lock__steps li{padding-left:5px}
+.security-lock__reload{width:100%;min-height:48px;margin-top:28px;padding:12px 18px;border:1px solid #e1b967;background:linear-gradient(180deg,#cfab5e,#9d7736);border-radius:10px;color:#1c1710;font-weight:800;box-shadow:0 7px 20px #0007;transition:filter .2s,transform .2s}
+.security-lock__reload:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.security-lock__reload:focus-visible{outline:2px solid #fff1b4;outline-offset:3px}
+@media (max-width:560px){.security-lock{width:min(100% - 22px,560px);padding:30px 22px}.security-lock h1{font-size:29px}.security-lock__text{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.security-lock__reload{transition:none}}

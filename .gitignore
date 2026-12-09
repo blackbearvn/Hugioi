@@ -1,0 +1,92 @@
+# Dependencies
+node_modules/
+
+# Bí mật và cấu hình máy (quan trọng nhất)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Gói cài đặt và bản xuất nhị phân
+*.deb
+*.rpm
+*.AppImage
+*.exe
+*.dmg
+*.msi
+*.iso
+*.zip
+*.tar
+*.tar.gz
+
+# Dữ liệu local của DB
+*.db
+*.db-wal
+*.db-shm
+pgdata/
+postgres-data/
+*.dump
+*.sql.gz
+
+# Build, log, coverage
+dist/
+build/
+coverage/
+*.log
+npm-debug.log*
+.cache/
+
+# Báo cáo Playwright sinh tại root khi chạy giống GitHub Actions
+/ui-proof/
+/dialogue-mobile-proof/
+/relations-mobile-proof/
+/beasts-mobile-proof/
+/release-browser-smoke/
+
+# Hệ điều hành và editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Công cụ AI cục bộ (tùy chọn)
+.opencode/
+.agents/
+.codex/
+
+# Impeccable: lưu ngữ cảnh dùng chung, bỏ qua dữ liệu tạm và cấu hình máy
+/.impeccable/*
+!/.impeccable/config.json
+!/.impeccable/design.json
+!/.impeccable/surfaces/
+!/.impeccable/live/
+/.impeccable/live/*
+!/.impeccable/live/config.json
+!/.impeccable/critique/
+/.impeccable/critique/*
+!/.impeccable/critique/ignore.md
+
+# Cấu hình AWS cục bộ
+.aws/
+
+# Cloudflare Worker
+.wrangler/
+.dev.vars
+
+# Không lưu dữ liệu tài khoản Supabase hoặc Node cục bộ
+.hu-gioi/
+accounts.json
+
+# Tạo bằng npm run build:edge, không commit artifact đóng gói
+supabase/functions/api/game.bundle.mjs
+
+# Trạng thái liên kết tạm của Supabase CLI
+supabase/.temp/
+
+__pycache__/
+*.pyc
+
+# Scratch files created by local QA and maintenance runs
+/tmp/*

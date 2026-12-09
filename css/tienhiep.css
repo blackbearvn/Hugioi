@@ -1,0 +1,755 @@
+/* HƯ GIỚI · LỚP TU TIÊN (tienhiep.css)
+ * Nạp SAU player-pack.css. Chỉ thay "da" của giao diện, không đụng bố cục hay logic.
+ * Ý tưởng chính: mọi thứ thở theo linh khí. Biến --linh (0..1) do client/ui/tien-khi.js
+ * đọc từ thanh tu vi; tu vi càng đầy, hào quang càng sáng và nhịp thở càng rõ.
+ * Chuyển động chỉ bật khi người chơi không chọn "giảm chuyển động". */
+
+:root{
+  --linh:0;
+  --brass:#b08d57; --brass-dim:#6f5a3c; --brass-soft:#b08d5755;
+  --ink:#0f0a08; --mist:#efe6d4;
+  --ease-ink:cubic-bezier(.22,.7,.2,1);
+  /* Vân giấy dó: nhiễu rất nhẹ, màu ngà, chỉ để mặt phẳng bớt "nhựa". */
+  --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .8 0 0 0 0 .6 .35 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Bốn góc khung đồng, vẽ bằng gradient nên không cuộn theo nội dung. */
+  --corners:
+    linear-gradient(var(--brass-soft),var(--brass-soft)) left 7px top 7px/14px 1px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) left 7px top 7px/1px 14px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) right 7px top 7px/14px 1px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) right 7px top 7px/1px 14px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) left 7px bottom 7px/14px 1px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) left 7px bottom 7px/1px 14px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) right 7px bottom 7px/14px 1px no-repeat,
+    linear-gradient(var(--brass-soft),var(--brass-soft)) right 7px bottom 7px/1px 14px no-repeat;
+}
+
+/* ===== NỀN: tối ấm như phòng tĩnh tu, có sương mờ ở góc ===== */
+body{
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse 60% 45% at 12% 0%,#21273333,transparent 70%),
+    radial-gradient(ellipse 55% 40% at 100% 100%,#2a2f3626,transparent 70%),
+    var(--bg);
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2a303f;border:2px solid #242b3b;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--brass-dim)}
+*{scrollbar-color:#4a382c transparent}
+
+/* ===== KHUNG PANEL: bớt cứng, viền đồng nhạt dần ở mép, góc bo mềm ===== */
+#game .box,.card,.win:not(.page){border-radius:14px}
+#game #status,#game #logPanel,#game #menu{
+  border-color:#364056;
+  background:var(--corners),var(--paper-grain),linear-gradient(165deg,#14171ff5,#0d0f14f7);
+  box-shadow:0 8px 26px #0006,inset 0 1px 0 #ffffff0a;
+}
+#game #stage{
+  border-radius:16px;border-color:#364056;
+  box-shadow:0 10px 32px #0008,inset 0 0 70px #000a,inset 0 0 0 1px #b08d5726;
+}
+.card{
+  background:var(--paper-grain),linear-gradient(160deg,#151921,#101218);
+  border-color:#394359;
+  box-shadow:0 4px 18px #0004,inset 0 1px 0 #ffffff08;
+}
+.card-head h3,.section-title{letter-spacing:.015em}
+.stat-line{border-bottom:0;background:linear-gradient(90deg,transparent,#3c455c66 18%,#3c455c66 82%,transparent) bottom/100% 1px no-repeat}
+.stat-line:last-child{background:none}
+.divider{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--brass-dim),transparent)}
+.status-talents{border-top:0;border-bottom:0;padding:8px 0;
+  background:linear-gradient(90deg,transparent,var(--brass-dim),transparent) top/100% 1px no-repeat,
+             linear-gradient(90deg,transparent,var(--brass-dim),transparent) bottom/100% 1px no-repeat}
+.status-foot{border-top:0;background:linear-gradient(90deg,transparent,var(--brass-dim),transparent) top/100% 1px no-repeat}
+
+/* ===== ĐẠO THÂN (cột trạng thái) ===== */
+.status-avatar{
+  border-radius:26px 26px 9px 9px;
+  border:1px solid var(--brass-dim);
+  background:radial-gradient(circle at 50% 35%,#212631,#0c0e13);
+  box-shadow:0 0 calc(4px + var(--linh) * 16px) rgba(176,141,87,calc(.15 + var(--linh) * .5)),inset 0 0 12px #000a;
+  /* Quầng sáng đổi theo tu vi, không nội suy box-shadow mỗi khung. */
+}
+#playerRealm{
+  letter-spacing:.03em;
+  color:#e2b86a;
+  text-shadow:none;filter:drop-shadow(0 1px 1px #000a);
+}
+.status-name{font-family:var(--serif);font-style:italic;letter-spacing:.03em;color:#aeb2b9}
+#status .status-title .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== THANH: tu vi là dòng linh khí chảy, sinh lực/linh khí như chất lỏng ===== */
+#status .status-progress .bar,
+#status .vital-row .meter{
+  border-radius:999px;border-color:#434f6a;background:#070709;
+  box-shadow:inset 0 1px 4px #000c,0 0 0 1px #00000040;
+}
+#status .status-progress .bar{
+  border-color:rgba(127,185,143,calc(.35 + var(--linh) * .5));
+  box-shadow:inset 0 1px 4px #000c,0 0 calc(var(--linh) * 14px) rgba(127,185,143,calc(var(--linh) * .45));
+}
+#status .status-progress .bar>i,
+#status .vital-row .meter>i{
+  border-radius:inherit;opacity:1;
+  transition:width .9s var(--ease-ink);
+}
+#status .status-progress .bar>i{
+  position:relative;overflow:hidden;
+  background:
+    linear-gradient(100deg,transparent 35%,#ffffff40 50%,transparent 65%) 0 0/220% 100% no-repeat,
+    linear-gradient(90deg,#2c3c63,#7b8aa8 70%,#d9f3d0);
+  box-shadow:0 0 10px #7b8aa899;
+}
+#status .status-progress .bar>#topQiFill{width:100%!important;transform:scaleX(0);transform-origin:left;transition:transform .35s linear}
+#status .status-progress .bar>i::after{content:"";position:absolute;inset:0;width:220%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 35%,#ffffff40 50%,transparent 65%)}
+#status .vital-row .meter>i.hp{background:linear-gradient(90deg,#a63d30,#e07a64);box-shadow:0 0 8px #d9705e55}
+#status .vital-row .meter>i.mp{background:linear-gradient(90deg,#343f73,#7cc0d4);box-shadow:0 0 8px #5aa3b855}
+#status .vital-row .meter>i.life{background:linear-gradient(90deg,#3c4764,#e0b866);box-shadow:0 0 8px #d1a14f55}
+#stage .enemy-health{border-radius:999px}
+#stage .enemy-health i{border-radius:inherit}
+
+/* ===== NÚT: sơn mài, không viền cứng; đột phá là con dấu chu sa ===== */
+.btn{border-radius:11px;letter-spacing:.015em}
+.btn-gold{
+  background:var(--paper-grain),linear-gradient(180deg,#d9573a,#9c2c1b);
+  border-color:#f0a07e;
+  text-shadow:none;
+}
+.btn-outline{background:var(--paper-grain),linear-gradient(180deg,#141820,#101218);border-color:#414d67}
+.btn-outline:not(:disabled):hover{border-color:var(--brass)}
+.btn{position:relative;overflow:hidden}
+.btn:not(:disabled):active{transform:translateY(0) scale(.985)}
+/* vệt linh khí lan ra từ điểm chạm (do tien-khi.js thêm) */
+.tx-ripple{position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:radial-gradient(circle,#fff7dc99,#e2b86a55 55%,transparent 70%);pointer-events:none;opacity:0}
+/* ánh sáng bám theo con trỏ trên nút/menu (chuột) */
+.btn:not(:disabled):hover,
+#menu button:hover,.page-nav button:hover,.tab:hover,.zone-button:hover{
+  background-image:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),#f2d6931f,transparent 65%);
+}
+.btn-gold:not(:disabled):hover{background-image:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),#ffe7b840,transparent 65%),linear-gradient(180deg,#e8694a,#a8321f)}
+
+#btn-break{
+  border-radius:12px;position:relative;
+  background:var(--paper-grain),linear-gradient(170deg,#181c24,#0d0f14);
+  border-color:#4c5a79;
+}
+#btn-break.ready:not(.auto),.peak-cta{
+  border-color:#e8c872;
+  background:var(--paper-grain),linear-gradient(165deg,#7a5a16,#3d2b08);
+  box-shadow:0 0 0 1px #000a,0 0 28px #f2c95a66,inset 0 1px 0 #ffe9a655;
+}
+.peak-cta{border-radius:16px;letter-spacing:.08em}
+
+/* ===== THANH ĐIỀU HƯỚNG: ngọc bội, không còn ô vuông ===== */
+#menu button{border-radius:14px;transition:background .3s,color .3s,transform .2s}
+#menu button .hu-game-icon{transition:transform .25s var(--ease-ink),filter .3s}
+#menu button:hover .hu-game-icon{transform:translateY(-2px)}
+#game:not([data-layout="portrait"]) #menu button.on{
+  box-shadow:none;
+  background:radial-gradient(circle at 50% 42%,#d9aa5a2e,transparent 72%);
+  color:var(--gold);
+}
+#game:not([data-layout="portrait"]) #menu button.on::before{
+  content:"";position:absolute;left:3px;top:24%;bottom:24%;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);box-shadow:0 0 10px var(--gold)}
+#game[data-layout="portrait"] #menu{border-radius:18px}
+#game[data-layout="portrait"] #menu button.on::before{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.tab.active{border-bottom-color:transparent;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent) bottom/78% 2px no-repeat}
+
+/* ===== NHẬT KÝ: như cuộn trúc giản, con dấu thay cho nhãn hộp ===== */
+.log{font-family:var(--serif);line-height:1.65;gap:3px}
+@media(min-width:601px){.log{font-size:15.5px;line-height:1.75}}
+.log-entry{padding:2px 0 2px 8px;border-left:1px solid #364056;background:linear-gradient(90deg,#b08d570a,transparent 60%);animation:none}
+.log-tag{border:0;border-radius:3px;background:var(--seal-deep);color:var(--paper);font-family:var(--font);transform:rotate(-2deg);box-shadow:0 1px 0 #00000066}
+.log-entry.success .log-tag,.log-entry.loot .log-tag{background:#2c3c63;color:#e8f6ea}
+.log-entry.gold .log-tag,.log-entry.tribulation .log-tag{background:#3c4764;color:#fff3cf}
+.log-entry.danger .log-tag{background:#354876;color:#ffe3da}
+.log-entry.info .log-tag{background:#2a303f;color:#e6d4b4}
+.log-time{font-family:var(--font);opacity:.7}
+.log-entry:first-child{border-left-color:var(--brass);background:linear-gradient(90deg,#b08d5722,transparent 70%)}
+.log-entry:first-child .log-text{color:#f1e6cf}
+.log-panel.collapsed{border-radius:14px}
+
+/* ===== HỘP THOẠI & THÔNG BÁO: mở như cuộn trục, thông báo như linh phù ===== */
+.game-modal{border-radius:16px;border-color:#4c5a79;
+  background:var(--paper-grain),radial-gradient(ellipse at 50% -25%,#3e4b5b36,transparent 60%),#141821}
+.modal-shade{background:radial-gradient(ellipse at 50% 40%,#070709b0,#050302e6);backdrop-filter:blur(6px) saturate(.8)}
+.game-modal h2{letter-spacing:.03em}
+.toast-item{border-radius:6px 14px 6px 14px;border-top-width:1px;border-left-width:1px;
+  background:var(--paper-grain),linear-gradient(135deg,#181c24f5,#0d0f14ec)}
+.toast-icon{border-radius:50%}
+.stage-tag,.stage-weather{border-radius:999px;border-color:#4c5a7988;background:#0e1015cf}
+.more-menu{border-radius:16px}
+
+/* ===== SÂN KHẤU: sương trôi, nhịp thở quanh đạo thân, linh quang thoảng qua ===== */
+.tx-mist{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.tx-mist>b{position:absolute;left:-30%;width:160%;height:46%;opacity:.55;will-change:transform;
+  background:
+    radial-gradient(ellipse 22% 38% at 18% 60%,#efe6d41f,transparent 70%),
+    radial-gradient(ellipse 28% 34% at 52% 48%,#efe6d417,transparent 70%),
+    radial-gradient(ellipse 20% 40% at 84% 62%,#efe6d41c,transparent 70%)}
+.tx-mist>b:nth-child(1){bottom:-6%}
+.tx-mist>b:nth-child(2){bottom:14%;opacity:.35;transform:scaleX(-1)}
+.tx-wisp{position:absolute;left:-8%;top:var(--wy,30%);width:84px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,#fff3cf,#e2b86a 60%,transparent);
+  filter:drop-shadow(0 0 6px #e2b86a);transform:rotate(var(--wr,-8deg))}
+
+.tx-breath{position:absolute;left:-30%;top:-8%;width:160%;height:150%;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle at 50% 52%,rgba(226,184,106,calc(.12 + var(--linh) * .3)),rgba(127,185,143,calc(.04 + var(--linh) * .1)) 38%,transparent 66%);
+  opacity:.9;transition:opacity .8s}
+#game[data-stage="combat"] .tx-breath{opacity:.25}
+#game[data-ready] .tx-breath{background:radial-gradient(circle at 50% 52%,#f2c95a66,#e2b86a22 40%,transparent 68%)}
+.stage-scene.low-fx .tx-mist,.stage-scene.low-fx .tx-breath{display:none}
+
+/* ===== TRANG RIÊNG: hiện ra như mực loang, không bật cứng ===== */
+.win.page>header{border-bottom-color:transparent;
+  background:linear-gradient(180deg,#161a22f2,#101218d9) padding-box;
+  box-shadow:0 1px 0 #b08d5733}
+.page-back,.page-nav button{border-radius:999px}
+.win.page{background:var(--paper-grain),linear-gradient(160deg,#13151c,#0b0d12)}
+
+/* ===== ĐỌC ĐƯỢC: điều kiện mở khoá và câu tĩnh tu không được mờ như nền ===== */
+.zone-button:disabled{opacity:.85;border-style:dashed;color:#aeb2b9;filter:none}
+.zone-button:disabled small{color:#d6b97d}
+#stage .idle-quote{background:#090b0fb8;padding:5px 16px;border-radius:999px;font-size:13.5px;color:#f1e6cf}
+
+/* Nút chat nổi không được che nội dung: chừa đáy trang để cuộn nội dung ra khỏi nút */
+.win.page .win-body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
+/* ===== FORM: ô nhập thở nhẹ khi được chọn ===== */
+input,select,textarea{border-radius:10px;transition:border-color .25s,box-shadow .25s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:0 0 0 3px #b08d5726}
+
+/* ===== CHUYỂN ĐỘNG: chỉ khi người chơi không tắt ===== */
+@keyframes txMist{from{transform:translateX(0)}to{transform:translateX(18%)}}
+@keyframes txMistR{from{transform:scaleX(-1) translateX(0)}to{transform:scaleX(-1) translateX(-14%)}}
+@keyframes txBreath{0%,100%{transform:scale(.93)}45%{transform:scale(1.07)}}
+@keyframes txFlow{from{transform:translateX(-55%)}to{transform:translateX(0)}}
+@keyframes txWisp{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--wr,-8deg))}12%{opacity:.9}100%{opacity:0;transform:translate3d(118vw,var(--wd,-14vh),0) rotate(var(--wr,-8deg))}}
+@keyframes txRipple{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(16)}}
+@keyframes txInk{from{opacity:0;filter:blur(5px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+@keyframes txScroll{from{clip-path:inset(0 -40px 100% -40px);opacity:.4}to{clip-path:inset(-40px -40px -40px -40px);opacity:1}}
+@keyframes txAura{0%,100%{opacity:.86;transform:scale(1)}60%{opacity:1;transform:scale(1.015)}}
+
+/* A measured slow device keeps essential motion; ambient decoration yields first. */
+body.ambient-low-fx .tx-mist,body.ambient-low-fx .tx-breath,
+body.ambient-low-fx .fx-leaves,body.ambient-low-fx .qi-orb{display:none!important}
+body.ambient-low-fx #status *,body.ambient-low-fx #status *::before,body.ambient-low-fx #status *::after,
+body.ambient-low-fx .stage-pips i,body.ambient-low-fx #menu .badge,
+body.ambient-low-fx #btn-break.ready,body.ambient-low-fx .peak-cta{animation:none!important;transition:none!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .tx-mist>b:nth-child(1){animation:txMist 70s linear infinite alternate}
+  .tx-mist>b:nth-child(2){animation:txMistR 110s linear infinite alternate}
+  .tx-wisp.go{animation:txWisp var(--wt,5.5s) ease-in forwards}
+  .tx-breath{animation:txBreath calc(9s - var(--linh) * 3s) ease-in-out infinite}
+  #status .status-progress .bar>i{animation:none}
+  #status .status-progress .bar>i::after{animation:txFlow 3.4s linear infinite}
+  #status .status-progress .bar.full>i{animation:barPulse 1.2s ease-in-out infinite}
+  .tx-ripple{animation:txRipple .7s ease-out forwards}
+  .log-entry:first-child{animation:txInk .7s var(--ease-ink)}
+  .game-modal{animation:txScroll .5s var(--ease-ink)}
+  .win.page{animation:txInk .35s var(--ease-ink)}
+  .more-menu{animation:txInk .22s var(--ease-ink)}
+  #btn-break.ready:not(.auto),.peak-cta{animation:txAura 2.2s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  .tx-mist,.tx-wisp,.tx-ripple{display:none}
+  .tx-breath{animation:none;transform:none}
+}
+
+/* ===== SỬA UX MÀN HẸP: giữ nguyên hành vi game, không thay đổi luật ===== */
+
+/* A: Chat trên trang riêng gọn 40px, vẫn chạm và kéo được.
+   Chỉ làm mờ nút; không làm mờ bảng chat. Tọa độ đã kéo có inline style ưu tiên. */
+body:has(#game.page-open) .chat-bubble .chat-bubble-btn{
+  width:40px;height:40px;min-width:40px;min-height:40px;padding:5px;
+  border-radius:14px 14px 14px 5px;opacity:.5;
+}
+body:has(#game.page-open) .chat-bubble .chat-bubble-icon{width:27px;height:27px}
+body:has(#game.page-open) .chat-bubble .chat-bubble-btn:hover,
+body:has(#game.page-open) .chat-bubble .chat-bubble-btn:focus-visible,
+body:has(#game.page-open) .chat-bubble .chat-bubble-btn:active,
+body:has(#game.page-open) .chat-bubble:has(.chat-bubble-panel:not([hidden])) .chat-bubble-btn{opacity:1}
+/* A: Chừa hành lang bên trái cho nhật ký khi nút chat chưa bị người chơi kéo đi. */
+body:has(.chat-bubble:not(.drag-positioned):not([hidden])) #game[data-layout="portrait"]:not(.page-open) #logFeed{
+  padding-left:76px;
+}
+/* Tôn trọng lựa chọn ít hiệu ứng của game ngoài thiết lập hệ điều hành. */
+#stage.low-fx .tx-mist,#stage.low-fx .tx-breath,#stage.low-fx .tx-wisp{display:none}
+
+/* B1: Nút trong mọi action-group được xuống dòng thay vì cắt chữ. */
+.action-group > .btn{
+  white-space:normal;text-align:center;line-height:1.25;
+  overflow-wrap:anywhere;text-overflow:clip;min-height:40px;
+}
+@media(max-width:420px){
+  .action-group > .btn{flex:1 1 130px;padding:9px 8px;font-size:14px}
+}
+
+/* B2: Các nhãn của menu dưới đủ rộng và thanh cuộn cho biết còn mục khác. */
+#game[data-layout="portrait"] #menu button:not(.menu-toggle){min-width:68px;padding-left:5px;padding-right:5px}
+#game[data-layout="portrait"] #menu button > span:not(.hu-game-icon){white-space:nowrap;overflow:visible;text-overflow:clip}
+#game[data-layout="portrait"][data-menu="open"] #menu{scroll-behavior:auto}
+
+/* C6: Trạng thái tự đột phá không còn dáng của nút bấm đã bị khóa. */
+#btn-break.auto:disabled{
+  opacity:1;filter:none;cursor:default;border:0;box-shadow:none;
+  background:transparent;color:#d8c6a3;text-shadow:0 1px 3px #0008;
+}
+
+/* C7: Hiện tên trang, cho tab con cuộn ngang một hàng trên điện thoại. */
+@media(max-width:760px){
+  .win.page>header{gap:6px}
+  .win.page>header>b{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;white-space:nowrap}
+  .win.page>header>b span{display:inline;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+  .win.page .page-nav{flex:1 1 auto;min-width:0}
+  .win.page .tabbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin}
+  .win.page .tabbar .tab{flex-shrink:0}
+}
+
+
+/* ===== NHẬT KÝ THÔNG BÁO: KHUNG NỔI CÓ THỂ KÉO VÀ THU GỌN ===== */
+/* Khung chín phần: bốn góc + bốn viền + mặt trung tâm vẽ bằng CSS,
+   tránh phụ thuộc atlas ảnh và không kéo giãn chữ hay nội dung. */
+#game #logPanel{
+  background:var(--corners),var(--paper-grain),linear-gradient(160deg,#141820,#0d0f14);
+}
+#game #logPanel .log-head{min-height:44px}
+#game #logPanel .log-tools{gap:4px}
+#game #logPanel .log-float-toggle,
+#game #logPanel .log-toggle{
+  display:grid;place-items:center;flex:0 0 40px;
+  width:40px;height:40px;min-width:40px;min-height:40px;padding:0;
+  border-radius:9px;border:1px solid #495673;background:#191d26;
+  color:#eee0c7;font:700 20px/1 var(--font);
+}
+#game #logPanel .log-float-toggle:hover,
+#game #logPanel .log-toggle:hover{border-color:var(--gold);color:var(--gold)}
+#game #logPanel .log-float-toggle:focus-visible,
+#game #logPanel .log-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#game #logPanel.log-floating{
+  position:fixed;grid-area:auto;z-index:145;pointer-events:auto;
+  display:flex;flex-direction:column;
+  width:min(360px,calc(100vw - 24px));
+  height:min(300px,calc(100dvh - 24px));
+  min-width:0;min-height:0;margin:0;
+  overflow:hidden;border:1px solid #546386;border-radius:15px;
+  box-shadow:0 18px 45px #000c,0 0 0 1px #ffffff09;
+}
+#game #logPanel.log-floating .log-head{cursor:grab;touch-action:none;user-select:none}
+#game #logPanel.log-floating.log-dragging .log-head{cursor:grabbing}
+#game #logPanel.log-floating .log-wrap{flex:1 1 auto;min-height:0}
+#game #logPanel.log-floating.collapsed{
+  width:48px;height:48px;min-width:48px;min-height:48px;
+  overflow:visible;border-radius:14px;
+}
+#game #logPanel.log-floating.collapsed .log-head{
+  height:48px;min-height:48px;padding:0;justify-content:center;border-bottom:0;
+}
+#game #logPanel.log-floating.collapsed .log-title,
+#game #logPanel.log-floating.collapsed .log-float-toggle,
+#game #logPanel.log-floating.collapsed .log-wrap{display:none}
+#game #logPanel.log-floating.collapsed .log-tools{display:contents}
+#game #logPanel.log-floating.collapsed .log-toggle{
+  width:46px;height:46px;min-width:46px;min-height:46px;
+  flex:0 0 46px;border:0;border-radius:13px;background:transparent;
+  color:#e4d0a7;font-size:0;transform:none;
+}
+#game #logPanel.log-floating.collapsed .log-toggle::after{
+  content:"▤";font:700 24px/1 var(--font);
+}
+#game #logPanel.log-floating.collapsed .log-count:not(.has-new){display:none}
+#game #logPanel.log-floating.collapsed .log-count.has-new{
+  position:absolute;top:-7px;right:-7px;z-index:2;pointer-events:none;
+  background:#1c212d;color:#ffe3a4;border-radius:999px;
+}
+#game.page-open #logPanel.log-floating{visibility:visible}
+#game[data-layout="portrait"].log-floating{grid-template-rows:auto minmax(0,1fr) 0 auto}
+#game[data-layout="landscape"].log-floating{grid-template-rows:auto minmax(0,1fr) 0}
+#game[data-layout="wide"].log-floating{grid-template-rows:minmax(0,1fr) 0}
+body.in-game.log-floating{--log-panel-h:0px}
+
+/* Biểu tượng chat: một bong bóng ba chấm, không họa tiết rườm rà. */
+.chat-bubble-btn{
+  border-radius:16px;background:#192037;border-color:#b89b65;
+  box-shadow:0 5px 15px #0009,inset 0 1px 0 #ffffff18;
+}
+.chat-bubble-icon{width:30px;height:30px;filter:none}
+.chat-bubble-btn:hover{transform:none;box-shadow:0 5px 17px #000a,0 0 0 1px #d8bc7a66}
+body:has(#game.page-open) .chat-bubble .chat-bubble-icon{width:25px;height:25px}
+@media (prefers-reduced-motion:reduce){
+  #game #logPanel.log-floating,#game #logPanel.log-floating *{transition:none}
+}
+
+/* Icon nổi nhỏ gọn; vùng nhấn vẫn đạt ít nhất 40-44px để dùng cảm ứng. */
+#game #logPanel .log-float-toggle,#game #logPanel .log-toggle{font-size:16px}
+.chat-bubble-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:5px;border-radius:13px}
+.chat-bubble-icon{width:22px;height:22px}
+body:has(#game.page-open) .chat-bubble .chat-bubble-icon{width:20px;height:20px}
+#game #logPanel.log-floating.collapsed{
+  width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;
+}
+#game #logPanel.log-floating.collapsed .log-head{height:44px;min-height:44px}
+#game #logPanel.log-floating.collapsed .log-toggle{
+  width:42px;height:42px;min-width:42px;min-height:42px;flex:0 0 42px;border-radius:11px;
+}
+#game #logPanel.log-floating.collapsed .log-toggle::after{
+  content:"";display:block;width:20px;height:20px;
+  background:url("../media/assets/ui/icons/notifications/thong_bao.svg") center/contain no-repeat;
+}
+
+
+/* ===== BẢNG MÀU DẠ NGUYỆT: đen mực pha lam, chữ trắng ngà lam, vàng cổ, nút chính đỏ son ===== */
+/* Lấy từ tranh đêm trăng: nền ít bão hòa, vàng làm điểm nhấn, đỏ son chỉ dùng cho ấn và nút chính. */
+:root{
+  --bg:#070b14;--panel:#0f1727;--inset:#050810;
+  --line:#26354f;--line2:#34476a;
+  --text:#e4ebf5;--muted:#a9b9d0;--dim:#93a5bf;
+  --gold:#e6bd5c;--jade:#9db6dc;--cyan:#9cc4ff;--danger:#ff8f7a;
+  --seal:#d4512f;--seal-deep:#8f2a1a;--paper:#f1f4fa;
+  --brass:#c9a45a;--brass-dim:#7a6234;--brass-soft:#c9a45a30;
+  --paper-grain:linear-gradient(#ffffff02,#ffffff02);
+}
+body{background:radial-gradient(ellipse 60% 50% at 82% -4%,#2a3f6a55,transparent 70%),radial-gradient(ellipse 60% 50% at 6% 104%,#1a2a4a55,transparent 70%),var(--bg)}
+::-webkit-scrollbar-thumb{background:#3f475a;border-color:#252b3a}
+*{scrollbar-color:#5e5750 transparent}
+#game #status,#game #logPanel,#game #menu{
+  border-color:#414c64;
+  background:var(--corners),var(--paper-grain),linear-gradient(165deg,#1b1e26,#151820);
+  box-shadow:0 4px 16px #0005,inset 0 1px 0 #ffffff07;
+}
+#game #logPanel{background:var(--corners),var(--paper-grain),linear-gradient(165deg,#1b1e26,#151820)}
+#game #stage{border-color:#48536f;box-shadow:0 7px 20px #0007,inset 0 0 28px #0005}
+.card,.win:not(.page){
+  background:var(--paper-grain),linear-gradient(160deg,#1c2028,#181b22);
+  border-color:#444f67;box-shadow:0 3px 12px #0003;
+}
+.win.page{background:linear-gradient(160deg,#1a1d25,#14161b)}
+.win.page>header{background:linear-gradient(180deg,#1f232d,#181c23);border-bottom-color:#46516b}
+.page-nav button{background:#1f232d;border-color:#45506a;color:#c8cacf}
+.page-nav button.on{background:#242935;border-color:#a89578;color:var(--gold)}
+#game #logPanel .log-head{border-bottom-color:#424d65}
+.log-entry{border-left-color:#556382;background:transparent}
+.log-entry:first-child{background:linear-gradient(90deg,#a8957818,transparent 72%)}
+.log-text,.log-entry:first-child .log-text{color:#e1d9cd}
+.log-time{color:#a5a9b1;opacity:1}
+.log-tag{transform:none;box-shadow:none}
+.log-entry.success .log-tag,.log-entry.loot .log-tag{background:#343d52;color:#ccd0d9}
+.log-entry.gold .log-tag,.log-entry.tribulation .log-tag{background:#373f54;color:#f0dfba}
+.log-entry.danger .log-tag{background:#784b44;color:#f1d6d0}
+.btn-gold{
+  background:linear-gradient(180deg,#d9573a,#9c2c1b);
+  border-color:#f0a07e;color:#fff8ef;text-shadow:none;
+  box-shadow:inset 0 1px 0 #ffffff26,0 1px 3px #000a;
+}
+.btn-gold:not(:disabled):hover{
+  background:linear-gradient(180deg,#e8694a,#a8321f);
+  box-shadow:0 2px 8px #000b;
+}
+.btn-outline{background:#1e222b;border-color:#4c5975;color:#e0d7cc}
+.btn-outline:not(:disabled):hover{background:#232833;border-color:#566485}
+#btn-break.ready:not(.auto),.peak-cta{
+  background:linear-gradient(160deg,#3d475c,#2c3242);
+  border-color:#ad9873;box-shadow:0 0 0 1px #0005,0 4px 12px #0004;
+}
+.peak-cta{animation:none}
+#status .status-progress .bar>i{box-shadow:none;background:linear-gradient(90deg,#495470,#8b94a6)}
+#status .vital-row .meter>i{box-shadow:none}
+#stage .idle-chip{box-shadow:0 2px 8px #0006,inset 0 1px 0 #ffffff09}
+.chat-bubble{z-index:170}
+.chat-bubble .chat-bubble-btn{
+  position:relative;z-index:2;visibility:visible;opacity:1;
+  background:#2e354b;border-color:#a89578;
+  box-shadow:0 4px 12px #0007;
+}
+.chat-bubble.open .chat-bubble-btn,
+body:has(#game.page-open) .chat-bubble.open .chat-bubble-btn{
+  display:grid;visibility:visible;opacity:1;pointer-events:auto;
+  border-color:#c1aa84;box-shadow:0 3px 12px #0008,0 0 0 1px #bdad9155;
+}
+.chat-bubble-panel{z-index:1;border-color:#505d7b;background:#1b1e26;box-shadow:0 9px 26px #0008}
+.chat-bubble-panel::after{background:#1b1e26;border-color:#505d7b}
+.chat-feed{background:#14171e;border-color:#46516b}
+.chat-message{background:#1f232d;border-color:#455069}
+.chat-message.mine{background:#242934;border-color:#556385}
+.chat-message p{color:#e0d9cf}
+.chat-form input{background:#16191f;border-color:#525f7e;color:#e5dfd5}
+.toast-item{background:linear-gradient(135deg,#1f232df4,#181b22f2);border-color:#495671}
+.win.page .win-body{color:var(--text)}
+@media (prefers-reduced-motion:reduce){
+  .chat-bubble.has-new .chat-bubble-btn{animation:none}
+}
+
+
+/* Ẩn icon nổi khi mở khung. Giữ chỗ neo bằng visibility để bảng không nhảy. */
+.chat-bubble.open .chat-bubble-btn,
+body:has(#game.page-open) .chat-bubble.open .chat-bubble-btn{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+/* Chuông thông báo chỉ xuất hiện khi khung được thu gọn. */
+#game #logPanel.log-floating:not(.collapsed) .log-toggle::after{content:none;background:none}
+
+/* Floating nhật ký dùng cùng thanh tiêu đề desktop và thanh tác vụ với mọi ứng dụng. */
+#game #logPanel.log-floating:not(.collapsed):not(.log-maximized){resize:both;min-width:270px;min-height:190px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 72px)}
+#game #logPanel.log-floating .log-head{background:linear-gradient(180deg,#31231a,#211a17);border-bottom:1px solid #755c3c}
+#game #logPanel .log-max-toggle{display:none}
+#game #logPanel.log-floating .log-max-toggle{display:grid;place-items:center;flex:0 0 35px;min-width:35px;height:35px;padding:0;border:1px solid #685640;border-radius:7px;background:#2e251d;color:#e3d0b1;font:700 17px/1 var(--font);cursor:pointer}
+#game #logPanel.log-floating .log-max-toggle:hover,#game #logPanel.log-floating .log-max-toggle:focus-visible{border-color:#daba72;color:#ffecbb}
+#game #logPanel.log-floating.log-maximized{left:8px!important;top:8px!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 76px)!important;max-width:none;max-height:none;border-radius:9px;resize:none}
+#game #logPanel.log-floating.collapsed .log-max-toggle{display:none}
+/* Nhật ký hiển thị trong Truyền âm, giữ nguồn log ẩn để nhận thông báo. */
+body.journal-in-chat #game #logPanel{display:none!important}
+body.in-game.journal-in-chat{--log-panel-h:0px!important}
+body.journal-in-chat #game[data-layout="portrait"]{grid-template-rows:auto minmax(0,1fr) 0 auto}
+body.journal-in-chat #game[data-layout="landscape"]{grid-template-rows:auto minmax(0,1fr) 0}
+body.journal-in-chat #game[data-layout="wide"]{grid-template-rows:minmax(0,1fr) 0}
+.status-settings-mobile{display:none}
+#game:not([data-layout="wide"]) .status-settings-mobile{display:grid;place-items:center;grid-column:2;grid-row:1;justify-self:end;width:44px;height:44px;border:1px solid #505a70;border-radius:10px;background:#131722;color:#f0d79c;font-size:23px;cursor:pointer}
+.status-settings-mobile .hu-game-icon{width:24px;height:24px}
+#game:not([data-layout="wide"]) .btn-break{grid-row:2 / span 2}
+@media(max-width:600px){.settings-row{flex-wrap:wrap;gap:8px}.settings-row label{min-width:55%}.settings-row select{max-width:100%}}
+
+/* ===== RESPONSIVE: điều hướng dễ nhận biết, kể cả khi nội dung phải cuộn ===== */
+.win.page>header>b{flex:0 0 auto;min-width:0;max-width:min(32vw,240px)}
+.win.page>header>b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win.page .page-nav{flex:0 1 auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-behavior:auto}
+.win.page .page-nav-menu{flex:0 1 auto;min-width:0;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-behavior:auto}
+.win.page .page-nav-menu::-webkit-scrollbar{display:block;height:3px}
+.win.page .page-nav button{flex:0 0 auto;min-height:42px;min-width:44px}
+.win.page .page-back{flex:0 0 auto;min-height:42px}
+
+/* Điều hướng trang trên mobile: thu thanh ngang thành một nút mở dropdown.
+   Desktop vẫn giữ nguyên hàng nút để chuyển trang nhanh. */
+#game:not([data-layout="wide"]) .win.page .page-nav{position:relative;flex:0 0 auto;margin-left:auto;overflow:visible}
+#game:not([data-layout="wide"]) .win.page .page-nav-toggle{
+  display:inline-flex;align-items:center;gap:7px;max-width:min(48vw,210px);min-height:44px;padding:6px 11px;
+  border:1px solid #505e7e;border-radius:999px;background:#141820;color:#ece4d6;
+  font:700 13px var(--font);white-space:nowrap;cursor:pointer;
+}
+#game:not([data-layout="wide"]) .win.page .page-nav-toggle:hover,
+#game:not([data-layout="wide"]) .win.page .page-nav-toggle:focus-visible,
+#game:not([data-layout="wide"]) .win.page .page-nav.open .page-nav-toggle{border-color:var(--gold);color:var(--gold)}
+#game:not([data-layout="wide"]) .win.page .page-nav-toggle:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+.page-nav-toggle-ico{flex:none;font-size:15px;color:#d8c08a}
+.page-nav-toggle-current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-nav-toggle-chevron{flex:none;font-size:11px;line-height:1;transition:transform .15s}
+.page-nav-toggle[aria-expanded="true"] .page-nav-toggle-chevron{transform:rotate(180deg)}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu{
+  display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:75;
+  width:min(290px,calc(100vw - 24px));max-height:min(62vh,calc(100dvh - 108px));overflow-y:auto;overscroll-behavior:contain;
+  flex-direction:column;gap:2px;padding:6px;border:1px solid #323b50;border-radius:13px;
+  background:linear-gradient(165deg,#161a22,#0d0f14);box-shadow:0 18px 46px #000c,0 0 0 1px #e6c1641f;
+  animation:pageNavIn .14s ease-out;
+}
+#game:not([data-layout="wide"]) .win.page .page-nav.open .page-nav-menu{display:flex}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button{
+  flex:0 0 auto;width:100%;min-width:0;min-height:46px;justify-content:flex-start;gap:9px;padding:7px 9px;
+  border:1px solid transparent;border-radius:9px;background:transparent;color:#e5ded6;
+  font:650 14px var(--font);text-align:left;white-space:normal;
+}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button .hu-game-icon{width:24px;height:24px;flex:none}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button span{display:inline}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button:hover,
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button:focus-visible,
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button.on{
+  border-color:#7e6933;background:#e6c1640f;color:var(--gold);
+}
+#game:not([data-layout="wide"]) .win.page .page-nav-menu button:focus-visible{outline:2px solid #f9df9a;outline-offset:-2px}
+@keyframes pageNavIn{from{opacity:0;transform:translateY(-4px) scale(.985)}}
+@media(prefers-reduced-motion:reduce){
+  #game:not([data-layout="wide"]) .win.page .page-nav-menu{animation:none}
+  .page-nav-toggle-chevron{transition:none}
+}
+
+/* Tab phụ trong trang cũng thu thành dropdown trên mobile. */
+#game:not([data-layout="wide"]) .win.page .tabbar{display:block;position:relative;min-width:0;max-width:100%;overflow:visible}
+#game:not([data-layout="wide"]) .win.page .tabbar-toggle{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:7px 10px;
+  border:1px solid #45506a;border-radius:4px 9px 9px 4px;background:#191e28;color:#e7dbcc;
+  font:700 14px var(--font);text-align:left;cursor:pointer;
+}
+#game:not([data-layout="wide"]) .win.page .tabbar-toggle:hover,
+#game:not([data-layout="wide"]) .win.page .tabbar-toggle:focus-visible,
+#game:not([data-layout="wide"]) .win.page .tabbar.open .tabbar-toggle{border-color:var(--gold);color:var(--gold)}
+#game:not([data-layout="wide"]) .win.page .tabbar-toggle:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+.tabbar-toggle-current{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar-toggle-chevron{flex:none;font-size:11px;line-height:1;transition:transform .15s}
+.tabbar-toggle[aria-expanded="true"] .tabbar-toggle-chevron{transform:rotate(180deg)}
+#game:not([data-layout="wide"]) .win.page .tabbar-menu{
+  display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:25;
+  flex-direction:column;gap:2px;max-height:min(300px,56vh);overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;border:1px solid #323b50;border-radius:11px;
+  background:linear-gradient(165deg,#161a22,#0d0f14);box-shadow:0 16px 40px #000c,0 0 0 1px #e6c1641f;
+}
+#game:not([data-layout="wide"]) .win.page .tabbar.open .tabbar-menu{display:flex}
+#game:not([data-layout="wide"]) .win.page .tabbar-menu .tab{
+  width:100%;min-height:44px;justify-content:flex-start;padding:9px 10px;border:1px solid transparent;border-bottom:0;
+  border-radius:8px;color:#e5ded6;font-size:14px;white-space:normal;text-align:left;
+}
+#game:not([data-layout="wide"]) .win.page .tabbar-menu .tab:hover,
+#game:not([data-layout="wide"]) .win.page .tabbar-menu .tab:focus-visible,
+#game:not([data-layout="wide"]) .win.page .tabbar-menu .tab.active{
+  border-color:#7e6933;background:#e6c1640f;color:var(--gold);
+}
+#game:not([data-layout="wide"]) .win.page .tabbar-menu .tab:focus-visible{outline:2px solid #f9df9a;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){
+  .tabbar-toggle-chevron{transition:none}
+}
+.win.page .tabbar-menu{overscroll-behavior-x:contain;scroll-behavior:auto}
+.more-menu{max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+
+/* Nút menu luôn trong tầm tay khi vuốt, không làm mờ các mục ở mép. */
+#game[data-layout="portrait"][data-menu="open"] #menu{overscroll-behavior-x:contain;scrollbar-width:thin}
+#game[data-layout="portrait"][data-menu="open"] #menu .menu-toggle{position:sticky;left:0;z-index:2;flex:0 0 48px;background:#191e28;box-shadow:4px 0 8px #0f1116aa}
+#game[data-layout="portrait"] #menu button:not(.menu-toggle){flex-basis:80px;min-width:80px}
+
+@media(max-width:760px){
+  /* Quy tắc cũ ẩn cả biểu tượng dạng chữ; chỉ ẩn nhãn khi màn ngang rất thấp. */
+  .win.page .page-nav button span[aria-hidden="true"]{display:inline}
+  .win.page .page-back{min-width:44px;justify-content:center}
+  .win.page .page-nav button{min-width:44px;justify-content:center}
+  .win.page .tabbar-menu{scrollbar-width:thin}
+  .win.page .tabbar-menu::-webkit-scrollbar{display:block;height:3px}
+  .win.page .tab{min-height:44px}
+}
+@media(max-width:760px) and (min-height:521px){
+  .win.page>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:8px 12px}
+  .win.page>header>b{display:flex;min-width:0;max-width:100%;overflow:hidden}
+  .win.page>header>b span{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .win.page .page-nav{grid-column:3;grid-row:1;width:auto;margin:0;gap:6px;padding-bottom:0}
+  .win.page .page-nav button{gap:5px;padding:6px 11px}
+  .win.page .page-nav-menu button span{display:inline}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .win.page .page-nav button span:not([aria-hidden="true"]){display:none}
+  #game:not([data-layout="wide"]) .win.page .page-nav-menu button span{display:inline}
+}
+@media(max-width:620px){
+  .auth-gate{padding:max(clamp(14px,4vw,40px),env(safe-area-inset-top,0px)) max(clamp(14px,4vw,40px),env(safe-area-inset-right,0px)) max(clamp(14px,4vw,40px),env(safe-area-inset-bottom,0px)) max(clamp(14px,4vw,40px),env(safe-area-inset-left,0px))}
+  .modal-layer{padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  .game-modal{max-height:100%}
+  /* iOS không tự phóng to khi người chơi chọn ô nhập. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea{font-size:16px}
+}
+@media(pointer:coarse){
+  .win.page .page-nav button,.win.page .page-back{min-height:44px}
+  .more-menu button{min-height:44px}
+}
+
+/* Khi bàn phím ảo mở, ưu tiên ô soạn và nội dung chat trong vùng còn thấy. */
+.win.desktop-window[data-window="chat"]{container:chat-window / size;min-height:180px}
+.win.desktop-window[data-window="chat"] .chat-transcript{min-height:0}
+/* Khung chat có thể được kéo nhỏ trên desktop, không chỉ trên điện thoại. */
+@container chat-window (max-width:420px){
+  .chat-heading{padding:7px 10px}
+  .chat-seal{width:30px;height:30px;border-radius:9px;font-size:22px}
+  .chat-heading .eyebrow{font-size:10.5px}
+  .chat-heading h2{font-size:18px}
+  .chat-context{display:none}
+  .chat-connection{padding:4px 9px}
+  .chat-connection .btn{min-height:28px;padding:3px 8px}
+  .chat-form{padding:7px 9px}
+  .chat-form label{display:none}
+  .chat-compose-meta{margin-top:3px}
+  .chat-compose-row input{font-size:16px}
+}
+@container chat-window (max-height:420px){
+  .chat-heading{padding:5px 10px}
+  .chat-seal,.chat-heading .eyebrow,.chat-context,.chat-form label,.chat-compose-meta{display:none}
+  .chat-heading h2{margin:0;font-size:18px}
+  .chat-online{padding:3px 7px;font-size:10px}
+  .chat-connection{padding:3px 10px}
+  .chat-form{padding:5px 9px}
+}
+@container chat-window (max-height:250px){
+  .chat-heading{display:none}
+  .chat-connection .btn{min-height:26px;padding:2px 8px}
+  .chat-availability{padding:3px 10px;font-size:11px}
+  .chat-form .chat-compose-row input,.chat-form .chat-compose-row .btn{min-height:34px}
+}
+.win.desktop-window[data-window="chat"].keyboard-open{min-height:0}
+.keyboard-open .chat-heading{padding:5px 10px}
+.keyboard-open .chat-seal,.keyboard-open .chat-heading .eyebrow,.keyboard-open .chat-context,.keyboard-open .chat-form label,.keyboard-open .chat-compose-meta{display:none}
+.keyboard-open .chat-heading h2{margin:0;font-size:18px}
+.keyboard-open .chat-online{padding:3px 7px;font-size:10px}
+.keyboard-open .chat-connection{padding:3px 10px}
+.keyboard-open .chat-connection .btn{min-height:28px;padding:3px 8px}
+.keyboard-open .chat-transcript{min-height:0}
+.keyboard-open .chat-form{padding:5px 9px}
+.keyboard-open .chat-compose-row input,.keyboard-open .chat-compose-row .btn{min-height:40px}
+.win.desktop-window[data-window="chat"].keyboard-open .chat-channels{padding:5px 9px}
+.win.desktop-window[data-window="chat"].keyboard-open .chat-channel-menu>button{min-height:34px}
+
+/* Khung chat hẹp: thu hàng kênh thành dropdown, không cần vuốt ngang. */
+@container chat-window (max-width:460px){
+  .win.desktop-window[data-window="chat"] .chat-channels{display:block;position:relative;padding:7px 9px}
+  .win.desktop-window[data-window="chat"] .chat-channel-toggle{display:flex}
+  .win.desktop-window[data-window="chat"] .chat-channels .chat-channel-menu{
+    display:none;position:absolute;top:calc(100% + 4px);left:9px;right:9px;z-index:30;
+    flex-direction:column;gap:3px;width:auto;max-height:min(300px,56vh);overflow-y:auto;overscroll-behavior:contain;
+    padding:6px;border:1px solid #6b5536;border-radius:11px;
+    background:linear-gradient(165deg,#1b1f27f7,#0f1218fa);box-shadow:0 16px 38px #000c,0 0 0 1px #e6c1641f;
+  }
+  .win.desktop-window[data-window="chat"] .chat-channels.open .chat-channel-menu{display:flex}
+  .win.desktop-window[data-window="chat"] .chat-channel-menu>button{
+    flex:0 0 auto;width:100%;min-height:44px;padding:9px 10px;font-size:13px;text-align:left;
+    justify-content:flex-start;border-color:transparent;border-radius:8px;background:transparent;color:#e5ded6;
+  }
+  .win.desktop-window[data-window="chat"] .chat-channel-menu>button[aria-selected="true"]{
+    background:#6c4e2a;border-color:#c99f5e;color:#ffedc3;
+  }
+  .win.desktop-window[data-window="chat"] .chat-channel-menu>button:focus-visible{outline:2px solid #f9df9a;outline-offset:-2px}
+  .win.desktop-window[data-window="chat"] .chat-channels.open .chat-channel-toggle{border-color:#e5bb6d;color:#ffe6af}
+}
+@media(prefers-reduced-motion:reduce){
+  .chat-channel-toggle-chevron{transition:none}
+}
+
+/* ===== MOBILE POLISH: mượt hơn, nhẹ hơn, dễ chạm hơn trên điện thoại ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.btn,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* Cuộn mượt, không kéo giãn ra ngoài trang; thẻ ngoài màn hình không tốn công vẽ */
+.win.page .win-body{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-gutter:stable both-edges}
+.shop-item,.technique-item{content-visibility:auto;contain-intrinsic-size:auto 150px}
+
+/* Dropdown điều hướng: chừa vùng tai thỏ/thanh hệ thống, không tràn mép */
+#game:not([data-layout="wide"]) .win.page .page-nav-menu{
+  max-height:min(62vh,calc(100dvh - 108px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+  right:max(0px,env(safe-area-inset-right,0px));
+  will-change:opacity,transform;
+}
+
+@media(max-width:760px){
+  /* blur nền header rất tốn GPU trên máy yếu: dùng nền đặc */
+  .win.page>header{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,#191d27,#13161d)}
+  .win.page .card,.win.page .banner-stats div{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .win.page .win-body>*{min-width:0}
+
+  /* Thẻ cửa hàng: ảnh + chữ một hàng, nút Mua bên dưới, vùng chạm đủ lớn */
+  .shop-item,.technique-item{gap:9px 11px;padding:10px}
+  .shop-item h3,.technique-item h3{font-size:16px;overflow-wrap:anywhere}
+  .shop-item p,.technique-item p{font-size:13px;overflow-wrap:anywhere}
+  .shop-item>div{flex:1 1 0;min-width:0}
+  .shop-item>button{flex:1 1 100%;width:100%;min-height:44px}
+}
+
+@media(max-width:380px){
+  .shop-item img,.technique-item img{width:44px;height:44px}
+  .win.page .win-body{padding-left:10px;padding-right:10px}
+}
+
+/* Điện thoại nằm ngang: header gọn lại để nhường chỗ cho nội dung */
+@media(max-height:520px) and (orientation:landscape){
+  .win.page>header{padding-top:4px;padding-bottom:4px;min-height:0}
+  .win.page .page-nav-toggle,.win.page .page-back{min-height:38px}
+  .win.page .win-body{padding-top:10px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .win,.win.page{animation:none}
+  .shop-item,.technique-item{transition:none}
+}

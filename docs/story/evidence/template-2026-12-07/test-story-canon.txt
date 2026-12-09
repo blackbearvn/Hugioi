@@ -1,0 +1,11 @@
+✔ mọi chủ đề và lựa chọn thị trấn cũ vẫn đọc, lưu và khóa lựa chọn qua engine thật (226.189572ms)
+✔ hội thoại không kể thay lựa chọn cốt truyện chưa xảy ra và có ID gọi lại rõ ràng (8.484504ms)
+✔ mọi lời thỉnh giáo thị trấn vẫn chạy độc lập với MC Thể tu và không đổi phần thưởng (156.194919ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.913131

@@ -1,0 +1,9 @@
+# Rà soát xưng hô hiện đại — docs/story/kich_ban_hoi_thoai_hu_gioi.md
+- CẦN SỬA: 0 | XEM LẠI: 2
+
+## XEM LẠI (đọc ngữ cảnh rồi quyết)
+- Dòng 257 [Mộc Thanh Hoa] `mình` (ngoài ngoặc (dẫn/ghi chú/hệ thống)): …hách, cũng chẳng mang trong mình chí lớn kinh thiên động địa…
+    gợi ý: ta (nếu là đại từ); 'thân mình/ một mình/ mình rồng' là danh từ, giữ được
+- Dòng 3893 [Vũ Tiểu Thanh] `bạn` (thoại): …u thì nhớ chỗ cuối còn thấy bạn đồng hành. Đừng cả hai cùng…
+    gợi ý: đạo hữu / huynh / ngươi / bằng hữu (nếu là danh từ thì giữ được); lời hệ thống gọi người chơi: dùng --allow bạn nếu đã khai báo
+

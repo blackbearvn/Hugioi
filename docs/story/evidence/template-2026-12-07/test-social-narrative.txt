@@ -1,0 +1,10 @@
+✔ lời chào đạo hữu không mặc định đạo thân cầm kiếm, bị thương hay vừa bế quan (27.898082ms)
+✔ cả năm vai trò giữ ba bước yêu cầu và thưởng thật cho đạo thân Thể tu (249.629046ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.483231

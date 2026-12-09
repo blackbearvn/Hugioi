@@ -1,0 +1,55 @@
+/* Phân loại linh căn (tài liệu B2): ba nhóm tách bạch.
+   - Ngũ hành cơ bản: Ngụy (tạp) < Tứ hành < Tam hành < Song < Thiên. Thiên = MỘT hệ thuần, không biến thể.
+   - Dị linh căn: biến thể cao cấp của một hệ ngũ hành (Băng/Lôi/Phong/Độc), có thế mạnh riêng. KHÁC Thiên linh căn.
+   - Chí tôn: Hỗn Độn (không gieo bẩm sinh, chỉ thức tỉnh sau lôi kiếp).
+   Dữ liệu thuần, không DOM/RNG; luật nằm ở engine/rules. */
+const root = typeof window !== 'undefined' ? window : globalThis;
+
+  const ELEMENTS = ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'];
+
+  /* effects cộng vào rootEffects(); from = các hệ gốc có thể sinh ra Dị này (chỉ số trong ELEMENTS). */
+  const DI_LINH_CAN = {
+    bang: { name: 'Băng', from: [2], role: 'Hộ thể · dưỡng khí', desc: 'Thủy linh căn dị biến, sở trường phòng ngự và linh lực; khắc hệ gốc, không chịu tương khắc ngược.', effects: { guard: .08, mp: .10 } },
+    loi: { name: 'Lôi', from: [3, 2], role: 'Công phạt · bạo kích', desc: 'Hỏa hoặc Thủy linh căn dị biến, sở trường công phạt; khắc hệ gốc, không chịu tương khắc ngược.', effects: { attack: .10, crit: .05 } },
+    phong: { name: 'Phong', from: [1, 2], role: 'Tốc độ · né tránh', desc: 'Biến thể của Mộc hoặc Thủy; khắc hệ gốc và không bị hệ gốc khắc.', effects: { dodge: .10, sta: .10 } },
+    doc: { name: 'Độc', from: [1, 4], role: 'Sinh cơ · công phạt', desc: 'Mộc hoặc Thổ linh căn dị biến, tăng sinh lực và công kích; khắc hệ gốc, không chịu tương khắc ngược.', effects: { hp: .05, attack: .05 } }
+  };
+  const DI_KEYS = Object.keys(DI_LINH_CAN);
+
+  /* Linh căn ngũ hành có cơ hội hóa Hỗn Độn sau khi vượt lôi kiếp:
+     nền + Vận Khí + bảo hiểm cộng dồn theo số lần vượt kiếp mà chưa hóa. */
+  const CHAOS = { base: .01, luck: .005, pity: .015, pityMax: .15, cap: .25 };
+
+  /* group: nhóm hiển thị; order: thứ hạng trong nhóm (cao = mạnh). */
+  const GROUPS = [
+    { id: 'ngu_hanh', name: 'Ngũ hành cơ bản', lead: 'Số hệ đạt từ 50 điểm quyết định loại. Càng ít hệ, linh lực càng tinh thuần.' },
+    { id: 'di', name: 'Dị linh căn', lead: 'Linh căn ngũ hành dị biến, hấp thu linh khí nhanh hơn Thiên linh căn; mỗi hệ có sở trường hộ thể hoặc công phạt riêng.' },
+    { id: 'chi_ton', name: 'Chí tôn', lead: 'Linh căn hiếm có bậc nhất, vượt ngoài ngũ hành thông thường.' }
+  ];
+  const TYPES = {
+    'Vô': { group: 'ngu_hanh', order: -1, how: 'Không hệ nào đạt 50 điểm', desc: 'Căn cơ dẫn khí mỏng manh, Pháp tu tiến cảnh rất chậm. Vẫn có thể cầu đạo, hoặc chọn rèn nhục thân theo đường Thể tu.' },
+    'Ngụy': { group: 'ngu_hanh', order: 0, how: 'Cả năm hệ đều đạt từ 50 điểm', desc: 'Ngũ hành pha tạp, hấp thu linh khí chậm. Kiên trì vượt lôi kiếp vẫn có cơ hội thức tỉnh Hỗn Độn linh căn.' },
+    'Tứ hành': { group: 'ngu_hanh', order: 1, how: 'Bốn hệ đạt từ 50 điểm', desc: 'Tiềm lực hạn chế, cần đan dược hỗ trợ để vượt bình cảnh.' },
+    'Tam hành': { group: 'ngu_hanh', order: 2, how: 'Ba hệ đạt từ 50 điểm', desc: 'Chân linh căn: ổn định, đủ sức trúc cơ và tiến xa.' },
+    'Song': { group: 'ngu_hanh', order: 3, how: 'Hai hệ đạt từ 50 điểm', desc: 'Tốc độ nhanh, dễ vượt các bình cảnh nhỏ.' },
+    'Thiên': { group: 'ngu_hanh', order: 4, how: 'Đúng một hệ thuần', desc: 'Một hệ ngũ hành tinh thuần, hấp thụ linh khí cực nhanh. Không có biến thể hay thế mạnh riêng như Dị.' },
+    'Dị': { group: 'di', order: 0, how: 'Một hệ gốc biến dị: Băng, Lôi, Phong hoặc Độc', desc: 'Linh căn dị biến thành Băng, Lôi, Phong hoặc Độc, mỗi hệ mang sở trường tu hành riêng.' },
+    'Hỗn Độn': { group: 'chi_ton', order: 0, how: 'Chỉ có thể thức tỉnh sau khi vượt lôi kiếp', desc: 'Giữ các hệ thành phần ban đầu; khắc ngũ hành và dị, không bị khắc.' }
+  };
+
+  /* Tên đầy đủ: Dị theo biến thể ("Băng Linh Căn"), các loại đặc biệt viết hoa, còn lại viết thường. */
+  function label(type, sub) {
+    if (type === 'Dị') return (DI_LINH_CAN[sub] ? DI_LINH_CAN[sub].name + ' ' : 'Dị ') + 'Linh Căn';
+    if (type === 'Vô') return 'Vô linh căn';
+    return type === 'Hỗn Độn' ? type + ' Linh Căn' : type + ' linh căn';
+  }
+  /* Hệ gốc được ngũ hành nâng lên 50+ của Dị (dùng khi bản lưu cũ chưa có rootSub). */
+  function diFromRoots(roots) {
+    const i = roots.reduce((b, v, k) => v > roots[b] ? k : b, 0);
+    return ['loi', 'phong', 'bang', 'loi', 'doc'][i];
+  }
+
+  const API = { ELEMENTS, DI_LINH_CAN, DI_KEYS, CHAOS, GROUPS, TYPES, label, diFromRoots };
+  root.HU_ROOTS = API;
+  export default API;
+export { API as 'module.exports' };

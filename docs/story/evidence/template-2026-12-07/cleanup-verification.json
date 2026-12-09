@@ -1,0 +1,26 @@
+{
+  "scopedMarkdownFiles": [
+    "README.md",
+    "asset-sources/story/README.md",
+    "docs/story/README.md",
+    "docs/story/bien_tap_theo_template_2026-12-07.md",
+    "docs/story/thiet_ke_hoi_thoai_hu_gioi.md",
+    "docs/dai_hoi_tong_mon.md",
+    "docs/thiet_ke_cot_truyen_tu_tien.md",
+    "docs/story/kich_ban_hoi_thoai_hu_gioi.md",
+    "docs/kich_ban_dai_hoi_tong_mon.md"
+  ],
+  "checkedLocalLinks": 52,
+  "brokenLinks": [],
+  "changedProtectedFiles": [],
+  "missingEvidenceLogs": [],
+  "gitDiffCheckExit": 0,
+  "gitDiffCheckOutput": "",
+  "stateLines": 147,
+  "finalReadback": "complete",
+  "removedFilesAbsent": 26,
+  "renamedCheckpointVerified": true,
+  "activeCodeReferencesToRemovedFiles": 0,
+  "finalProtectedFilesUnchanged": 18,
+  "finalGitDiffCheckExit": 0
+}

@@ -1,0 +1,18 @@
+{
+  "runs": 500,
+  "quests": 47,
+  "stages": 112,
+  "choices": 289,
+  "memories": 22,
+  "terminalPaths": 513,
+  "coveredPaths": 513,
+  "coveredChoices": 289,
+  "completed": 30500,
+  "commands": 70500,
+  "saves": 70500,
+  "openingScenes": 5000,
+  "originParts": 21000,
+  "memoryChecks": 22000,
+  "maxVars": 48,
+  "result": "pass"
+}

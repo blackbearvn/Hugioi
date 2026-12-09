@@ -1,0 +1,185 @@
+/* HƯ GIỚI · LỚP GIAO DIỆN IDLE
+ * Nạp sau shell.css/screens.css. Chỉ thêm: thanh tài nguyên, thanh tu vi,
+ * nút đột phá đại cảnh giới, sân khấu AFK sống động, tab dưới kiểu mobile idle, popup bế quan. */
+
+/* ===== THANH TÀI NGUYÊN (trong stage-hud) ===== */
+.stage-rate{display:none!important}
+.idle-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%;margin-left:auto;pointer-events:auto}
+.idle-chip{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:999px;
+  background:linear-gradient(180deg,#181c25ef,#0d0f14d9);border:1px solid #505e7e;color:#f7f2ea;
+  font:800 14px/1 var(--font);font-variant-numeric:tabular-nums;box-shadow:0 2px 10px #0008,inset 0 1px 0 #ffffff14;backdrop-filter:blur(3px)}
+.idle-chip .chip-ico{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0e1015;border:1px solid #485471;font-size:13px;line-height:1;color:#e6d4b4}
+.idle-chip .chip-ico img{width:16px;height:16px;object-fit:contain;display:block}
+.idle-chip.stone{border-color:#8f7535;max-width:100%}.idle-chip.stone b{color:#f6de92}
+.idle-chip.stone .chip-ico{flex:none}
+.idle-chip.stone .chip-balance{min-width:0}
+.idle-chip.stone .chip-balance b{white-space:normal;overflow-wrap:anywhere}
+.idle-chip.rate b{color:#eadabe}
+.idle-chip.dao .chip-ico{color:#d9b6ff}.idle-chip.dao b{color:#e6ccff}
+.idle-chip .chip-gain{position:absolute;right:6px;top:-4px;font:800 13px var(--font);color:#fff1b8;text-shadow:0 1px 4px #000,0 0 10px #e5b13f;pointer-events:none;animation:chipGain 1.3s ease-out forwards;white-space:nowrap}
+@keyframes chipGain{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.idle-chip.bump{animation:chipBump .35s ease-out}
+@keyframes chipBump{40%{transform:scale(1.08);border-color:#f2d679}}
+
+/* ===== CỤM ĐIỀU KHIỂN DƯỚI SÂN KHẤU ===== */
+.idle-deck{position:absolute;z-index:4;left:14px;right:14px;bottom:58px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.idle-deck>*{pointer-events:auto;width:min(100%,640px)}
+#game[data-layout="portrait"] .idle-deck{left:8px;right:8px;bottom:54px;gap:6px}
+#stage{--deck-h:0px}
+
+/* Nút đột phá đại cảnh giới: chỉ hiện khi đã viên mãn và đủ tu vi */
+.peak-cta{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:14px;border:1px solid #f2d679;
+  background:linear-gradient(180deg,#6b4f12,#3a2a08);color:#fff2c2;font:900 17px/1.2 var(--serif);letter-spacing:.04em;
+  box-shadow:0 0 0 1px #0008,0 0 26px #f2c95a66,inset 0 1px 0 #ffe9a655;animation:peakPulse 1.5s ease-in-out infinite}
+.peak-cta small{font:700 12px var(--font);letter-spacing:.02em;color:#e8d7a0}
+.peak-cta:hover{filter:brightness(1.12)}
+.peak-cta[hidden]{display:none}
+@keyframes peakPulse{50%{transform:scale(1.025);box-shadow:0 0 0 1px #0008,0 0 40px #ffd45caa,inset 0 1px 0 #ffe9a655}}
+
+@media(max-width:620px){.idle-chip{font-size:13px;padding:3px 9px 3px 4px}}
+
+/* Hero luôn nằm phía trên cụm điều khiển */
+#stage .hero-wrap{bottom:calc(var(--deck-h) + 84px);--hero-unit:clamp(120px,19vmin,185px)}
+#game[data-layout="portrait"] #stage .hero-wrap{bottom:calc(var(--deck-h) + 62px);--hero-unit:clamp(100px,20vmin,140px)}
+#game[data-stage="combat"] .hero-wrap{bottom:calc(var(--deck-h) + 60px)}
+#stage .enemy-wrap{bottom:calc(var(--deck-h) + 68px)}
+#game[data-layout="portrait"] #stage .enemy-wrap{bottom:calc(var(--deck-h) + 58px)}
+#stage .idle-quote{left:50%;transform:translateX(-50%);top:54px;bottom:auto;max-width:min(420px,70%);text-align:center}
+#game[data-layout="portrait"] #stage .idle-quote{display:none}
+
+/* ===== SÂN KHẤU AFK SỐNG ĐỘNG ===== */
+.qi-orb{position:absolute;z-index:6;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff,#e6d4b4 45%,#3fb6d9);box-shadow:0 0 12px #dbc193,0 0 26px #d3b37baa;animation:orbFly var(--t,1s) cubic-bezier(.4,.05,.6,1) forwards}
+@keyframes orbFly{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:.2;transform:translate(var(--tx),var(--ty)) scale(1)}}
+.stage-scene.low-fx .qi-orb{display:none}
+@media(prefers-reduced-motion:reduce){.qi-orb{animation:none!important}}
+
+/* ===== ĐỘ TẦNG / TỰ ĐỘT PHÁ ===== */
+.stage-pips{display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 0;align-items:center}
+.stage-pips i{width:7px;height:7px;border-radius:50%;background:#171b24;border:1px solid #46526e}
+.stage-pips i.done{background:#dbc193;border-color:#efe2ce;box-shadow:0 0 6px #d3b37b88}
+.stage-pips i.now{background:#f2d679;border-color:#fff2c2;box-shadow:0 0 8px #f2c95aaa;animation:pulse 1.6s ease-in-out infinite}
+.stage-pips i.peak{border-radius:2px;transform:rotate(45deg);width:7px;height:7px;margin-left:2px;border-color:#a8873a}
+.stage-pips i.peak.done,.stage-pips i.peak.now{background:#f2d679;border-color:#fff2c2}
+.btn-break.auto{opacity:1;filter:none;background:linear-gradient(160deg,#181c25,#101217);border-color:#556385;color:#e6d4b4}
+.btn-break.auto small{color:#d4bb8f}
+.btn-break.auto:disabled{opacity:.9;filter:none}
+.btn-break.ready:not(.auto){background:linear-gradient(160deg,#6b4f12,#3a2a08);color:#fff2c2}
+
+/* ===== THANH TAB DƯỚI / MENU ===== */
+#menu .badge.dot{min-width:9px;width:9px;height:9px;padding:0;top:4px;right:calc(50% - 22px);background:#ff5a3c;box-shadow:0 0 8px #ff5a3c;font-size:0;border:1px solid #242b3b;animation:pulse 1.4s ease-in-out infinite}
+#game[data-layout="portrait"] #menu{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#14171e,#0c0e13);border-color:#46526e;box-shadow:0 -8px 22px #000a;border-radius:14px}
+#game[data-layout="portrait"] #menu button{border:0;border-radius:10px;background:transparent;color:#c0c3c9}
+#game[data-layout="portrait"] #menu button.on{background:linear-gradient(180deg,#191e2a99,transparent 90%);color:var(--gold)}
+#game[data-layout="portrait"] #menu button.on::before{content:"";position:absolute;top:-4px;left:20%;right:20%;height:3px;border-radius:0 0 4px 4px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#game[data-layout="portrait"] #menu button.on img{transform:translateY(-2px) scale(1.1);transition:transform .15s}
+#game[data-layout="portrait"] #menu button .hu-game-icon{width:27px;height:27px}
+#game:not([data-layout="portrait"]) #menu button.on{box-shadow:0 0 16px #e6c16433}
+
+/* ===== MOBILE: gọn thanh trạng thái, ưu tiên sân khấu ===== */
+#game:not([data-layout="wide"]) .status-talents,
+#game:not([data-layout="wide"]) #status .info{display:none}
+@media(max-width:600px){
+  :root{--log-h:clamp(92px,13vh,130px)}
+  .log{font-size:13px}
+}
+
+/* ===== POPUP BẾ QUAN TRỞ VỀ ===== */
+
+/* Nút đột phá trên thanh trạng thái mobile: gọn, vì đã có nút lớn trên sân khấu */
+#game:not([data-layout="wide"]) .btn-break{max-width:124px;min-width:0;line-height:1.15;text-align:center}
+#game:not([data-layout="wide"]) .btn-break small{display:none}
+
+/* ===== TRANG RIÊNG TOÀN MÀN HÌNH CHO TỪNG MENU ===== */
+/* Mỗi menu (trừ Lịch luyện) mở thành một trang phủ kín cửa sổ trình duyệt, tách biệt hẳn màn chơi. */
+.wins{z-index:80}
+#game.page-open #stage,#game.page-open #logPanel,#game.page-open #status,#game.page-open #menu{visibility:hidden}
+.win.page{position:fixed;inset:0;left:0!important;top:0!important;width:auto!important;height:auto!important;max-width:none;
+  border:0;border-radius:0;box-shadow:none;min-width:0;min-height:0;animation:pageIn .18s ease-out;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  background:linear-gradient(160deg,#13151c,#0b0d12)}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}}
+.win.page.top{border:0;box-shadow:none}
+/* position + z-index: backdrop-filter biến header thành stacking context; nếu không nâng z-index
+   thì dropdown điều hướng bên trong bị kẹt dưới các nút (.btn position:relative) của nội dung. */
+.win.page>header{position:relative;z-index:30;cursor:default;touch-action:auto;padding:8px clamp(10px,2vw,22px);gap:12px;justify-content:flex-start;background:linear-gradient(180deg,#161a22f2,#101218d9);backdrop-filter:blur(6px);border-bottom:1px solid #39435b}
+.win.page>.win-body{position:relative;z-index:0}
+.win.page>header>b{flex:0 1 auto;font-size:18px}
+.win.page>header .win-close{display:none}
+.page-back{display:inline-flex;align-items:center;gap:5px;padding:8px 14px 8px 10px;border-radius:10px;border:1px solid #505e7e;background:#141820;color:#ece4d6;font:750 14px var(--font);white-space:nowrap}
+.page-back:hover{border-color:var(--gold);color:var(--gold)}
+.page-nav{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0}
+.page-nav-menu{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.page-nav-menu::-webkit-scrollbar{display:none}
+.page-nav button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;border:1px solid #3c465e;background:#12141bcc;color:#c0c3c9;font:650 13.5px var(--font);white-space:nowrap}
+.page-nav button .hu-game-icon{width:22px;height:22px}
+.page-nav button:hover{color:var(--gold);border-color:#485573}
+.page-nav button.on{color:var(--gold);border-color:var(--gold);background:#191e2a99}
+.page-nav .page-nav-toggle{display:none}
+.win.page .win-body{padding:16px clamp(12px,3vw,40px) 28px}
+.win.page .win-body>*{max-width:1280px;margin-left:auto;margin-right:auto}
+@media(min-width:900px){
+  .win.page .screen-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start}
+}
+@media(max-width:760px){.page-nav-menu button span,.page-back span{display:none}.page-nav button,.page-back{padding:7px 10px}.win.page>header>b{font-size:16px}}
+@media(max-width:420px){.win.page>header>b span{display:none}}
+
+/* Nghề phụ: toàn màn hình với nền riêng của từng nghề (đan phòng, luyện khí/chế phù, linh điền) */
+.win.page[data-window="craft"],.win.page[data-window="character"],.win.page[data-window="ranking"],.win.page[data-window="sect"]{background:linear-gradient(180deg,#07090ccc 0%,#0c0e13b3 40%,#07090ce0 100%),var(--page-bg,linear-gradient(#0c0e13,#0c0e13)) center/cover no-repeat fixed}
+.win.page[data-window="craft"]>header,.win.page[data-window="character"]>header,.win.page[data-window="ranking"]>header,.win.page[data-window="sect"]>header{background:linear-gradient(180deg,#0d0f14dd,#0d0f1488)}
+.win.page[data-window="craft"] .card,.win.page[data-window="character"] .card,.win.page[data-window="ranking"] .card,.win.page[data-window="sect"] .card{background:#0e1014cc;border-color:#414d68;backdrop-filter:blur(5px)}
+.win.page[data-window="craft"] .workshop-banner{--art:none;min-height:0;background:#0e1014b3;backdrop-filter:blur(5px);padding:16px 20px}
+.win.page[data-window="craft"] .workshop-banner::after{display:none}
+.win.page[data-window="craft"] .tabbar,.win.page[data-window="character"] .tabbar,.win.page[data-window="ranking"] .tabbar,.win.page[data-window="sect"] .tabbar{background:#0e101499;border-radius:12px;padding:0 6px}
+
+/* ===== MENU THU GỌN: ẩn cả thanh, chỉ còn icon ☰ nổi ===== */
+#menu .menu-toggle{order:-1;min-height:40px;border:1px solid #505e7e;border-radius:10px;background:#141820;color:#ece4d6}
+#menu .menu-toggle .hu-game-icon{width:20px;height:20px}
+#menu .menu-toggle:hover{border-color:var(--gold);color:var(--gold)}
+#game[data-layout="portrait"] #menu .menu-toggle{flex:0 0 44px;min-height:54px;padding:3px 0 2px;font-size:11px}
+#game[data-menu="collapsed"]{--menu-w:0px}
+#game[data-menu="collapsed"] #menu{background:none;border:0;box-shadow:none;padding:0;overflow:visible;min-width:0;min-height:0;pointer-events:none}
+#game[data-menu="collapsed"] #menu>button:not(.menu-toggle){display:none}
+#game:not([data-layout="portrait"])[data-menu="collapsed"] #menu{margin-left:calc(var(--gap) * -1);width:0}
+#game[data-layout="portrait"][data-menu="collapsed"] #menu{margin-top:calc(var(--gap) * -1);height:0}
+#game[data-menu="collapsed"] #menu .menu-toggle{position:fixed;z-index:60;pointer-events:auto;width:44px;height:44px;min-width:0;min-height:0;padding:0;
+  border-radius:12px;background:#13161df2;box-shadow:0 6px 18px #000a;
+  top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px)}
+#game[data-menu="collapsed"] #menu .menu-toggle span:not(.hu-game-icon){display:none}
+#game[data-layout="portrait"][data-menu="collapsed"] #menu .menu-toggle{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+/* chừa chỗ cho icon ☰ nổi ở góc sân khấu */
+#game:not([data-layout="portrait"])[data-menu="collapsed"] .stage-hud{padding-right:52px}
+
+/* ===== Tối ưu màn 1366×768 (laptop): sân khấu cao hơn, nhật ký gọn lại ===== */
+@media(min-width:1101px) and (max-height:820px){
+  :root{--log-h:150px;--status-w:232px}
+  #status{padding:10px;gap:7px}
+  .idle-deck{bottom:50px}
+}
+/* Nhân vật, Bảng xếp hạng, Tông môn: phủ mờ nhẹ hơn để thấy rõ tranh nền. */
+.win.page[data-window="character"],.win.page[data-window="ranking"],.win.page[data-window="sect"]{background:linear-gradient(180deg,#07090c8c 0%,#0c0e1347 45%,#07090cb0 100%),var(--page-bg,linear-gradient(#0c0e13,#0c0e13)) center/cover no-repeat fixed}
+.win.page[data-window="ranking"] .screen-body,.win.page[data-window="ranking"] .screen-title{text-shadow:0 1px 6px #000c}
+.win.page[data-window="ranking"]{background:linear-gradient(180deg,#07090cb3 0%,#0c0e1366 45%,#07090cc0 100%),var(--page-bg,linear-gradient(#0c0e13,#0c0e13)) center/cover no-repeat fixed}
+
+/* ===== BẢNG NHIỆM VỤ TRÊN MÀN CHƠI CHÍNH ===== */
+.quest-tracker{position:absolute;z-index:5;left:0;bottom:70px;display:flex;align-items:stretch;width:min(76vw,310px);max-height:34%;
+  background:linear-gradient(90deg,#0a0d12e8,#0a0d12bf);border:1px solid #8f753566;border-left:0;border-radius:0 6px 6px 0;box-shadow:0 6px 22px #000a;overflow:hidden}
+.quest-tracker[hidden]{display:none}
+.qt-tabs{flex:none;display:flex;flex-direction:column;width:28px;background:#16120acc;border-right:1px solid #8f753566}
+.qt-tab{flex:1;min-height:84px;white-space:nowrap;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);padding:8px 0;border:0;border-bottom:1px solid #8f753544;background:transparent;color:#a89c7c;font:700 12px/1 var(--font);letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.qt-tab.on{background:linear-gradient(90deg,#c9a24e33,#c9a24e11);color:#f6de92;box-shadow:inset -2px 0 0 #c9a24e}
+.qt-tab i{font-style:normal;writing-mode:horizontal-tb;transform:rotate(90deg);min-width:16px;height:16px;border-radius:8px;background:#e5b13f;color:#241a05;font:800 10px/16px var(--font);text-align:center}
+.qt-fold{flex:none;height:30px;border:0;background:#0006;color:#d9c48a;font:800 16px/1 var(--font);cursor:pointer}
+.qt-list{flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow:auto}
+.qt-list li+li{border-top:1px solid #ffffff1c}
+.qt-row{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;color:#f1ead8;text-align:left;font:inherit;cursor:pointer}
+.qt-row:hover{background:#ffffff0d}
+.qt-main{flex:1;min-width:0;display:grid;gap:2px}
+.qt-main b{font:700 13.5px/1.3 var(--font);color:#8fe3a0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qt-main small{font:500 12px/1.3 var(--font);color:#e7e0cc;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qt-row em{flex:none;font:700 12.5px/1 var(--font);font-style:normal;color:#cfc7ae;font-variant-numeric:tabular-nums}
+.qt-row.hot em{color:#f6de92}
+.qt-empty{padding:12px;color:#a89c7c;font-size:13px}
+.quest-tracker.folded{width:28px}.quest-tracker.folded .qt-list{display:none}.quest-tracker.folded .qt-tab:not(.on){display:none}
+#game[data-layout="wide"] .quest-tracker,#game[data-layout="landscape"] .quest-tracker{bottom:18px;max-height:46%;width:min(34vw,320px)}
+@media(prefers-reduced-motion:reduce){.quest-tracker{transition:none}}

@@ -1,0 +1,10 @@
+✔ lời dẫn bí cảnh và cơ duyên chung không gán giới tính, kiếm hay kết cục truyện cho đạo thân (7.485732ms)
+✔ cơ duyên ghi đúng lời dẫn trước và sau tai họa Lạc Hà, không tự đổi chương hay giới vực (224.352141ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 266.575273

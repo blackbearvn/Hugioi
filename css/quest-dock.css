@@ -1,0 +1,101 @@
+/* HƯ GIỚI · CỘT PHẢI MÀN MÁY TÍNH: ô menu lưới 5 cột (thu nhỏ được) và bảng nhiệm vụ ba tab.
+ * Nạp sau mọi tệp khác. Các layout khác: #rightRail không tạo hộp, #questDock ẩn. */
+#rightRail{display:contents}
+#questDock{display:none}
+
+/* Bố cục màn máy tính: menu lưới 5 cột ở góc TRÊN PHẢI (thanh gọn, không tiêu đề), bảng nhiệm vụ ở góc TRÁI DƯỚI dưới ấn đạo thân */
+#game[data-layout="wide"] #stage .stage-hud,#game[data-layout="wide"][data-menu="collapsed"] #stage .stage-hud{right:304px}
+#game[data-layout="wide"][data-menu="collapsed"] #stage .stage-hud{right:72px}
+
+#game[data-layout="wide"] #menu{
+  position:relative;grid-area:stage;align-self:start;justify-self:end;z-index:40;width:268px;height:auto;max-height:none;min-height:0;margin:12px 12px 0 0;padding:4px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;overflow:visible;
+  background:#0c1013e6;border:1px solid #c9a24e66;border-radius:3px;box-shadow:0 6px 22px #0009
+}
+#game[data-layout="wide"] #menu button:not(.menu-toggle){
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:4px 1px;border:0;border-radius:3px;
+  background:none;color:#d6d2c6;font-size:10.5px;line-height:1.15;text-align:center;text-shadow:0 1px 4px #000
+}
+#game[data-layout="wide"] #menu button:not(.menu-toggle) .hu-game-icon{width:26px;height:26px}
+#game[data-layout="wide"] #menu button:not(.menu-toggle):hover{background:#ffffff14;color:var(--sc-paper,#ebe2cd)}
+#game[data-layout="wide"] #menu button.on:not(.menu-toggle){background:#c9a24e1f;color:#f3dca2;box-shadow:inset 0 -2px 0 var(--sc-bronze,#c9a24e)}
+#game[data-layout="wide"] #menu .badge{position:absolute;top:2px;right:4px}
+/* Nút thu gọn: tab nhỏ treo dưới mép phải thanh menu (vùng chạm mở rộng bằng ::after) */
+#game[data-layout="wide"][data-menu] #menu .menu-toggle{
+  position:absolute;box-shadow:none;order:0;top:100%;right:-1px;display:flex;align-items:center;justify-content:center;width:46px;height:20px;min-height:0;margin:0;padding:0;
+  border:1px solid #c9a24e66;border-top:0;border-radius:0 0 3px 3px;background:#0c1013e6;color:var(--sc-dim,#a5a99f)
+}
+#game[data-layout="wide"] #menu .menu-toggle::after{content:"";position:absolute;inset:-6px -6px -14px}
+#game[data-layout="wide"] #menu .menu-toggle .hu-game-icon{width:14px;height:14px}
+#game[data-layout="wide"] #menu .menu-toggle span:not(.hu-game-icon){display:none}
+#game[data-layout="wide"][data-menu="collapsed"] #menu{display:flex;justify-content:flex-end;width:auto;margin:12px 12px 0 0;padding:0;gap:0;background:none;border:0;box-shadow:none;pointer-events:none}
+#game[data-layout="wide"][data-menu="collapsed"] #menu>button:not(.menu-toggle){display:none}
+#game[data-layout="wide"][data-menu="collapsed"] #menu .menu-toggle{position:static;width:44px;height:30px;border:1px solid #c9a24e66;border-radius:3px;pointer-events:auto}
+
+/* Bảng nhiệm vụ: ba tab, danh sách cuộn, gập được; góc trái dưới; ẩn khi đang mở một trang */
+#game[data-layout="wide"] #questDock{
+  grid-area:stage;justify-self:start;align-self:end;z-index:40;width:min(320px,30vw);max-height:min(420px,calc(100% - 360px));margin:0 0 16px 16px;
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  background:#0c1013e6;border:1px solid #c9a24e66;border-radius:3px;box-shadow:0 6px 22px #0009;color:var(--sc-paper,#ebe2cd)
+}
+#game[data-layout="wide"] #questDock[hidden],#game[data-layout="wide"].page-open #questDock{display:none}
+.qd-head{display:flex;align-items:stretch;border-bottom:1px solid #ffffff1f}
+.qd-tab{position:relative;flex:1 1 0;min-width:0;min-height:30px;padding:4px;border:0;background:none;color:var(--sc-dim,#a5a99f);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.qd-tab:hover{color:var(--sc-paper,#ebe2cd)}
+.qd-tab.on{color:#f3dca2;box-shadow:inset 0 -2px 0 var(--sc-bronze,#c9a24e)}
+.qd-tab em{display:inline-block;min-width:16px;margin-left:5px;padding:0 4px;border-radius:8px;background:var(--sc-cinnabar,#d0553d);color:#fff;font-style:normal;font-size:11px;line-height:16px}
+.qd-fold{flex:0 0 30px;border:0;border-left:1px solid #ffffff1f;background:none;color:var(--sc-dim,#a5a99f);cursor:pointer}
+.qd-list{margin:0;padding:4px;list-style:none;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#c9a24e66 transparent}
+.qd-row{display:flex;gap:9px;align-items:flex-start;width:100%;padding:6px 8px;border:0;border-radius:3px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.qd-row:hover:not(:disabled),.qd-row:focus-visible{background:#ffffff12}
+.qd-row:disabled{cursor:default}
+.qd-mark{flex:0 0 20px;height:20px;display:grid;place-items:center;border:1px solid #ffffff3d;border-radius:50%;font-size:12px;color:var(--sc-dim,#a5a99f)}
+.qd-row.is-ready .qd-mark{border-color:var(--sc-bronze,#c9a24e);background:#c9a24e33;color:#f3dca2;font-weight:700}
+.qd-row.is-done{opacity:.55}
+.qd-row.is-locked{opacity:.6}
+.qd-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.qd-text b{font-weight:600;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.qd-text small{font-size:11.5px;line-height:1.35;color:var(--sc-dim,#a5a99f);overflow-wrap:anywhere}
+.qd-bar{display:block;height:3px;margin-top:4px;border-radius:2px;background:#ffffff2e;overflow:hidden}
+.qd-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d2c,#c9a24e,#efd88f)}
+.qd-empty{padding:12px;text-align:center;font-size:12.5px;color:var(--sc-dim,#a5a99f)}
+
+
+/* Màn thấp (cao ≤ 560px): ấn đạo thân gọn; menu vẫn ở góc trên phải nhưng nhỏ hơn; bảng nhiệm vụ nằm dưới ấn đạo thân */
+@media(max-height:560px){
+  #game[data-layout="wide"] #stage .stage-hud{left:272px;right:276px}
+  #game[data-layout="wide"][data-menu="collapsed"] #stage .stage-hud{right:64px}
+  #game[data-layout="wide"] #stage .stage-hud{gap:6px;align-items:flex-start}
+  #game[data-layout="wide"] #stage .stage-weather{display:none}
+  #game[data-layout="wide"] .stage-rate{margin-left:0}
+  body:has(#game[data-layout="wide"]) .chat-bubble{left:auto;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  body:has(#game[data-layout="wide"]) .chat-bubble-panel{left:auto;right:0}
+  body:has(#game[data-layout="wide"]) .chat-bubble-panel::after{left:auto;right:18px}
+  #game[data-layout="wide"] #menu{width:252px;margin:8px 10px 0 0;padding:3px}
+  #game[data-layout="wide"] #menu button:not(.menu-toggle){min-height:44px;font-size:10px}
+  #game[data-layout="wide"] #menu button:not(.menu-toggle) .hu-game-icon{width:22px;height:22px}
+  #game[data-layout="wide"] #questDock{width:250px;max-height:calc(100% - 226px);margin:0 0 8px 12px}
+  .qd-tab{min-height:28px;font-size:12px}
+  .qd-row{padding:5px 8px}
+  .qd-text b{font-size:12.5px}
+  .qd-text small{font-size:11px}
+  #game[data-layout="wide"] #status{width:250px;margin:8px 0 0 12px;gap:5px}
+  #game[data-layout="wide"] #status::before{inset:-12px -60px -24px -18px}
+  #game[data-layout="wide"] .status-head{gap:9px}
+  #game[data-layout="wide"] .status-avatar{width:38px;height:42px}
+  #game[data-layout="wide"] .status-title h2{font-size:20px}
+  #game[data-layout="wide"] .status-name{font-size:12px}
+  #game[data-layout="wide"] .status-progress{margin-bottom:2px}
+  #game[data-layout="wide"] .status-progress-head{margin-bottom:3px;font-size:11.5px}
+  #game[data-layout="wide"] .status-progress .bar{height:3px}
+  #game[data-layout="wide"] .status-progress .bar-text{top:-17px;font-size:11.5px}
+  #game[data-layout="wide"] .status-progress-head b{display:none}
+  #game[data-layout="wide"] .status-vitals{gap:6px}
+  #game[data-layout="wide"] .vital-row{padding-bottom:0;font-size:11.5px}
+  #game[data-layout="wide"] .vital-row .vital-label{display:inline;margin:0;font-size:11.5px}
+  #game[data-layout="wide"] .vital-row .meter{height:3px}
+  #game[data-layout="wide"] .vital-row .meter small{top:-15px;font-size:11.5px}
+  #game[data-layout="wide"] .btn-break{min-height:28px;padding:3px 10px;font-size:13px}
+  #game[data-layout="wide"] .status-foot{gap:8px}
+  #game[data-layout="wide"] .save-state,#game[data-layout="wide"] .account-exit{font-size:11px}
+}

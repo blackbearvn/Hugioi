@@ -1,0 +1,20 @@
+✔ Tình huống nguy cấp được xếp theo độ gấp: sinh lực > thọ nguyên > đột phá > linh điền (86.993492ms)
+✔ Cảnh báo có hồi chiêu theo từng việc và nhắc rõ hơn khi nguy hiểm kéo dài, hết tình huống thì quên (2.64576ms)
+✔ Thọ nguyên sắp cạn và tu vi đầy sinh nhắc việc đúng số liệu (2.606503ms)
+✔ Sự kiện: đột phá được khen đúng loại, nhiệm vụ qua nửa được khen một lần, lần đầu quan sát không khen nhầm (2.810932ms)
+✔ Về lại sau khi vắng: chỉ chào khi vắng từ 5 phút, kèm việc cần làm thật (1.794012ms)
+✔ Hiểu ý người chơi: gõ có dấu, không dấu, nhiều cách hỏi (6.719474ms)
+✔ Trả lời bằng số liệu thật của nhân vật (3.092368ms)
+✔ Nhớ chủ đề: "còn gì nữa" đọc tiếp danh sách gợi ý, hết thì bảo đi làm (3.395587ms)
+✔ Hỏi lặp lần thứ ba bị trêu; nhiệm vụ/hủy trả về hành động cho giao diện (2.347473ms)
+✔ Câu lạ không bịa: gợi ý việc thật thay vì trả lời chung chung (1.920301ms)
+✔ hỏi Linh Hồ hướng dẫn tân thủ mở tham quan, kể cả khi hỏi lặp nhiều lần (1.657778ms)
+✔ Lời phiếm có điều kiện chỉ nói khi đúng bối cảnh, và không lặp liên tiếp (4.484489ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.280797

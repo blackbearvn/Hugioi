@@ -1,0 +1,14 @@
+/* Cột phải màn đăng nhập: giới thiệu ngắn, chỉ trang trí (aria-hidden), ẩn trên màn hẹp. */
+.auth-showcase{position:absolute;z-index:2;right:clamp(40px,6vw,110px);bottom:clamp(40px,9vh,96px);width:min(380px,30vw);display:none;
+  color:#efe6d0;text-shadow:0 2px 14px #000d,0 0 4px #000a;pointer-events:none}
+.auth-showcase-kicker{display:block;font:600 11px/1 var(--sans,system-ui);letter-spacing:.28em;text-transform:uppercase;color:#e2c77d;margin-bottom:14px}
+.auth-showcase-kicker::before{content:"";display:inline-block;width:34px;height:1px;background:#e2c77d;vertical-align:middle;margin-right:12px}
+.auth-showcase-line{margin:0 0 26px;font:400 clamp(30px,3.2vw,46px)/1.15 var(--display,var(--serif,serif));color:#fff7e3}
+.auth-showcase-line em{display:block;font-style:normal;color:#f0cf7a}
+.auth-showcase-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.auth-showcase-list li{display:grid;gap:3px;padding-left:16px;border-left:2px solid #e2c77d88}
+.auth-showcase-list b{font:700 15px/1.2 var(--sans,system-ui);color:#f6e7b8;letter-spacing:.04em}
+.auth-showcase-list span{font:400 13.5px/1.45 var(--sans,system-ui);color:#dcd5c2}
+@media(min-width:1000px){.auth-showcase{display:block}}
+@media(min-width:1000px) and (max-height:420px){.auth-showcase-list{display:none}}
+@media(prefers-reduced-motion:no-preference){.auth-showcase{animation:authShowIn .9s .5s both ease-out}@keyframes authShowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}

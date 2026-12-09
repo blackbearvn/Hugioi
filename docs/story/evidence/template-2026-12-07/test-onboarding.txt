@@ -1,0 +1,20 @@
+✔ Linh Hồ tự mở từng nơi và chỉ bằng mũi tên, không cần bảng chọn khu vực (79.623268ms)
+✔ tải lại tiếp tục đúng điểm dừng; Để sau được tôn trọng và gọi Linh Hồ mở lại được (10.871084ms)
+✔ tiến độ và lựa chọn ẩn tách theo tài khoản, nhân vật và lần tạo lại (5.240023ms)
+✔ hoàn tất tham quan chuyển sang nhiệm vụ; xem lại vẫn dùng được sau khi hết nhiệm vụ (12.23435ms)
+✔ nhận thưởng sau tham quan luôn mở tab hành trình dù trước đó đã xem Hộp thư (6.503964ms)
+✔ bong bóng chỉ có tên, ảnh đại diện, lời dẫn và nút ẩn; gọi lại tiếp tục đúng nơi (5.945376ms)
+✔ hội thoại, hộp thoại, độ kiếp và luyện chế tạm ẩn hướng dẫn và chặn chuyển điểm (2.939174ms)
+✔ đánh dấu theo DOM mới sau refresh, bỏ dấu khi người chơi tự chuyển trang (2.827919ms)
+✔ localStorage bị chặn vẫn giữ tiến độ và lựa chọn ẩn trong phiên (4.349647ms)
+✔ Escape trong hướng dẫn đóng được; Thể tu có lời dẫn đúng khí huyết (5.980061ms)
+✔ đọc xong Linh Hồ tự dẫn sang nơi kế tiếp; khi người chơi thao tác thì tạm dừng (6.384686ms)
+✔ thao tác vào game tạm dừng tự dẫn; ẩn thẻ không âm thầm bỏ qua lời giải thích (5.065803ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.854718

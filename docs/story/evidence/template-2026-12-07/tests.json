@@ -1,0 +1,137 @@
+[
+  {
+    "name": "opening-story",
+    "exit": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-opening-story.txt"
+  },
+  {
+    "name": "companion-brain",
+    "exit": 0,
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-companion-brain.txt"
+  },
+  {
+    "name": "intro-epilogue",
+    "exit": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-intro-epilogue.txt"
+  },
+  {
+    "name": "relations-canon",
+    "exit": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-relations-canon.txt"
+  },
+  {
+    "name": "adventures-narrative",
+    "exit": 0,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-adventures-narrative.txt"
+  },
+  {
+    "name": "onboarding",
+    "exit": 0,
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-onboarding.txt"
+  },
+  {
+    "name": "origin-story",
+    "exit": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-origin-story.txt"
+  },
+  {
+    "name": "story-expansion",
+    "exit": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-story-expansion.txt"
+  },
+  {
+    "name": "story-canon",
+    "exit": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-story-canon.txt"
+  },
+  {
+    "name": "social-narrative",
+    "exit": 0,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-social-narrative.txt"
+  },
+  {
+    "name": "dialogue-typewriter",
+    "exit": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-dialogue-typewriter.txt"
+  },
+  {
+    "name": "story-scenes",
+    "exit": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-story-scenes.txt"
+  },
+  {
+    "name": "quest-chain",
+    "exit": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-quest-chain.txt"
+  },
+  {
+    "name": "narrative-main",
+    "exit": 0,
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-narrative-main.txt"
+  },
+  {
+    "name": "quests-mail",
+    "exit": 0,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "log": "docs/story/evidence/template-2026-12-07/test-quests-mail.txt"
+  }
+]

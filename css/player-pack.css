@@ -1,0 +1,79 @@
+/* Nhân vật WebP 512×512. Điểm neo đạo thân trên đài tu luyện
+ * độc lập với kích thước và hướng màn hình. */
+html.hg-realistic-player #stage .hero-wrap img#heroSprite {
+  width: 124%;
+  height: 124%;
+  bottom: -8%;
+  max-width: none;
+  object-fit: contain;
+  transform: translateX(-50%);
+  image-rendering: auto;
+  filter: drop-shadow(0 9px 10px #080d1bd0) drop-shadow(0 0 9px #8bbad055);
+  pointer-events: none;
+}
+/* Màn tu luyện chỉ giữ bóng đổ tự nhiên, bỏ quầng xanh quanh đạo thân. */
+html.hg-realistic-player #game[data-stage="idle"] #stage .hero-wrap img#heroSprite {
+  filter: drop-shadow(0 9px 10px #080d1bd0);
+}
+html.hg-realistic-player .trib-actor img#tribHero {
+  width: 148%;
+  height: 148%;
+  bottom: -12%;
+  max-width: none;
+  object-fit: contain;
+  transform: translateX(-50%);
+  image-rendering: auto;
+}
+@media (max-width: 600px) {
+  html.hg-realistic-player #stage .hero-wrap img#heroSprite {
+    width: 122%; height: 122%; bottom: -8%;
+  }
+  html.hg-realistic-player .trib-actor img#tribHero {
+    width: 152%; height: 152%; bottom: -13%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.hg-realistic-player #heroSprite,
+  html.hg-realistic-player #tribHero { transition: none !important; }
+}
+
+/* Đài tu luyện là một tọa độ duy nhất trong sân khấu, không dựa vào
+ * chiều cao của thanh điều khiển. Giữ tâm X=50% khi chuyển desktop/mobile,
+ * landscape/portrait và để vị trí chiến đấu riêng cho đối thủ.
+ * Dịch xuống 4% chiều cao sân khấu để đạo thân đứng đúng tâm bát quái. */
+#game[data-stage="idle"] #stage {
+  --cultivation-altar-x: 50%;
+  --cultivation-altar-y: 72%;
+}
+html.hg-realistic-player #game[data-stage="idle"] #stage #heroActor {
+  left: var(--cultivation-altar-x);
+  top: var(--cultivation-altar-y);
+  bottom: auto;
+  transform: translate(-50%, -100%);
+  transition: none;
+}
+/* Chuyển cảnh chiến đấu không được kéo lệch vị trí đạo thân khi trở về đài. */
+@media (orientation: portrait), (orientation: landscape) {
+  html.hg-realistic-player #game[data-stage="idle"] #stage #heroActor {
+    left: 50%;
+    top: var(--cultivation-altar-y);
+    bottom: auto;
+  }
+}
+
+/* Khi không đối đầu yêu thú, đạo thân vẫn đứng tại tâm bí cảnh. */
+#game[data-stage="combat"][data-explore-kind="npc"] #stage .hero-wrap,
+#game[data-stage="combat"][data-explore-kind="encounter"] #stage .hero-wrap{
+  left:50%;
+}
+
+/* Lịch luyện: căn chân nhân vật vào phần đất ở tiền cảnh (thay vì giữa ảnh).
+   Sprite 512px có khoảng trống phía dưới chân; giữ điểm neo chân đã dùng chung
+   cho hai tư thế đi bộ / nghỉ ngơi và mọi kích thước màn hình. */
+html.hg-realistic-player #game[data-stage="combat"] #stage #heroActor{
+  left:50%!important;
+  top:87%;
+  bottom:auto!important;
+  transform:translate(-50%,-100%);
+  transition:none;
+}

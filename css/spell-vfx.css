@@ -1,0 +1,66 @@
+/* HƯ GIỚI · THẦN THÔNG DỰNG BẰNG CSS/SVG (xem client/ui/spell-vfx.js).
+ * Mọi luật nằm dưới .spell-vfx để không đụng .vfx-* của chuỗi ảnh; tên .sp-ring/.sp-particle đổi riêng vì trùng
+ * với vòng sáng và hạt của css/vfx.css. Lớp hiệu ứng nằm trong .battle-vfx nên tự ẩn khi giảm chuyển động. */
+.spell-vfx { --fx: #f4ca76; position: absolute; inset: 0; color: var(--fx); pointer-events: none; isolation: isolate; contain: layout style; }
+.spell-vfx *, .spell-vfx *::before, .spell-vfx *::after { box-sizing: border-box; }
+.spell-vfx .spell-camera, .spell-vfx .spell-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.spell-vfx .sp-particle { position: absolute; z-index: 3; pointer-events: none; will-change: transform,opacity; }
+.spell-vfx .sword-formation { z-index: 1; }
+.spell-vfx .sp-ring { width: 120px; height: 120px; border: 1px solid currentColor; border-radius: 50%; box-shadow: 0 0 10px color-mix(in srgb,currentColor 30%,transparent),inset 0 0 8px color-mix(in srgb,currentColor 15%,transparent); }
+.spell-vfx .vfx-ground-ring { width: 200px; height: 72px; border: 2px solid currentColor; border-radius: 50%; box-shadow: 0 0 14px color-mix(in srgb,currentColor 40%,transparent); }
+.spell-vfx .vfx-charge { width: 75px; height: 75px; background: radial-gradient(ellipse,#fffbd6 0%,currentColor 7%,color-mix(in srgb,currentColor 30%,transparent) 22%,transparent 67%); }
+.spell-vfx .vfx-bloom { width: 185px; height: 185px; background: radial-gradient(ellipse,#fff8de 0%,currentColor 7%,color-mix(in srgb,currentColor 55%,transparent) 14%,color-mix(in srgb,currentColor 12%,transparent) 35%,transparent 68%); mix-blend-mode: screen; }
+.spell-vfx .vfx-spark { width: 3px; height: 3px; background: #fff3ce; box-shadow: 0 0 5px currentColor,0 0 12px currentColor; border-radius: 50%; }
+.spell-vfx .vfx-streak { width: 33px; height: 1.5px; border-radius: 50%; background: linear-gradient(90deg,transparent,currentColor,#fff8dd); box-shadow: 0 0 6px currentColor; }
+.spell-vfx .sword-flight { width: 86px; height: 14px; filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px color-mix(in srgb,currentColor 35%,transparent)); }
+.spell-vfx .sword-flight .blade { position: absolute; top: 4px; left: 23px; width: 63px; height: 6px; background: linear-gradient(0deg,currentColor,#fffce9 48%,#fffce9 56%,currentColor); clip-path: polygon(0 0,84% 8%,100% 50%,84% 92%,0 100%,7% 50%); }
+.spell-vfx .sword-flight .guard { position: absolute; left: 21px; top: 0; width: 4px; height: 14px; background: linear-gradient(0deg,currentColor,#fff6dc,currentColor); clip-path: polygon(0 0,100% 12%,60% 50%,100% 88%,0 100%,25% 50%); }
+.spell-vfx .sword-flight .hilt { position: absolute; left: 7px; top: 5px; width: 15px; height: 4px; background: repeating-linear-gradient(90deg,currentColor 0 3px,#fff5db 3px 4px); }
+.spell-vfx .sword-flight .tail { position: absolute; left: -108px; top: 5px; width: 133px; height: 4px; background: linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 15%,transparent) 20%,currentColor); clip-path: polygon(0 49%,100% 0,100% 100%,0 51%); opacity: .6; }
+.spell-vfx .sword-rain .tail { width: 160px; left: -135px; height: 3px; top: 5.5px; }
+.spell-vfx .sword-sky-gate { width: 192px; height: 48px; border: 1px solid currentColor; border-radius: 50%; background: radial-gradient(ellipse,color-mix(in srgb,currentColor 12%,transparent),transparent 65%); box-shadow: 0 0 15px color-mix(in srgb,currentColor 25%,transparent),inset 0 0 12px color-mix(in srgb,currentColor 15%,transparent); }
+.spell-vfx .sword-sky-gate::after { position: absolute; inset: 7px 20px; border: 1px dashed currentColor; border-radius: 50%; opacity: .5; content: ''; }
+.spell-vfx .sword-sky-gate svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; filter: drop-shadow(0 0 4px currentColor); }
+.spell-vfx .sword-sky-gate text { fill: currentColor; stroke: none; font: 13px serif; text-anchor: middle; }
+.spell-vfx .sky-sigil-spin { transform-origin: 100px 100px; }
+.spell-vfx .sword-rain-drop .tail { width: 180px; left: -155px; opacity: .65; }
+.spell-vfx .sword-impact { width: 48px; height: 76px; background: radial-gradient(ellipse at 50% 75%,#fffce3 0 5%,currentColor 13%,color-mix(in srgb,currentColor 35%,transparent) 28%,transparent 66%); filter: drop-shadow(0 0 7px currentColor); }
+.spell-vfx .sword-flight.finisher { width: 172px; height: 28px; }
+.spell-vfx .sword-flight.finisher .blade { width: 126px; left: 46px; height: 12px; top: 8px; }
+.spell-vfx .sword-flight.finisher .guard { left: 42px; height: 28px; width: 8px; }
+.spell-vfx .sword-flight.finisher .hilt { left: 14px; top: 10px; width: 30px; height: 8px; }
+.spell-vfx .sword-flight.finisher .tail { width: 250px; left: -205px; top: 10px; height: 8px; }
+.spell-vfx .vfx-slash { width: 180px; height: 60px; border-top: 3px solid #fff5d6; border-radius: 50%; filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 15px currentColor); }
+.spell-vfx .fireball { width: 76px; height: 76px; background: radial-gradient(ellipse at 60% 50%,#fff7d2 0 9%,#ffdf6c 15%,currentColor 32%,transparent 68%); filter: drop-shadow(0 0 8px currentColor); }
+.spell-vfx .fireball::before { position: absolute; right: 40px; top: 18px; width: 180px; height: 40px; background: linear-gradient(90deg,transparent,currentColor,#fff4bd); clip-path: polygon(0 35%,40% 10%,22% 37%,77% 0,65% 30%,100% 24%,100% 80%,60% 70%,35% 100%,50% 67%,10% 76%); content: ''; opacity: .7; }
+.spell-vfx .fire-petal { width: 45px; height: 115px; transform-origin: 50% 100%; border-radius: 100% 0 100% 0; background: radial-gradient(ellipse at 85% 75%,#fff0c6,currentColor 32%,color-mix(in srgb,currentColor 30%,transparent) 60%,transparent 85%); border-right: 1px solid color-mix(in srgb,currentColor 80%,white); mix-blend-mode: screen; }
+.spell-vfx .fire-tongue { width: 23px; height: 75px; border-radius: 80% 5% 65% 30%; background: linear-gradient(0deg,transparent,currentColor 40%,#ffe6a0 85%,transparent); filter: blur(.6px); }
+.spell-vfx .fire-smoke { width: 130px; height: 90px; background: radial-gradient(ellipse,color-mix(in srgb,currentColor 20%,#25181a),transparent 66%); border-radius: 50%; filter: blur(5px); }
+.spell-vfx .storm-cloud { width: 330px; height: 110px; background: radial-gradient(ellipse at 25% 60%,#46597755,transparent 45%),radial-gradient(ellipse at 56% 55%,#7c8ba955,transparent 40%),radial-gradient(ellipse at 80% 50%,#425d7955,transparent 40%); filter: blur(5px); }
+.spell-vfx .vfx-lightning { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px currentColor); }
+.spell-vfx .vfx-lightning path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.spell-vfx .bolt-aura { stroke: currentColor; stroke-width: 11; opacity: .2; filter: blur(2px); }
+.spell-vfx .bolt-line { stroke: #ecf9ff; stroke-width: 2.3; }
+.spell-vfx .bolt-branch { stroke: currentColor; stroke-width: 1.15; opacity: .75; }
+.spell-vfx .ice-dart { width: 70px; height: 12px; clip-path: polygon(0 24%,68% 0,100% 50%,68% 100%,0 76%,24% 50%); background: linear-gradient(0deg,#4dacc3,#e3fbff 46%,#83dcee 50%,#30738d); filter: drop-shadow(0 0 5px currentColor); }
+.spell-vfx .ice-shard { width: 30px; height: 115px; transform-origin: 50% 100%; clip-path: polygon(50% 0,100% 25%,78% 86%,50% 100%,18% 90%,0 26%); background: linear-gradient(100deg,#3285a65c 0 25%,#c4faff 26%,#6bcfe5 40%,#d3faff 42%,#2d798dc9 46% 75%,#97e8ed 76%,#398aab 100%); filter: drop-shadow(0 0 5px currentColor); }
+.spell-vfx .ice-mist { width: 220px; height: 50px; border-radius: 50%; background: radial-gradient(ellipse,#a4eaf15c,transparent 66%); filter: blur(8px); }
+.spell-vfx .vfx-dome { border-radius: 50%; border: 1.5px solid #ffe8a8; background: radial-gradient(ellipse at 40% 35%,transparent 50%,color-mix(in srgb,currentColor 18%,transparent) 79%,currentColor 100%); box-shadow: inset 0 0 25px color-mix(in srgb,currentColor 17%,transparent),0 0 20px color-mix(in srgb,currentColor 26%,transparent); }
+.spell-vfx .shield-tile { width: 40px; height: 45px; clip-path: polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%); background: linear-gradient(135deg,currentColor,transparent 75%); opacity: .4; }
+.spell-vfx .hostile-bolt { width: 65px; height: 7px; color: #ef806d; background: linear-gradient(90deg,transparent,#f79378,#fff1dc); border-radius: 50%; box-shadow: 0 0 12px #e27b6188; }
+.spell-vfx .heal-leaf { width: 23px; height: 12px; border-radius: 100% 0 100% 0; background: linear-gradient(140deg,#def7bf,currentColor 40%,color-mix(in srgb,currentColor 20%,transparent)); border: 1px solid color-mix(in srgb,currentColor 60%,white); filter: drop-shadow(0 0 4px color-mix(in srgb,currentColor 50%,transparent)); }
+.spell-vfx .heal-light { width: 4px; height: 135px; border-radius: 50%; background: linear-gradient(transparent,currentColor,#f5ffe6,transparent); box-shadow: 0 0 16px currentColor; }
+.spell-vfx .heal-pillar { width: 130px; height: 240px; background: linear-gradient(0deg,color-mix(in srgb,currentColor 25%,transparent),transparent 90%); mask-image: linear-gradient(90deg,transparent,#0005 25%,#000 50%,#0005 75%,transparent); filter: blur(4px); }
+.spell-vfx .heal-plus { width: 12px; height: 12px; clip-path: polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%); background: #e9ffd0; box-shadow: 0 0 8px currentColor; }
+.spell-vfx .vfx-curve-trails {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.spell-vfx .vfx-curve-trails path {fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:.22 1.2;stroke-dashoffset:.25}
+.spell-vfx .vfx-curve-trails .curve-core {stroke-width:1.2;filter:drop-shadow(0 0 4px currentColor)}
+.spell-vfx .vfx-curve-trails .curve-aura {stroke-width:5;filter:blur(3px);opacity:.25}
+.spell-vfx .fireball::before {border-radius:50%;clip-path:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 25%,transparent) 25%,currentColor 78%,#fff0bf);mask-image:radial-gradient(ellipse at 88% 50%,#000 5%,#0009 30%,transparent 70%);height:55px;top:11px;filter:blur(2px)}
+.spell-vfx .fire-petal {width:34px;height:89px;transform-origin:50% 50%;background:linear-gradient(135deg,#fff5c9 0%,#ffd16e 28%,currentColor 58%,color-mix(in srgb,currentColor 10%,transparent) 93%);border-right:1px solid #ffe5a6a6;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 65%,transparent))}
+.spell-vfx .fireball { border-radius: 50%; background: radial-gradient(circle,#fffbd9 0 8%,#ffdd7a 19%,currentColor 35%,color-mix(in srgb,currentColor 50%,transparent) 45%,transparent 67%); filter: drop-shadow(0 0 9px currentColor); }
+.spell-vfx .fireball::before { inset: 9%; width: auto; height: auto; border: 1px solid #ffdf9388; background: none; mask-image: none; filter: none; opacity: .7; }
+.spell-vfx .fireball-core { position: absolute; inset: 29%; border-radius: 50%; background: radial-gradient(circle at 38% 32%,#fffde1,#ffeaa1 35%,#ffb34d 65%,currentColor); box-shadow: 0 0 12px #ffe49d88; }
+.spell-vfx .fireball-corona { position: absolute; inset: 8%; border: 2px solid currentColor; border-radius: 38% 62% 49% 51% / 56% 36% 64% 44%; animation: fireball-swirl 750ms linear infinite; box-shadow: 0 0 12px currentColor,inset 0 0 9px currentColor; opacity: .8; }
+.spell-vfx .fireball-tail { position: absolute; right: 38px; top: 9px; width: 190px; height: 58px; border-radius: 50%; background: linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 35%,transparent) 35%,currentColor 85%,#ffe8a1); mask-image: radial-gradient(ellipse at 90% 50%,#000 8%,#0009 35%,transparent 72%); filter: blur(2px); }
+@keyframes fireball-swirl { to { transform: rotate(360deg); } }

@@ -1,0 +1,254 @@
+/* Truyền Âm: cửa sổ nhắn tin riêng, không cuộn toàn bộ cửa sổ như màn thống kê. */
+.win.desktop-window[data-window="chat"] .win-body{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0}
+.win.desktop-window[data-window="chat"]{min-height:330px}
+.chat-panel{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;height:100%;
+  overflow:hidden;color:#f0e9da;background:linear-gradient(160deg,#131926,#0d0f15 55%,#101218)}
+.chat-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px 12px;
+  background:linear-gradient(120deg,#1e2434,#161b25);border-bottom:1px solid #424c5d}
+.chat-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-brand>div{min-width:0}
+.chat-seal{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #b89a64;
+  border-radius:12px;background:#1a2030;color:#efcc8b;font:700 27px var(--serif)}
+.chat-heading .eyebrow{font-size:10px;letter-spacing:.15em}
+.chat-heading h2{margin:2px 0 0;font:700 clamp(19px,2.5vw,24px)/1.2 var(--serif);color:#f2dfb3}
+.chat-online{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 9px;
+  border:1px solid #303b55;border-radius:20px;color:#b5e8c4;background:#121827;font-size:11px;white-space:nowrap}
+.chat-online::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#65d7a1;
+  box-shadow:0 0 0 3px #65d7a118}
+.chat-context{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 14px;border-bottom:1px solid #2b3243;background:#141821}
+.chat-context p{margin:0;min-width:0;font-size:11.5px;line-height:1.4;color:#b7bbc4}
+.chat-retention{color:#7e8491;font-size:10.5px;white-space:nowrap}
+.chat-connection{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 14px;margin:0;border-bottom:1px solid #262e3e;background:#11151e}
+.chat-connection>span{display:flex;align-items:center;gap:7px;color:#abb0b9;font-size:12px}
+.chat-connection>span::before{content:"";width:7px;height:7px;border-radius:50%;background:#a18b70}
+.chat-connection [data-status="online"]{color:#8fe3b0}
+.chat-connection [data-status="online"]::before{background:#65d7a1}
+.chat-connection [data-status="offline"]::before{background:#dd9c73}
+.chat-connection-actions{display:flex;align-items:center;gap:8px}
+.chat-connection .btn{min-height:30px;font-size:11px;padding:4px 10px}
+.chat-availability{margin:0;padding:8px 14px;font-size:12px;color:#f0b9a4}
+.chat-transcript{position:relative;display:flex;flex:1;min-height:100px;overflow:hidden}
+.chat-panel [hidden]{display:none!important}
+.chat-journal{gap:5px}
+.chat-feed{display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;gap:10px;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-anchor:none;
+  padding:15px 16px 22px;background:radial-gradient(ellipse at 60% 3%,#232a3833,transparent 65%),
+  linear-gradient(160deg,#101319,#0c0e14)}
+.chat-message{width:fit-content;max-width:min(87%,540px);align-self:flex-start;min-width:0;
+  padding:9px 12px;border:1px solid #3c4457;border-radius:6px 13px 13px 13px;
+  background:#191e29;box-shadow:0 2px 8px #0003}
+.chat-message.mine{align-self:flex-end;border-color:#947a48;border-radius:13px 6px 13px 13px;
+  background:linear-gradient(135deg,#3c3424,#282a1d)}
+.chat-message.pending{opacity:.72;border-style:dashed}
+.chat-message.pending time{color:#d8c79d}
+.chat-message header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.chat-message b{font-size:12px;color:#e7d5a9;overflow-wrap:anywhere}
+.chat-message.mine b{color:#fbe3ad}
+.chat-message time{flex:none;font-size:10px;color:#a2a6ac;white-space:nowrap}
+.chat-message p{font-size:13.5px;line-height:1.55;margin:5px 0 0;white-space:pre-wrap;
+  overflow-wrap:anywhere;color:#f1ebe0}
+.chat-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding:15px 25px;pointer-events:none;text-align:center}
+.chat-empty[hidden]{display:none}
+.chat-empty>span{font:700 36px var(--serif);color:#a68d59;opacity:.8}
+.chat-empty strong{font:700 17px var(--serif);color:#ead9b1}
+.chat-empty p{max-width:260px;margin:0;font-size:12px;line-height:1.6;color:#9ea4ad}
+.chat-form{flex:none;display:block;margin:0;padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));
+  border-top:1px solid #353d4d;background:linear-gradient(180deg,#191e28,#13171f)}
+.chat-form label{display:block;margin:0 0 6px;font-size:11px;font-weight:650;color:#b9bfc7}
+.chat-compose-row{display:flex;align-items:stretch;gap:8px;min-width:0}
+.chat-compose-row input{flex:1;min-width:0;min-height:42px;padding:9px 12px;
+  border:1px solid #424e66;border-radius:10px;background:#0b0f16;color:#f4efe3;
+  font-size:14px;outline:none}
+.chat-compose-row input:focus{border-color:#c6a76a;box-shadow:0 0 0 2px #c6a76a25}
+.chat-compose-row input::placeholder{color:#7b8391}
+.chat-compose-row .btn{flex:none;min-width:74px;min-height:42px;border-radius:10px;padding:8px 12px;font-size:13px}
+.chat-compose-row .btn span{font-size:12px}
+.chat-compose-meta{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:10.5px;color:#979ca6}
+.chat-compose-meta small{font-size:10.5px;line-height:1.4}
+.chat-error{min-height:0;margin:4px 0 0;font-size:12px;color:#ffb49e;line-height:1.4;overflow-wrap:anywhere}
+.chat-error:empty{display:none}
+@media(max-width:650px){
+  .chat-heading{padding:10px 12px 9px}
+  .chat-context{padding:6px 10px}
+  .chat-retention{display:none}
+  .chat-connection{padding:6px 10px}
+  .chat-online{font-size:10px}
+  .chat-feed{padding:10px 11px 18px}
+  .chat-form{padding:9px 10px max(9px,env(safe-area-inset-bottom,0px))}
+  .chat-compose-row input{font-size:16px}
+  .chat-message{max-width:93%}
+}
+
+/* ===== bong bóng chat nổi ===== */
+.chat-bubble{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:120;font-family:var(--font)}
+.chat-bubble[hidden]{display:none}
+/* Hộp thoại đang mở thì ẩn bong bóng chat nổi để không đè lên nút trong hộp. */
+body.modal-open .chat-bubble{display:none}
+/* Bảng giao chiến chiếm trọn khung hình; bong bóng truyền âm che tên địch và nút chiêu thức. */
+body:has(.battle-panel) .chat-bubble{display:none}
+/* Ngọc giản Truyền Âm: biểu tượng SVG rõ nét cả trên màn Retina. */
+.chat-bubble-btn{position:relative;display:grid;place-items:center;width:56px;height:56px;padding:7px;overflow:visible;border-radius:19px 19px 19px 7px;border:2px solid #caaa66;background:radial-gradient(circle at 30% 24%,#323c59 0%,#181f35 50%,#101524 100%);color:#fff2c5;line-height:1;box-shadow:0 6px 18px #0009,inset 0 1px 0 #fff5c133,0 0 0 1px #664d28;transition:transform .18s,box-shadow .18s}
+.chat-bubble-icon{display:block;width:38px;height:38px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 3px #05070cb0)}
+.chat-bubble-btn:focus-visible{outline:3px solid #f4d78d;outline-offset:4px}
+.chat-bubble-btn:hover{box-shadow:0 8px 22px #000b,inset 0 1px 0 #fff5c155,0 0 11px #c4a16a44}
+.chat-bubble-btn:hover{transform:scale(1.07) rotate(-4deg)}
+.chat-bubble.has-new .chat-bubble-btn{animation:bubbleWiggle 1.6s ease-in-out infinite}
+.chat-bubble-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--paper);color:var(--seal-deep);font:800 11px/20px var(--font);font-style:normal;text-align:center;border:1px solid var(--seal)}
+.chat-bubble-panel{position:absolute;left:0;bottom:64px;width:min(360px,calc(100vw - 28px));max-height:min(520px,calc(100dvh - 110px));overflow-y:auto;padding:14px;border:1px solid var(--line2);border-radius:14px 14px 14px 4px;background:var(--panel);box-shadow:0 14px 40px #000b}
+.chat-bubble-panel::after{content:"";position:absolute;left:18px;bottom:-9px;width:16px;height:16px;background:var(--panel);border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg) skew(8deg,8deg);z-index:-1}
+.chat-bubble-close{position:absolute;top:6px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:22px;line-height:1}
+.chat-bubble-panel .chat-heading h2{font-size:20px}
+.chat-bubble-panel .chat-heading{padding-right:26px}
+.chat-bubble-panel .chat-feed{height:clamp(90px,17vh,240px)}.chat-bubble-panel .chat-connection{margin:8px 0}.chat-bubble-panel .info-note{display:none}
+.chat-bubble-panel .info-note{font-size:12px}
+.chat-bubble-panel .chat-form small{display:none}
+.chat-bubble-panel .chat-message{border-radius:14px 14px 14px 3px}
+.chat-bubble-panel .chat-message.mine{border-radius:14px 14px 3px 14px;align-self:flex-end}
+@keyframes bubbleWiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-8deg)}20%{transform:rotate(8deg)}30%{transform:rotate(0)}}
+@media(min-width:1101px){.chat-bubble{left:auto;right:106px;bottom:12px}.chat-bubble-panel{left:auto;right:0}.chat-bubble-panel::after{left:auto;right:18px}}
+@media(orientation:portrait) and (max-width:700px){.chat-bubble{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.chat-bubble.has-new .chat-bubble-btn{animation:none}}
+/* Khi đang ở trang toàn màn hình: bong bóng chat về góc dưới phải, không đè nội dung bên trái. */
+body:has(#game.page-open) .chat-bubble{left:auto;right:16px}
+body:has(#game.page-open) .chat-bubble-panel{left:auto;right:0}
+body:has(#game.page-open) .chat-bubble-panel::after{left:auto;right:18px}
+
+/* Vị trí đã kéo thả được ghi bằng tọa độ viewport và bảo toàn qua thay đổi layout. */
+.chat-bubble-btn{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chat-bubble-btn.dragging,.chat-bubble.has-new .chat-bubble-btn.dragging{
+  cursor:grabbing;transform:none!important;animation:none!important;
+}
+.chat-bubble.drag-positioned{position:fixed}
+.chat-bubble.drag-positioned .chat-bubble-panel::after{display:none}
+@media(max-width:420px){.chat-bubble.drag-positioned .chat-bubble-panel{width:min(350px,calc(100vw - 20px))}}
+
+.chat-channels{position:relative;display:flex;align-items:center;gap:6px;margin:12px 0;min-width:0}
+.chat-channel-toggle{display:none;align-items:center;gap:7px;width:100%;min-height:44px;padding:7px 10px;
+  border:1px solid #746247;border-radius:4px 9px 9px 4px;background:#251c17;color:#e7dbcc;
+  font:700 13px var(--font);text-align:left;cursor:pointer}
+.chat-channel-toggle[aria-expanded="true"]{border-color:#e5bb6d;color:#ffe6af;background:#3b2d1e}
+.chat-channel-toggle:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+.chat-channel-toggle-ico{flex:none;color:#e5bb6d;font-size:15px}
+.chat-channel-toggle-label{flex:none;font-size:11px;letter-spacing:0;text-transform:none;color:#bda77d}
+.chat-channel-toggle-current{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe6af}
+.chat-channel-toggle-chevron{flex:none;font-size:11px;line-height:1;transition:transform .15s}
+.chat-channel-toggle[aria-expanded="true"] .chat-channel-toggle-chevron{transform:rotate(180deg)}
+.chat-channel-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;min-width:0}
+.chat-channel-menu>button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #746247;border-radius:8px;background:#251c17;color:#e7dbcc;min-height:36px;padding:6px 8px;cursor:pointer}
+.chat-channel-menu>button.on,.chat-channel-menu>button[aria-selected="true"]{color:#ffe6af;background:#5d4426;border-color:#e5bb6d}
+.chat-channel-menu>button:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+.ranking-modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+@media(max-width:420px){.chat-channel-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.chat-channel-menu>button{min-height:32px;font-size:12px}}
+
+/* Kênh đầu cửa sổ: phân đoạn cân đối và cuộn ngang thay vì chia 2 hàng trên mobile. */
+.win.desktop-window[data-window="chat"] .chat-channels{display:flex;align-items:stretch;gap:6px;
+  margin:0;padding:9px 12px;border-bottom:1px solid #2e374b;background:#171d28}
+.win.desktop-window[data-window="chat"] .chat-channel-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;width:100%;min-width:0}
+.win.desktop-window[data-window="chat"] .chat-channel-menu>button{display:flex;align-items:center;justify-content:center;
+  min-height:38px;min-width:0;padding:7px 5px;border:1px solid #47515f;border-radius:9px;
+  color:#c0c7cf;background:#1e232e;white-space:nowrap;text-overflow:ellipsis;font-size:12px;font-weight:650;
+  transition:background .12s,border-color .12s}
+.win.desktop-window[data-window="chat"] .chat-channel-menu>button[aria-selected="true"]{
+  background:#6c4e2a;border-color:#c99f5e;color:#ffedc3;box-shadow:inset 0 1px 0 #ffe8a422}
+.win.desktop-window[data-window="chat"] .chat-channel-menu>button:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+@media(max-width:420px){
+  .win.desktop-window[data-window="chat"] .chat-channels{gap:4px;padding:7px 8px}
+  .win.desktop-window[data-window="chat"] .chat-channel-menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .win.desktop-window[data-window="chat"] .chat-channel-menu>button{min-height:36px;font-size:11px;padding:5px 2px}
+}
+
+/* Khung nhỏ trên điện thoại / Chrome DevTools: ưu tiên transcript + composer. */
+@media(max-width:650px){
+  .win.desktop-window[data-window="chat"]{min-height:280px}
+  .chat-heading{padding:7px 10px}
+  .chat-seal{width:30px;height:30px;border-radius:9px;font-size:22px}
+  .chat-heading .eyebrow{font-size:10.5px}
+  .chat-heading h2{font-size:18px}
+  .chat-context{display:none}
+  .chat-connection{padding:4px 9px}
+  .chat-connection .btn{min-height:28px;padding:3px 8px}
+  .chat-transcript{min-height:54px}
+  .chat-form{padding:7px 9px max(7px,env(safe-area-inset-bottom,0px))}
+  .chat-form label{display:none}
+  .chat-compose-row input,.chat-compose-row .btn{min-height:38px}
+  .chat-compose-meta{margin-top:3px}
+  .chat-compose-meta small{font-size:10px}
+}
+
+/* Chế độ ngang thấp (844×390): giảm chrome để không cắt ô soạn. */
+@media(max-height:520px){
+  .win.desktop-window[data-window="chat"]{min-height:180px}
+  .chat-heading{padding:5px 10px}
+  .chat-seal{display:none}
+  .chat-heading .eyebrow{display:none}
+  .chat-heading h2{margin:0;font-size:18px}
+  .chat-online{padding:3px 7px;font-size:10px}
+  .chat-context{display:none}
+  .chat-connection{padding:3px 10px}
+  .chat-connection .btn{min-height:26px;padding:2px 8px}
+  .chat-transcript{min-height:54px}
+  .chat-feed{padding:7px 10px}
+  .chat-form{padding:5px 9px}
+  .chat-form label{display:none}
+  .chat-compose-meta{display:none}
+  .chat-compose-row input,.chat-compose-row .btn{min-height:34px}
+  .chat-error{margin:2px 0 0}
+  .win.desktop-window[data-window="chat"] .chat-channels{padding:5px 9px}
+  .win.desktop-window[data-window="chat"] .chat-channel-menu>button{min-height:30px;padding:4px}
+  .win.desktop-window[data-window="chat"] .chat-channel-toggle{min-height:40px}
+}
+
+/* Tên người gửi: "Tên • Cảnh giới". Màu và hiệu ứng do client/ui/labels.js sinh ra. */
+.chat-name{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em}
+.chat-realm{display:inline-block}
+.chat-name.chat-admin{position:relative}
+.chat-message:has(.chat-admin){border-color:#e8e8e8;background:linear-gradient(135deg,#0a0a0a,#262626 55%,#0a0a0a);
+  box-shadow:0 0 0 1px #ffffff33,0 4px 16px #000a}
+/* Năm tab dùng một hàng, có thể vuốt khi màn hình quá hẹp. */
+.win.desktop-window[data-window="chat"] .chat-channel-menu{display:flex;overflow-x:auto;overscroll-behavior-x:contain}
+.win.desktop-window[data-window="chat"] .chat-channel-menu>button{flex:1 0 62px}
+
+/* Khung mây kim từ ảnh chủ dự án cung cấp; crop/provenance: asset-sources/ui/chat/.
+   Giữ các góc bằng 9-slice thay vì kéo giãn toàn bộ ảnh theo nội dung. */
+.win.desktop-window[data-window="chat"]{
+  border:solid transparent;border-width:14px 24px 22px;border-radius:0;
+  border-image:url("../media/assets/ui/chat/panel_navy.webp") 30 92 52 92 / 14px 24px 22px stretch;
+  background:var(--panel);box-shadow:none;filter:drop-shadow(0 16px 36px #000b)
+}
+.win.desktop-window[data-window="chat"]>header{background:none;border-bottom:1px solid #d9bd8444}
+.win.desktop-window[data-window="chat"] .chat-panel,
+.win.desktop-window[data-window="chat"] .chat-feed{background:none}
+.win.desktop-window[data-window="chat"] .chat-heading{background:none;border-bottom-color:#d9bd8433}
+.win.desktop-window[data-window="chat"] .chat-heading .eyebrow{display:none}
+.win.desktop-window[data-window="chat"] .chat-context,
+.win.desktop-window[data-window="chat"] .chat-connection,
+.win.desktop-window[data-window="chat"] .chat-channels,
+.win.desktop-window[data-window="chat"] .chat-form{background:#101c2780;border-color:#d9bd8433}
+.chat-panel .chat-message{
+  --chat-message-frame:url("../media/assets/ui/chat/panel_navy.webp");
+  min-width:min(172px,100%);padding:4px 0 3px;
+  border:solid transparent;border-width:10px 20px 20px 25px;border-radius:0;
+  border-image:var(--chat-message-frame) 26 82 58 100 fill / 10px 20px 20px 25px stretch;
+  background:none;box-shadow:none
+}
+.chat-panel .chat-message:not(.mine):not(:has(.chat-admin)){
+  --chat-message-frame:url("../media/assets/ui/chat/message_paper.webp");color:#352719
+}
+.chat-panel .chat-message:not(.mine):not(:has(.chat-admin)) .chat-name{
+  padding:3px 6px;border-radius:3px;background:#182738
+}
+.chat-panel .chat-message:not(.mine):not(:has(.chat-admin)) p{color:#352719}
+.chat-panel .chat-message:not(.mine):not(:has(.chat-admin)) time{color:#65513c}
+.chat-panel .chat-message.mine p,
+.chat-panel .chat-message:has(.chat-admin) p{color:#f1ebe0}
+@media(max-width:650px){
+  .win.desktop-window[data-window="chat"]{border-width:12px 16px 18px;border-image-width:12px 16px 18px}
+  .chat-panel .chat-message{padding:2px 0;border-width:8px 16px 18px 22px;border-image-width:8px 16px 18px 22px}
+}
+@media(max-height:560px){
+  .win.desktop-window[data-window="chat"]{border-width:8px 14px 12px;border-image-width:8px 14px 12px}
+}

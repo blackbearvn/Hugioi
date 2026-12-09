@@ -1,0 +1,14 @@
+✔ chữ hiện dần, lần bấm đầu hiện hết và dừng timer, không gọi hoàn tất hai lần (51.716597ms)
+✔ không tách dấu tiếng Việt dạng tổ hợp hoặc emoji nhiều mã Unicode (7.767627ms)
+✔ đổi câu hủy tác vụ cũ, callback cũ không làm hỏng câu mới (18.305745ms)
+✔ đóng hội thoại hoặc gỡ phần tử ngừng chạy và không gọi callback hoàn tất (18.587764ms)
+✔ giảm chuyển động hiện đủ câu ngay, kể cả khi đổi thiết lập giữa chừng (1.116957ms)
+✔ kết thúc tự nhiên và câu rỗng chỉ gọi hoàn tất một lần, không giữ timer (0.998841ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.940681

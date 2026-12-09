@@ -1,0 +1,82 @@
+/* ===== BỘ PHÁT VFX KHUNG HÌNH ===== */
+.vfx-sprite{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none;object-fit:contain;z-index:1}
+.stage-vfx{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.stage-vfx-sprite{position:absolute;object-fit:contain;filter:drop-shadow(0 0 12px #0007)}
+.trib-stage-vfx{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.trib-stage-vfx-sprite{position:absolute;object-fit:contain;filter:drop-shadow(0 0 16px #0008)}
+.trib-vfx-sprite{position:absolute;object-fit:contain;filter:drop-shadow(0 0 24px #0008);opacity:.95}
+.vfx-flash{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;animation:vfxFlash .55s ease-out forwards}
+.vfx-flash.flash-gold{background:radial-gradient(ellipse at 50% 40%,#ffe6a3cc,transparent 68%)}
+.vfx-flash.flash-blue{background:radial-gradient(ellipse at 50% 30%,#f5ede0d9,transparent 70%)}
+.vfx-flash.flash-red{background:radial-gradient(ellipse at 50% 50%,#ff6a4fb8,transparent 70%)}
+@keyframes vfxFlash{0%{opacity:0}12%{opacity:.4}100%{opacity:0}}
+.vfx-ring{position:absolute;border:2px solid currentColor;border-radius:50%;pointer-events:none;animation:vfxRing .85s ease-out forwards;box-shadow:0 0 12px currentColor}
+@keyframes vfxRing{from{transform:translate(-50%,-50%) scale(.5);opacity:.8}to{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+.vfx-particle{position:absolute;width:3px;height:3px;border-radius:50%;pointer-events:none;box-shadow:0 0 6px currentColor;animation:vfxParticle .7s ease-out forwards}
+@keyframes vfxParticle{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+body.reduced-motion .vfx-sprite{display:none}
+
+/* ===== HIỆU ỨNG ===== */
+.fx-leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.leaf{position:absolute;top:-8%;width:26px;height:auto;object-fit:contain;background:none;opacity:.7;animation:leafFall linear infinite;filter:drop-shadow(0 1px 3px #0004)}
+.leaf.firefly{top:45%;animation-name:fireflyDrift;filter:drop-shadow(0 0 7px #d7ff8e)}
+@keyframes fireflyDrift{0%,100%{transform:translate3d(-20px,8vh,0);opacity:0}25%{opacity:.9}50%{transform:translate3d(35px,-14vh,0);opacity:.35}75%{opacity:.8}}
+@keyframes leafFall{
+  0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}
+  10%{opacity:.6}
+  50%{transform:translate3d(40px,45vh,0) rotate(180deg)}
+  100%{transform:translate3d(-20px,105vh,0) rotate(360deg);opacity:0}
+}
+.float-text{position:absolute;z-index:8;pointer-events:none;font:900 clamp(28px,3.4vmin,42px) var(--serif);letter-spacing:.01em;color:#ffe0d6;white-space:nowrap;-webkit-text-stroke:.7px #4a160d;text-shadow:0 2px 0 #2a0805,0 4px 12px #000,0 0 16px #ff6d4a,0 0 34px #ff4b2b88;animation:floatUp 1.05s ease-out forwards}
+.float-text.won{color:#b6ffd2;text-shadow:0 2px 0 #0e131f,0 4px 12px #000,0 0 16px #55d98a,0 0 34px #39c97a88;font-size:clamp(30px,3.8vmin,46px)}
+.float-text.skill{color:#fff1b8;text-shadow:0 2px 0 #3a2503,0 4px 12px #000,0 0 18px #ffd45c,0 0 38px #e5b13f99;font-size:clamp(32px,4.2vmin,50px)}
+.float-text.heal{color:#ede0ca;text-shadow:0 2px 0 #281c16,0 4px 12px #000,0 0 16px #d6b885,0 0 32px #3fa9d899;font-size:clamp(28px,3.4vmin,42px)}
+.float-text.cultivation-gain{font:750 clamp(17px,2.4vmin,25px) var(--font);color:#efe2ce;-webkit-text-stroke:0;text-shadow:0 2px 5px #1e1511,0 0 12px #d7ba88;animation:floatUp 1.6s ease-out forwards}
+
+/* Số nổi cắt từ atlas so_noi_ky_tu.webp (sinh từ so_noi_goc.webp):
+   mỗi ký tự là một lớp nền định vị theo khung cắt; phần tử cao đúng một hàng (1em). */
+.float-number{position:absolute;z-index:8;display:flex;flex-direction:column;align-items:center;gap:.035em;max-width:none;pointer-events:none;user-select:none;white-space:nowrap;font-size:clamp(36px,4.7vmin,54px);line-height:1;text-align:center;isolation:isolate;will-change:transform,opacity;animation:damageFloat 1.2s cubic-bezier(.16,.65,.35,1) both}
+.float-number .fd-body{display:inline-flex;align-items:flex-end;gap:.005em;transform-origin:50% 70%;filter:drop-shadow(0 2px 0 #160d08) drop-shadow(0 4px 5px #000d);animation:damagePop .34s cubic-bezier(.16,1,.3,1) both}
+.float-number.full-number{width:max-content;max-width:var(--fd-max-width,none)}
+.float-number.full-number .fd-body{flex-wrap:wrap;justify-content:center;max-width:var(--fd-max-width,none)}
+.float-number .fd-group{display:inline-flex;align-items:flex-end;gap:.005em}
+.float-number.full-number .fd-value{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.float-number .fd-glyph{display:block;flex:none;height:1em;background-repeat:no-repeat;background-size:auto;-webkit-user-drag:none;animation:damageDigit .24s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--fd-i,0)*14ms)}
+.float-number .fd-punctuation{align-self:flex-end;min-width:.15em;height:.7em;font:900 .7em/.8 var(--serif);font-style:normal;color:currentColor;text-shadow:0 2px 0 #241009}
+.float-number .fd-value{font:950 1em/.95 var(--serif);color:currentColor;-webkit-text-stroke:.6px #291309;text-shadow:0 2px 0 #291309}
+.float-number .fd-unit{align-self:center;margin:.13em 0 0 .14em;font:900 .38em/1 var(--font);color:currentColor;text-shadow:0 2px 2px #130d09,0 0 6px #000;letter-spacing:.01em}
+.float-number .fd-caption{position:relative;z-index:1;font:950 max(11px,.29em)/1.15 var(--font);letter-spacing:.16em;color:#fff1c0;text-shadow:0 1px 0 #6a1f09,0 2px 4px #140906,0 0 9px #ff8a3a;animation:damageCaption .26s ease-out both}
+.float-number .fd-label{font:800 .38em/1.15 var(--font);letter-spacing:.035em;color:currentColor;text-shadow:0 2px 5px #15100c,0 0 8px #000}
+.float-number.damage{color:#ffdc8b}
+.float-number.incoming{color:#ff9480}
+.float-number.incoming.damage .fd-glyph{filter:hue-rotate(-32deg) saturate(1.5) brightness(1.08)}
+.float-number.crit{z-index:9;color:#ffd49a;font-size:clamp(44px,5.8vmin,68px)}
+.float-number.crit .fd-body{filter:drop-shadow(0 2px 0 #371007) drop-shadow(0 0 7px #ff9b4c88) drop-shadow(0 4px 5px #000e);animation:criticalPop .43s cubic-bezier(.16,1,.3,1) both}
+.float-number.crit::before{content:'';position:absolute;z-index:-1;left:50%;top:32%;width:2.1em;height:1.5em;opacity:0;background:radial-gradient(ellipse,#fff3baac,#ff8e3480 36%,#ff5c1800 72%);clip-path:polygon(50% 0,58% 35%,94% 10%,70% 45%,100% 55%,65% 62%,84% 100%,53% 74%,26% 100%,34% 65%,0 60%,28% 46%,8% 12%,43% 35%);animation:criticalImpact .5s ease-out both}
+.float-number.heal{color:#baf59a}
+.float-number.qi{color:#9ce6ff}
+.float-number.static{animation:none!important;opacity:1;transform:translate(-50%,0)}
+.float-number.static .fd-body,.float-number.static .fd-glyph,.float-number.static .fd-caption{animation:none!important;opacity:1;transform:none}
+.float-number.static::before{display:none}
+.float-number.cultivation-gain{font-size:clamp(24px,3vmin,34px);animation-duration:1.6s}
+@keyframes damageFloat{0%{opacity:0;transform:translate(-50%,10px)}9%{opacity:1}24%{transform:translate(-50%,-8px)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--fd-dx,0px)),calc(0px - var(--fd-rise,70px)))}}
+@keyframes damagePop{0%{transform:scale(.45)}50%{transform:scale(1.18)}78%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes criticalPop{0%{transform:scale(.35) rotate(var(--fd-tilt,-5deg))}42%{transform:scale(1.32) rotate(var(--fd-tilt,-5deg))}72%{transform:scale(.98) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes damageDigit{0%{opacity:0;transform:translateY(.18em) scale(.75)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes damageCaption{from{opacity:0;transform:translateY(6px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes criticalImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-12deg)}24%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(8deg)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,12px) scale(.72)}18%{opacity:1;transform:translate(-50%,0) scale(1.16)}38%{transform:translate(-50%,-8px) scale(1)}100%{opacity:0;transform:translate(-50%,-58px) scale(1.12)}}
+.hero-wrap.attack{animation:heroAttack .36s ease-in-out}
+@keyframes heroAttack{0%,100%{translate:0 0}45%{translate:clamp(18px,3vw,48px) -6px}}
+@keyframes auraRing{0%{transform:translate(-50%,-50%) scale(.85);opacity:.7}50%{opacity:.25}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+.enemy-wrap.hit{animation:shake .32s ease-in-out}
+.hero-wrap.hurt{animation:shake .32s ease-in-out}
+.screen{animation:screenIn .22s ease-out}
+.scene-bg{transition:background-image .4s}
+@media(prefers-reduced-motion:reduce){
+  body:not(.motion-full) *,body:not(.motion-full) *::before,body:not(.motion-full) *::after{animation:none!important;transition:none!important}
+}
+body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after{animation:none!important;transition:none!important}
+body.reduced-motion .leaf{display:none}
+body.effects-off .trib-rain,body.reduced-motion .trib-rain{display:none}
+body.effects-off .trib-aura{animation:none}

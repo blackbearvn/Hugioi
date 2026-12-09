@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' https://js.hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://*.hcaptcha.com; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' %HU_SUPABASE_CSP% https://hcaptcha.com https://*.hcaptcha.com; media-src 'self'; object-src 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Hư Giới · Tiên Lộ Vô Tận. Luyện khí, độ kiếp, kết giao đạo hữu và tìm cơ duyên giữa ba giới.">
+<title>Hư Giới · Tiên Lộ Vô Tận</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/loading.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/welcome.css">
+<link rel="stylesheet" href="css/main-menu.css">
+<link rel="stylesheet" href="css/creation.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/relations.css">
+<link rel="stylesheet" href="css/game-icons.css">
+<link rel="stylesheet" href="css/path-cultivation.css">
+<link rel="stylesheet" href="css/custom-media.css">
+<link rel="stylesheet" href="css/onboarding.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/vfx.css">
+<link rel="stylesheet" href="css/spell-vfx.css">
+<link rel="stylesheet" href="css/destiny.css">
+<link rel="stylesheet" href="css/idle.css">
+<link rel="stylesheet" href="css/player-pack.css">
+<link rel="stylesheet" href="css/tienhiep.css">
+<link rel="stylesheet" href="css/companion.css">
+<link rel="stylesheet" href="css/craft-page.css">
+<link rel="stylesheet" href="css/scene-ui.css">
+<link rel="stylesheet" href="css/sect-hub.css">
+<link rel="stylesheet" href="css/toast-top.css">
+<link rel="stylesheet" href="css/page-ui.css">
+<link rel="stylesheet" href="css/world-map.css">
+<link rel="stylesheet" href="css/popup-ui.css">
+<link rel="stylesheet" href="css/landscape-ui.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/quest-dock.css">
+<link rel="stylesheet" href="css/ux-polish.css">
+<link rel="stylesheet" href="css/create-slides.css">
+<link rel="stylesheet" href="css/ui-kit.css">
+<link rel="stylesheet" href="css/tribulation-redo.css">
+<link rel="stylesheet" href="css/redesign.css">
+<link rel="stylesheet" href="css/dialogue-hud.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/auth-showcase.css">
+<link rel="stylesheet" href="css/beasts.css">
+<link rel="stylesheet" href="css/manual-skills.css">
+<link rel="stylesheet" href="css/character-ui.css">
+<link rel="stylesheet" href="css/security-guard.css">
+<link rel="stylesheet" href="css/text-pages.css">
+<link rel="stylesheet" href="css/battle-page.css">
+</head>
+<body>
+<dialog id="securityLock" class="security-lock" aria-labelledby="securityLockTitle" aria-describedby="securityLockText" aria-modal="true" hidden>
+  <div class="security-lock__seal" aria-hidden="true">☷</div>
+  <p class="security-lock__eyebrow">Hư Giới · Thiên giám</p>
+  <h1 id="securityLockTitle">Thiên đạo đang để mắt tới đạo hữu</h1>
+  <p id="securityLockText" class="security-lock__text">Phiên tu luyện tạm dừng để bảo vệ tiến trình. Có thể công cụ kiểm tra đang mở hoặc môi trường trình duyệt đã thay đổi.</p>
+  <ol class="security-lock__steps">
+    <li>Đóng DevTools / Inspector.</li>
+    <li>Tải lại trang để trở về tiên lộ.</li>
+  </ol>
+  <button type="button" class="security-lock__reload" data-security-reload>Tải lại trang</button>
+</dialog>
+<div id="loading" aria-busy="true" aria-label="Đang tải tài nguyên">
+  <div class="loading-scene" aria-hidden="true"><video class="loading-video" src="media/assets/backgrounds/loading.mp4" poster="media/assets/backgrounds/loading_poster.webp" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
+  <div class="loading-veil" aria-hidden="true"></div>
+  <img class="loading-logo" src="media/assets/backgrounds/logo_640.webp" srcset="media/assets/backgrounds/logo_640.webp 640w, media/assets/backgrounds/logo.webp 1280w" sizes="(max-width:727px) 88vw, 640px" width="1280" height="720" alt="Hư Giới" fetchpriority="high" decoding="async">
+  <div class="loading-foot">
+    <div class="loading-row"><span>Đang tải tài nguyên</span><b class="loading-pct">0%</b></div>
+    <div class="loading-track" role="progressbar" aria-label="Tiến độ tải tài nguyên" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="loading-fill"></i></div>
+    <p class="loading-tip">Triệu hồi linh khí…</p>
+  </div>
+</div>
+<noscript><style>#loading{display:none}</style></noscript>
+<noscript><p class="no-js">Trò chơi cần JavaScript để hoạt động.</p></noscript>
+
+<section id="authGate" class="auth-gate" role="main" aria-labelledby="authTitle">
+  <video class="auth-background-video" src="media/assets/backgrounds/login.mp4" poster="media/assets/backgrounds/login_poster.webp" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+  <aside class="auth-showcase" aria-hidden="true">
+    <span class="auth-showcase-kicker">Tiên lộ vô tận · vạn giới hữu duyên</span>
+    <p class="auth-showcase-line">Một niệm khởi đạo.<em>Vạn kiếp trường sinh.</em></p>
+    <ul class="auth-showcase-list">
+      <li><b>Nhập định</b><span>Tu vi tự tăng ngay khi bạn chờ, không cần canh.</span></li>
+      <li><b>Độ kiếp</b><span>Thiên lôi thử đạo tâm mỗi lần phá đại cảnh giới.</span></li>
+      <li><b>Tông môn</b><span>Bái sư, mượn kinh thư, kết đạo hữu.</span></li>
+      <li><b>Thế giới</b><span>Từ Hạ Giới lên Tiên Giới qua mười ba cảnh giới.</span></li>
+    </ul>
+  </aside>
+  <div class="auth-scroll">
+    <header class="auth-brand">
+      <img class="auth-logo" src="media/assets/backgrounds/logo_320.webp" srcset="media/assets/backgrounds/logo_320.webp 320w, media/assets/backgrounds/logo_640.webp 640w, media/assets/backgrounds/logo.webp 1280w" sizes="(max-width:740px) 124px, 196px" width="1280" height="720" alt="Hư Giới" decoding="async">
+      <p class="auth-brand-place">Thanh Vân Sơn · Hạ Giới</p>
+    </header>
+    <div class="auth-panel">
+      <h1 id="authTitle">Trở lại tiên lộ</h1>
+      <p id="authResume" class="auth-resume" role="status" hidden>Đang tiếp tục hành trình…</p>
+      <p id="authSubtitle" class="auth-subtitle">Đăng nhập để tiếp tục hành trình.</p>
+      <div id="authUnavailable" class="auth-unavailable" role="alert" hidden>
+        <p>Đăng nhập hiện chưa sẵn sàng. Vui lòng thử lại sau.</p>
+        <button type="button" id="authRetry">Tải lại trang</button>
+      </div>
+      <div id="authTabs" class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
+        <button type="button" role="tab" id="authLoginTab" aria-controls="authTabPanel" data-auth-view="login" class="active" aria-selected="true">Đăng nhập</button>
+        <button type="button" role="tab" id="authSignupTab" aria-controls="authTabPanel" tabindex="-1" data-auth-view="signup" aria-selected="false">Đăng ký</button>
+      </div>
+      <p id="authStatus" class="auth-status" role="status"></p>
+      <div id="authTabPanel" role="tabpanel" aria-labelledby="authLoginTab">
+        <form id="authForm" class="auth-form">
+          <label for="authEmail">Email
+            <input id="authEmail" name="email" type="email" placeholder="daohuu@gmail.com" maxlength="254" autocomplete="email" required>
+          </label>
+          <label for="authPassword">Mật khẩu
+            <input id="authPassword" name="password" type="password" minlength="10" maxlength="128" placeholder="Ít nhất 10 ký tự" autocomplete="current-password" required>
+            <small id="authPasswordHint" class="auth-field-hint" hidden>Dùng ít nhất 10 ký tự.</small>
+          </label>
+          <button id="authForgot" type="button" class="auth-inline-link">Quên mật khẩu?</button>
+          <label id="authConfirmWrap" for="authConfirm" hidden>Nhập lại mật khẩu
+            <input id="authConfirm" name="confirm" type="password" minlength="10" maxlength="128" placeholder="Xác nhận mật khẩu" autocomplete="new-password">
+          </label>
+          <div id="authLegalWrap" class="auth-legal" hidden>
+            <label class="auth-check" for="authPrivacy"><input id="authPrivacy" type="checkbox" required><span>Tôi đã đọc và đồng ý với <a href="client/legal/privacy.html" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư</a> (10/11/2026).</span></label>
+            <label class="auth-check" for="authRelease"><input id="authRelease" type="checkbox" required><span>Tôi đồng ý với <a href="client/legal/release.html" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng Hư Giới</a> (10/11/2026).</span></label>
+            <p class="auth-legal-note">Hai ô xác nhận chưa được chọn sẵn. Hư Giới miễn phí, phi lợi nhuận và không có thanh toán trực tuyến.</p>
+          </div>
+          <div id="authCaptcha" class="auth-captcha" hidden></div>
+          <p id="authMessage" class="auth-message" role="alert"></p>
+          <button id="authSubmit" class="auth-submit" type="submit">Bước vào Hư Giới</button>
+        </form>
+        <label class="auth-remember" id="authRememberWrap" for="authRemember">
+          <input id="authRemember" type="checkbox">
+          <span>Ghi nhớ đăng nhập 30 ngày <small>Chỉ chọn trên thiết bị cá nhân.</small></span>
+        </label>
+        <div class="auth-or" aria-hidden="true"><span>hoặc</span></div>
+        <button id="authGoogle" type="button" class="auth-guest">Tiếp tục với Google</button>
+      </div>
+      <section id="authRecoveryPanel" class="auth-recovery" aria-labelledby="authTitle" hidden>
+        <p id="authRecoveryIntro">Nhập email đã đăng ký. Nếu tìm thấy tài khoản, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</p>
+        <form id="authRecoveryRequestForm" class="auth-form" novalidate>
+          <label for="authRecoveryEmail">Email
+            <input id="authRecoveryEmail" name="recoveryEmail" type="email" placeholder="daohuu@gmail.com" maxlength="254" autocomplete="email" required>
+          </label>
+          <p id="authRecoveryMessage" class="auth-message" role="alert"></p>
+          <button id="authRecoverySubmit" class="auth-submit" type="submit">Gửi liên kết đặt lại</button>
+        </form>
+        <form id="authRecoveryResetForm" class="auth-form" novalidate hidden>
+          <label for="authRecoveryPassword">Mật khẩu mới
+            <input id="authRecoveryPassword" name="recoveryPassword" type="password" minlength="10" maxlength="128" placeholder="Ít nhất 10 ký tự" autocomplete="new-password" required>
+            <small class="auth-field-hint">Dùng ít nhất 10 ký tự.</small>
+          </label>
+          <label for="authRecoveryConfirm">Nhập lại mật khẩu
+            <input id="authRecoveryConfirm" name="recoveryConfirm" type="password" minlength="10" maxlength="128" placeholder="Xác nhận mật khẩu" autocomplete="new-password" required>
+          </label>
+          <p id="authRecoveryResetMessage" class="auth-message" role="alert"></p>
+          <button id="authRecoveryResetSubmit" class="auth-submit" type="submit">Đặt mật khẩu mới</button>
+        </form>
+        <p id="authRecoverySent" class="auth-recovery-sent" role="status" hidden></p>
+        <button id="authRecoveryBack" type="button" class="auth-guest">Quay lại đăng nhập</button>
+      </section>
+
+      <div id="authConsentGate" class="auth-consent-gate" hidden>
+        <p>Để tiếp tục hành trình, vui lòng đọc và xác nhận riêng từng văn bản dưới đây. Nếu không đồng ý, bạn có thể đăng xuất.</p>
+        <label class="auth-check" for="authConsentPrivacy"><input id="authConsentPrivacy" type="checkbox"><span>Tôi đã đọc và đồng ý với <a href="client/legal/privacy.html" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư</a>.</span></label>
+        <label class="auth-check" for="authConsentRelease"><input id="authConsentRelease" type="checkbox"><span>Tôi đã đọc và đồng ý với <a href="client/legal/release.html" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a>.</span></label>
+        <p id="authConsentMessage" class="auth-message" role="alert"></p>
+        <button id="authConsentContinue" type="button" class="auth-submit">Xác nhận và tiếp tục</button>
+        <button id="authConsentLogout" type="button" class="auth-guest">Không đồng ý · Đăng xuất</button>
+      </div>
+      <p class="auth-caption">Nhân vật được lưu an toàn trên máy chủ trò chơi. <a href="client/legal/privacy.html" target="_blank" rel="noopener noreferrer">Quyền riêng tư</a> · <a href="client/legal/release.html" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></p>
+    </div>
+  </div>
+</section>
+<section id="mainMenu" aria-labelledby="menuTitle" hidden>
+  <video class="mm-background-video" src="media/assets/backgrounds/main_menu.mp4" data-poster="media/assets/backgrounds/nen_chinh.webp" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+  <div class="mm-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="menuQuote" class="mm-motto" aria-live="off"></p>
+  <div class="main-menu-content">
+    <h1 id="menuTitle" tabindex="-1"><img src="media/assets/backgrounds/logo_640.webp" srcset="media/assets/backgrounds/logo_320.webp 320w, media/assets/backgrounds/logo_640.webp 640w, media/assets/backgrounds/logo.webp 1280w" sizes="(max-width:600px) 90vw, 340px" width="1280" height="720" loading="lazy" alt="Hư Giới"></h1>
+    <nav aria-label="Menu chính">
+      <button type="button" id="menuStart">Bước vào Hư giới</button>
+      <button type="button" id="menuSettings">Thiết lập thế giới</button>
+      <button type="button" id="menuExit">Rời Hư Giới</button>
+    </nav>
+    <p id="menuAccount" class="mm-account"></p>
+    <p id="menuStatus" role="status"></p>
+  </div>
+  <dialog id="menuSettingsDialog" aria-labelledby="menuSettingsTitle">
+    <h2 id="menuSettingsTitle">Thiết lập thế giới</h2>
+    <label><input type="checkbox" id="menuReduceMotion" autofocus> Giảm chuyển động</label>
+    <label><input type="checkbox" id="menuMusic"> Nhạc nền</label>
+    <label class="mm-range"><span>Âm lượng nhạc <b id="menuMusicVolumeValue">40%</b></span><input type="range" id="menuMusicVolume" min="0" max="100" step="5"></label>
+    <label><input type="checkbox" id="menuSfx"> Tiếng chạm nút và chuông</label>
+    <label><input type="checkbox" id="menuNotify"> Hiện thông báo nổi trong game</label>
+    <p>Lưu trên thiết bị này. Lỗi và cảnh báo quan trọng luôn được hiện.</p>
+    <button type="button" id="menuSettingsBack">Quay lại menu</button>
+  </dialog>
+</section>
+
+<section id="welcome" class="welcome" aria-labelledby="welcomeTitle" hidden>
+  <div class="welcome-bg" aria-hidden="true"></div>
+  <div class="welcome-veil" aria-hidden="true"></div>
+  <div class="welcome-card create-screen">
+    <figure class="create-art" aria-hidden="true"><img class="cs-art-img create-art-img" src="media/assets/characters/classes/logo/nam/nho_tu.webp" alt="" decoding="async" draggable="false"></figure>
+    <form id="createForm" class="create-right" autocomplete="off" novalidate>
+      <div class="create-heading">
+        <span class="eyebrow">THIÊN THƯ <span aria-hidden="true">/</span> KHỞI NGUYÊN</span>
+        <h1 id="welcomeTitle">Khai mở đạo thân</h1>
+        <p>Định danh một kiếp, bắt đầu một con đường.</p>
+        <p id="welcomeRebirth" class="create-rebirth">Bước đầu khai mở tiên lộ</p>
+      </div>
+      <div class="cs-step" data-step="1">
+      <figure class="cs-art" aria-hidden="true"><img class="cs-art-img" alt="" decoding="async" draggable="false"></figure>
+      <div class="creation-divider"><span>01</span> CHỌN ĐẠO THÂN <i></i></div>
+      <div class="seg-row" role="group" aria-label="Giới tính">
+        <button type="button" class="seg active" data-gender="nam" aria-pressed="true">Nam</button>
+        <button type="button" class="seg" data-gender="nu" aria-pressed="false">Nữ</button>
+      </div>
+      <div class="form-grid">
+        <label for="nameInput">Đạo hiệu :</label>
+        <input id="nameInput" class="field name-in" maxlength="8" placeholder="Nhập đạo hiệu" aria-describedby="nameNote">
+        <button type="button" id="randomName" class="dice" title="Gieo đạo hiệu ngẫu nhiên" aria-label="Gieo đạo hiệu ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+        <label>Tuổi :</label>
+        <div id="ageValue" class="field">…</div>
+        <button type="button" id="rollAge" class="dice" title="Gieo tuổi ngẫu nhiên" aria-label="Gieo tuổi ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+        <label for="raceValue">Xuất thân :</label>
+        <button type="button" id="raceValue" class="field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin xuất thân">…</button>
+        <button type="button" id="rollRace" class="dice" title="Gieo xuất thân ngẫu nhiên" aria-label="Gieo xuất thân ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+        <label for="creationLife">Thọ nguyên :</label>
+        <button type="button" id="creationLife" class="field life-field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin thọ nguyên">…</button>
+        <p id="nameNote" class="name-note form-note" role="alert" hidden></p>
+      </div>
+      <button type="button" id="creationShopOpen" class="creation-shop-trigger" aria-haspopup="dialog" aria-controls="creationShopDialog">
+        <span class="creation-shop-step" aria-hidden="true">02</span>
+        <span class="creation-shop-title">Thiên Mệnh Các · Quầy Khởi Nguyên</span>
+        <i aria-hidden="true"></i>
+        <span id="creationShopSummary" class="creation-shop-summary">0 ✧</span>
+        <span class="creation-shop-chevron" aria-hidden="true">›</span>
+      </button>
+      </div>
+      <div class="cs-step" data-step="2">
+      <figure class="cs-art" aria-hidden="true"><img class="cs-art-img" alt="" decoding="async" draggable="false"></figure>
+      <div class="creation-divider path-divider"><span>03</span> CHỌN ĐẠO LỘ <i></i></div>
+      <div id="pathGrid" class="path-grid" role="radiogroup" aria-label="Đạo lộ"></div>
+      <div id="branchPicker" class="branch-picker" role="radiogroup" aria-label="Nhánh tu" hidden>
+        <span class="branch-picker-label">Nhánh tu</span>
+        <button type="button" class="branch-choice" data-branch="" role="radio" aria-checked="true">Nho tu</button>
+        <button type="button" class="branch-choice" data-branch="kiem" role="radio" aria-checked="false">Kiếm tu</button>
+        <button type="button" class="branch-choice" data-branch="dan" role="radio" aria-checked="false">Đan tu</button>
+      </div>
+      <p id="pathHint" class="hint" aria-live="polite"></p>
+      </div>
+      <div class="cs-step" data-step="3">
+      <div class="creation-divider talent-divider"><span>04</span> PHÂN BỔ THIÊN PHÚ <i></i></div>
+      <p id="pointsValue" class="points points-pending" role="status" tabindex="-1">Còn 8/8 điểm — cần phân bổ hết để bắt đầu.</p>
+      <div id="statGrid" class="stat-grid" aria-label="Phân bổ thiên phú"></div>
+      <p id="statHint" class="hint" aria-live="polite">Rê chuột hoặc chạm vào tên thiên phú để xem mô tả.</p>
+      <div class="account-switch"><span id="accountLabel">Tài khoản</span><button type="button" id="switchAccount">Về menu chính</button></div>
+       <div class="create-actions">
+        <button type="button" id="previewGame" class="btn btn-gold btn-wide" hidden>Vào giao diện chính · Xem trước</button>
+        <button id="startNew" class="btn btn-gold btn-wide" type="submit" aria-describedby="pointsValue" disabled>Bắt đầu tu tiên</button>
+        <button type="button" class="btn btn-outline btn-wide" id="backToMenu" hidden>Quay lại menu chính</button>
+        <p id="engineNotice" class="engine-notice" role="status" hidden><b>Bản xem trước giao diện</b> · Luật chơi đang được hoàn thiện. Bạn có thể thử tạo đạo thân và xem giao diện chính, nhưng chưa thể chơi hay lưu tiến trình.</p>
+      </div>
+      </div>
+    </form>
+    <dialog id="creationInfoDialog" class="creation-info-dialog" aria-labelledby="creationInfoTitle">
+      <header class="creation-info-header"><h2 id="creationInfoTitle"></h2><button type="button" id="creationInfoClose" aria-label="Đóng thông tin">×</button></header>
+      <div id="creationInfoContent" class="info-box root-box"></div>
+    </dialog>
+    <dialog id="creationShopDialog" class="creation-info-dialog creation-shop-dialog" aria-labelledby="creationShopTitle">
+      <header class="creation-info-header">
+        <div>
+          <span class="eyebrow gold">Thiên Mệnh Các · Quầy Khởi Nguyên</span>
+          <h2 id="creationShopTitle">Quầy Khởi Nguyên</h2>
+        </div>
+        <button type="button" id="creationShopClose" aria-label="Đóng cửa hàng">×</button>
+      </header>
+      <p class="small">Đổi Thiên Tinh lấy điểm thiên phú hoặc hành trang hỗ trợ. Hành trang đã mua được cấp một lần khi tạo đạo thân; nâng cấp thuộc tính được giữ vĩnh viễn trên tài khoản.</p>
+      <div id="creationShop" class="creation-shop" role="region" aria-label="Cửa hàng Thiên Mệnh Các"></div>
+    </dialog>
+  </div>
+</section>
+
+<div id="game" class="app" data-layout="wide" data-stage="idle" hidden>
+  <div id="previewBar" class="preview-bar" hidden>
+    <div><b>Bản xem trước</b><span>Số liệu minh họa · Chưa thể chơi hoặc lưu tiến trình</span></div>
+    <button type="button" id="previewBack">← Tạo nhân vật</button>
+  </div>
+  <section id="status" class="box status-panel" aria-label="Trạng thái tu hành">
+    <div class="status-kicker"><span>Thiên thư</span><span>Đạo thân</span></div>
+    <div class="status-head">
+      <button class="status-avatar" data-window="character" aria-label="Mở bảng nhân vật">
+        <img id="avatar" src="media/assets/characters/player/nam/chan_dung.webp" alt="" decoding="async" loading="lazy">
+      </button>
+      <div class="status-title">
+        <div class="status-identity">
+          <h2 class="status-name" id="playerName">…</h2>
+          <span class="status-realm" id="playerRealm">Luyện Khí</span>
+        </div>
+        <p class="status-power"><span>Lực chiến</span><b id="playerPower">0</b></p>
+        <span class="eyebrow gold" id="playerRoot">Linh căn</span>
+      </div>
+    </div>
+    <button type="button" class="status-settings-mobile" data-window="settings" aria-label="Cài đặt" title="Cài đặt"><span class="hu-game-icon hu-game-icon--12" aria-hidden="true"></span></button>
+    <button class="status-progress" data-open-page="idle" aria-label="Mở trang chi tiết tu luyện">
+      <span class="status-progress-head"><span id="topQiLabel">TU VI</span><b id="topQiHint">0%</b></span>
+      <span class="bar"><i id="topQiFill"></i><span class="bar-text status-exp" id="topQiText">0 / 0</span></span>
+    </button>
+    <div class="status-vitals" id="statusVitals" aria-label="Thọ nguyên">
+      <div class="vital-row vital-life" id="lifeRow">
+        <span class="vital-label">Thọ nguyên</span>
+        <div class="meter life" role="progressbar" aria-label="Tuổi trên thọ nguyên" aria-valuemin="0" id="lifeMeter"><i class="life" id="lifeFill"></i><small class="bar-text" id="lifeValue">0 / 0 năm</small></div>
+      </div>
+    </div>
+    <div id="statusTalents" class="status-talents" aria-label="Năm chỉ số thiên phú"></div>
+    <div class="info">
+      <div class="row qi-rate-row"><span>Tốc độ hấp thụ linh khí</span><b id="topRate">+0/giây</b></div>
+      <div class="row" hidden><span id="moneyLabel">Linh thạch hạ phẩm</span><b id="moneyTop">0</b></div>
+      <div class="row" hidden><span>Địa giới</span><b id="topWorld">Hạ Giới</b></div>
+      <div class="row" hidden><span>Thiên mệnh</span><b id="topDaoVan">—</b></div>
+    </div>
+    <p class="status-place" id="playerPlace">Hạ Giới · Thanh Vân Sơn</p>
+    <button id="btn-break" class="btn-break" data-act="break" disabled hidden>
+      <span id="breakLabel">Đột phá</span>
+      <small id="breakHint">Chưa đủ tu vi</small>
+    </button>
+    <div class="status-foot">
+      <span class="save-state" id="saveState" role="status">Tự động lưu</span>
+      <button type="button" class="account-exit" id="accountExit">Về menu chính</button>
+      <button class="status-settings" data-window="settings" aria-label="Cài đặt"><span class="hu-game-icon hu-game-icon--12" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <section id="stage" class="box stage" tabindex="-1" aria-label="Sân khấu tu hành">
+    <div class="scene stage-scene" id="scene">
+      <div class="scene-bg" id="sceneBackdrop"></div>
+      <div class="scene-bg scene-transition" id="sceneTransition" aria-hidden="true"></div>
+      <div class="scene-shade"></div>
+      <div class="stage-frame" aria-hidden="true"></div>
+      <div class="fx-leaves" aria-hidden="true"></div>
+      <div class="stage-hud">
+        <span class="stage-tag" id="stageTag">Hạ Giới · Thanh Vân Sơn</span>
+        <span class="stage-rate" id="rateText">+0 tu vi/giây</span>
+      </div>
+      <div class="hero-wrap idle" id="heroActor">
+        <img id="heroSprite" src="media/assets/characters/player/nam/thien_dinh/1.webp" alt="Đạo sĩ đang nhập định" decoding="async" fetchpriority="high" loading="lazy">
+        <span class="hero-name" id="stageHeroName">…</span>
+      </div>
+      <div id="enemyActor" class="enemy-wrap" aria-live="polite" hidden>
+        <img id="enemySprite" src="media/assets/enemies/monsters/ha_gioi/mon_001/dung_yen/1.webp" alt="Yêu thú đang đối đầu" decoding="async" loading="lazy">
+        <span class="enemy-label"><b id="enemyName">—</b> <span id="enemyLevel">—</span></span>
+        <div class="enemy-health"><i id="enemyBar"></i></div>
+      </div>
+      <div id="stageVfx" class="stage-vfx" aria-hidden="true"></div>
+      <div id="skillDock" class="skill-dock"></div>
+
+      <div class="idle-quote" id="idleQuote"></div>
+      <div class="season-announcement" id="seasonAnnouncement" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <section id="logPanel" class="box log-panel" aria-labelledby="logTitle">
+    <header class="log-head">
+      <div class="log-title"><span class="eyebrow gold">Thiên mệnh</span><b id="logTitle">Nhật ký tu tiên</b></div>
+      <div class="log-tools">
+        <span class="log-count" id="logCount" aria-live="polite">0</span>
+        <button type="button" id="logFloatToggle" class="log-float-toggle" aria-pressed="false" aria-label="Đưa nhật ký thành cửa sổ nổi" title="Đưa nhật ký thành cửa sổ nổi">↗</button>
+        <button type="button" id="logToggle" class="log-toggle" aria-expanded="true" aria-controls="logFeed" title="Thu gọn nhật ký" aria-label="Thu gọn nhật ký">▾</button>
+      </div>
+    </header>
+    <div class="log-wrap" id="logWrap">
+      <div class="log" id="logFeed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Nhật ký tu tiên" tabindex="0"></div>
+      <button type="button" class="log-jump" id="logJump" hidden>↓ Tin mới</button>
+    </div>
+  </section>
+
+  <nav id="menu" class="box" aria-label="Màn chơi"></nav>
+  <div id="moreMenu" class="more-menu glass" role="menu" aria-labelledby="moreMenuBtn" hidden>
+    <div class="more-menu-head"><span class="eyebrow gold">Giao du</span><b>Thêm</b></div>
+    <button type="button" role="menuitem" data-more-go="character:beasts">
+      <span class="more-ico" aria-hidden="true"><img src="media/assets/characters/linh_thu/1.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>Linh thú</b><small>Linh khế, dưỡng thành và xuất chiến</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="relations:characters">
+      <span class="more-ico" aria-hidden="true">☯</span><span><b>Quan hệ</b><small>Nhân vật, hảo hữu và đạo lữ</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="more:online">
+      <span class="more-ico" aria-hidden="true">☯</span><span><b>Đạo hữu</b><small>Kết giao, gửi lời mời</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="more:partner">
+      <span class="more-ico" aria-hidden="true">❦</span><span><b>Đạo lữ</b><small>Song tu, tăng tốc độ tu</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="more:pvp">
+      <span class="more-ico" aria-hidden="true">⚔</span><span><b>Sinh Tử Đài</b><small>Khiêu chiến đạo hữu đồng cảnh</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="more:ranking">
+      <span class="more-ico" aria-hidden="true">♛</span><span><b>Bảng xếp hạng</b><small>Thiên bảng quần tu</small></span>
+    </button>
+    <button type="button" role="menuitem" data-more-go="meta:destiny">
+      <span class="more-ico" aria-hidden="true">✦</span><span><b>Thiên mệnh</b><small>Dấu ấn, thành tựu</small></span>
+    </button>
+  </div>
+  <div id="wins" class="wins" aria-live="polite"></div>
+</div>
+
+<section id="craftPage" class="craft-page" hidden aria-labelledby="cpTitle">
+  <header class="bp-bar">
+    <button type="button" class="bp-back" data-act="craftPageClose" aria-label="Rời đan phòng">‹ <span>Rời đan phòng</span></button>
+    <div class="bp-title"><h2 id="cpTitle">Đan phòng</h2><p id="cpSub"></p></div>
+  </header>
+  <div id="craftPageBody" class="cp-body"></div>
+</section>
+
+<section id="forgePage" class="craft-page forge-page" hidden aria-labelledby="fpTitle">
+  <header class="bp-bar">
+    <button type="button" id="forgePageBack" class="bp-back" data-act="forgePageClose" aria-label="Rời phòng chế tác">‹ <span>Rời</span></button>
+    <div class="bp-title"><h2 id="fpTitle">Lò rèn</h2><p id="fpSub"></p></div>
+  </header>
+  <div id="forgePageBody" class="cp-body"></div>
+</section>
+
+<section id="battlePage" class="battle-page" hidden aria-labelledby="bpTitle">
+  <header class="bp-bar">
+    <div class="bp-title"><h2 id="bpTitle">Giao chiến</h2><p id="bpSub"></p></div>
+  </header>
+  <div id="battlePageBody" class="bp-body"></div>
+</section>
+
+<section id="tribulationFx" class="tribulation-fx trib-page" hidden aria-labelledby="tribTitle">
+  <div class="trib-stage" id="tribStage">
+    <div class="trib-sky" aria-hidden="true"></div>
+    <div class="trib-clouds" aria-hidden="true"></div>
+    <div class="trib-rain" aria-hidden="true"></div>
+    <div class="trib-aura" aria-hidden="true"></div>
+    <div class="trib-actor" id="tribActor">
+      <img id="tribHero" class="trib-hero" src="media/assets/characters/player/nam/thien_dinh/1.webp" alt="Nhân vật nhập định giữa độ kiếp đài" decoding="async" loading="lazy">
+    </div>
+    <div class="trib-stage-vfx" id="tribStageVfx" aria-hidden="true"></div>
+    <div class="trib-vfx" id="tribVfxLayer" aria-hidden="true"></div>
+  </div>
+  <div class="trib-page-shell">
+    <header class="trib-page-bar">
+      <button type="button" class="trib-back" id="tribBack" data-act="tribBack" aria-label="Trở về tiên sơn">‹ <span>Trở về</span></button>
+      <div class="trib-brand"><span class="eyebrow gold">Thiên đạo, lôi kiếp</span><b>Độ kiếp đài</b></div>
+      <span class="trib-realm-chip" id="tribRealmChip">—</span>
+    </header>
+    <main class="trib-content" aria-label="Độ kiếp đài">
+      <header class="trib-head">
+        <span class="eyebrow gold" id="tribEyebrow">Thiên đạo, đại cảnh giới</span>
+        <h2 id="tribTitle">Độ kiếp đài</h2>
+        <p id="tribSubtitle"></p>
+        <div class="trib-head-tags" id="tribHeadTags"></div>
+      </header>
+      <div class="trib-dock">
+        <div class="trib-result" id="tribResult" tabindex="-1" hidden></div>
+        <div class="trib-dock-grid">
+          <section class="trib-vitals" aria-label="Trạng thái hộ kiếp">
+            <div class="trib-meter-label"><span>Sinh lực</span><b id="tribHpText">—</b></div>
+            <div class="meter-bar trib-hp"><i id="tribHpFill"></i></div>
+            <div class="trib-meter-label"><span>Hộ thuẫn</span><b id="tribShieldText">—</b></div>
+            <div class="meter-bar trib-shield"><i id="tribShieldFill"></i></div>
+            <div class="trib-meter-label"><span id="tribQiLabel">Tu vi</span><b id="tribQiText">—</b></div>
+            <div class="meter-bar"><i id="tribQiFill"></i></div>
+          </section>
+          <div class="trib-readout">
+            <b class="trib-counter" id="tribCounter"></b>
+            <p class="trib-stage-hint" id="tribStageHint"></p>
+            <div class="trib-progress" role="progressbar" aria-label="Tiến trình độ kiếp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tribProgressBar"><i id="tribProgress"></i></div>
+            <p class="trib-status" id="tribStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div class="trib-actions">
+            <button class="btn btn-gold" id="tribStart" data-act="tribStart">Dẫn động lôi kiếp</button>
+            <button class="btn btn-outline" id="tribClose" data-act="tribClose">Về tu luyện</button>
+            <button class="btn btn-gold" id="tribReturn" data-act="tribReturn" hidden>Trở về tiên sơn</button>
+          </div>
+        </div>
+        <p class="trib-eligibility" id="tribEligibility"></p>
+        <details class="trib-details" id="tribDetails">
+          <summary>Chuẩn bị độ kiếp <span>Đan / phù · xác suất · dự báo lôi kiếp</span></summary>
+          <div class="trib-details-body">
+          <div class="trib-summary">
+            <div><span>Xác suất đột phá</span><b id="tribOverlayChance">—</b></div>
+            <div><span>Giảm sát thương</span><b id="tribReduction">—</b></div>
+            <div><span>Hộ thuẫn</span><b id="tribShieldSummary">—</b></div>
+            <div><span>May mắn tích lũy</span><b id="tribPitySummary">—</b></div>
+          </div>
+          <div class="trib-info-section">
+            <div class="trib-info-head"><span class="eyebrow">Dự báo lôi kiếp</span><b id="tribEventCount">—</b></div>
+            <ol class="trib-events" id="tribEvents"></ol>
+            <p class="info-note">Dự báo dùng sinh lực tối đa và hộ kiếp hiện có. Hóa Thần có thêm một đợt Phi Thăng Lôi Kiếp; hồi đầy sinh lực giữa hai đợt.</p>
+          </div>
+          <section class="trib-prep" id="tribPrep" aria-label="Chuẩn bị độ kiếp"></section>
+          </div>
+        </details>
+      </div>
+    </main>
+  </div>
+</section>
+
+<div id="modalLayer" class="modal-layer" hidden>
+  <div class="modal-shade"></div>
+  <section class="game-modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button type="button" class="modal-x" data-act="modalClose" aria-label="Đóng hộp thoại">✕</button>
+    <div class="modal-vfx" id="modalVfx" aria-hidden="true"></div>
+    <div class="modal-symbol" id="modalSymbol" aria-hidden="true"><span class="hu-game-icon hu-game-icon--04"></span></div>
+    <span class="eyebrow gold" id="modalEyebrow">Thiên mệnh</span>
+    <h2 id="modalTitle">Thông báo</h2>
+    <div id="modalBody"></div>
+    <div id="modalButtons" class="modal-buttons"></div>
+  </section>
+</div>
+<div id="toast" class="toasts" role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div>
+<div id="itemTip" class="item-tip" role="tooltip" aria-hidden="true" hidden></div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+
+<script type="module" src="/client/startup.ts"></script>
+</body>
+</html>

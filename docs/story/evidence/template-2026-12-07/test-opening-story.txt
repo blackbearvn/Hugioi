@@ -1,0 +1,14 @@
+✔ mọi chân dung luồng mở đầu có tệp ảnh (2.033848ms)
+✔ đường tới kỳ tuyển chọn nối Lạc Hà với Tiêu Ngọc cho cả hai giới (3.95076ms)
+✔ ba tông bảo trợ giữ chủ nhà và danh phận thật cho mọi giới tính (1.867644ms)
+✔ các lần dựng cảnh có ID dòng ổn định và không chia sẻ dữ liệu có thể sửa (0.997282ms)
+✔ Linh Hồ giới thiệu game, nhắc đủ các phần chính (1.860342ms)
+✔ luồng mở đầu được nối vào bộ nạp script và màn tạo đạo thân (1.993239ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28.747541

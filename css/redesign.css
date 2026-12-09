@@ -1,0 +1,458 @@
+/* ===== Design tối giản: màn tu luyện (HUD) và màn tạo nhân vật. Nạp cuối cùng. ===== */
+
+/* --- Tu luyện: bỏ khung hộp, bảng trạng thái và menu nổi trên nền bằng lớp phủ mờ dần --- */
+@media(min-height:561px){
+#game[data-layout="wide"] #status{
+  border:0;border-image:none;border-radius:0;box-shadow:none;backdrop-filter:none;
+  background:linear-gradient(90deg,#060a12d9 0,#060a12a6 62%,#060a1200 100%);
+  width:318px;padding:14px 34px 16px 16px}
+#game[data-layout="wide"] #status .status-title h2{font-size:22px}
+#game[data-layout="wide"] .vital-row .meter,#game[data-layout="wide"] #status .status-progress .bar{height:5px;border:0;border-radius:3px;background:#ffffff1f;box-shadow:none}
+#game[data-layout="wide"] .vital-row .meter>i,#game[data-layout="wide"] #status .status-progress .bar>i{border-radius:3px;box-shadow:none}
+#game[data-layout="wide"] .vital-row .vital-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bfb69f}
+}
+
+/* Đạo hiệu và cảnh giới cùng hàng; lực chiến ngay bên dưới. */
+#game[data-layout="wide"] #status{width:var(--wide-status-width,360px)}
+#game[data-layout] #status .status-title{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+#game[data-layout] #status .status-identity{display:flex;align-items:baseline;gap:8px;min-width:0}
+#game[data-layout] #status #playerName{
+  flex:0 1 auto;min-width:0;margin:0;font:600 clamp(17px,1.5vw,22px)/1.3 var(--display,var(--serif));
+  letter-spacing:0;color:var(--sc-paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game[data-layout] #status #playerRealm{
+  flex:none;font:500 12px/1.4 var(--font);letter-spacing:0;color:var(--sc-bronze);white-space:nowrap}
+#game[data-layout] #status .status-power{
+  display:flex;align-items:baseline;gap:8px;margin:0;font:500 13px/1.4 var(--font);color:var(--sc-paper)}
+#game[data-layout] #status .status-power b{font-size:15px;font-weight:650;color:var(--sc-bronze);font-variant-numeric:tabular-nums}
+#game[data-layout] #status .stage-pips{margin-top:2px}
+
+/* --- Menu chung: desktop dùng lưới gọn; điện thoại dùng một hàng ở đáy.
+   Tách chế độ menu khỏi tỉ lệ sân khấu để điện thoại ngang vẫn có thanh đáy. --- */
+body[data-navigation="grid"]{
+  --game-nav-width:clamp(272px,21vw,312px);--game-nav-gutter:calc(var(--game-nav-width) + 24px);--game-nav-bottom:0px}
+body[data-navigation="grid"][data-menu="collapsed"]{--game-nav-gutter:68px}
+body[data-navigation="grid"][data-view="page"]{--game-nav-gutter:0px}
+body[data-navigation="bottom"]{
+  --game-nav-width:100%;--game-nav-gutter:0px;--game-nav-row:60px;--game-nav-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body[data-navigation="bottom"][data-menu="collapsed"]{--game-nav-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+
+#game[data-navigation] #menu{
+  position:fixed;z-index:100;grid-area:auto;align-self:auto;justify-self:auto;visibility:visible;
+  margin:0;border:1px solid #c9a24e55;border-image:none;border-radius:8px;background:#0c121df5;
+  box-shadow:0 8px 24px #0006;backdrop-filter:blur(8px);pointer-events:auto;scrollbar-gutter:auto;scrollbar-width:thin}
+#game[data-navigation] #menu button:not(.menu-toggle){
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-width:0;margin:0;padding:8px 5px;border:1px solid transparent;border-image:none;border-radius:6px;
+  background:transparent;color:#d6d2c6;font:600 13px/1.2 var(--font);letter-spacing:0;text-align:center;
+  text-shadow:none;box-shadow:none;transform:none;transition:background-color .16s,border-color .16s,color .16s}
+#game[data-navigation] #menu button:not(.menu-toggle)>span:not(.hu-game-icon){
+  display:block;max-width:100%;white-space:normal;overflow-wrap:normal;line-height:1.2}
+#game[data-navigation] #menu button:not(.menu-toggle):hover{background:#ffffff0a;border-color:#c9a24e55;color:#fff0c9}
+#game[data-navigation] #menu button:not(.menu-toggle).on{
+  border:1px solid #c9a24e;border-image:none;background:#c9a24e26;color:#ffe6aa;box-shadow:none;transform:none}
+#game[data-navigation] #menu button:not(.menu-toggle)::before,
+#game[data-navigation] #menu button:not(.menu-toggle)::after{content:none;display:none;box-shadow:none}
+#game[data-navigation] #menu button.on img{transform:none;filter:none}
+#game[data-navigation] #menu .badge{top:5px;right:7px}
+#game[data-navigation] #menu .menu-toggle::after{content:none}
+#game[data-navigation][data-menu="collapsed"] #menu>button:not(.menu-toggle){display:none}
+#game[data-navigation] #menu.is-locked{opacity:.5}
+#game[data-navigation] #moreMenu{z-index:110;pointer-events:auto}
+
+/* Lưới 3 cột: icon 32px, nhãn 12px, ô cao tối thiểu 70px. */
+#game[data-navigation="grid"] #menu{
+  top:12px;right:12px;bottom:auto;left:auto;width:var(--game-nav-width);height:auto;
+  max-height:calc(100dvh - 24px);min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  justify-content:normal;gap:6px;padding:10px;overflow-x:hidden;overflow-y:auto}
+#game[data-navigation="grid"] #menu button:not(.menu-toggle){width:100%;min-height:70px;flex:none;gap:4px;padding:7px 4px;font-size:12px}
+#game[data-navigation="grid"] #menu button:not(.menu-toggle) .hu-game-icon{width:32px;height:32px}
+#game[data-navigation="grid"][data-menu] #menu .menu-toggle{
+  position:static;grid-column:1/-1;order:-1;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;
+  width:auto;height:28px;min-height:28px;margin:0;padding:0 4px;border:0;border-radius:4px;background:none;box-shadow:none;color:#b8b4a6}
+#game[data-navigation="grid"] #menu .menu-toggle .hu-game-icon{width:20px;height:20px}
+#game[data-navigation="grid"] #menu .menu-toggle span:not(.hu-game-icon){display:inline;font:500 12px var(--font)}
+#game[data-navigation="grid"][data-menu="collapsed"] #menu{
+  display:flex;justify-content:center;align-items:center;width:44px;height:44px;min-height:44px;max-height:none;
+  padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+#game[data-navigation="grid"][data-menu="collapsed"] #menu .menu-toggle{
+  position:static;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid #c9a24e66;background:#0c121df5}
+#game[data-navigation="grid"][data-menu="collapsed"] #menu .menu-toggle span:not(.hu-game-icon){display:none}
+#game[data-navigation="grid"] #stage .stage-hud{right:calc(var(--game-nav-width) + 32px);padding-right:0}
+#game[data-navigation="grid"][data-menu="collapsed"] #stage .stage-hud{right:76px}
+#game[data-navigation="grid"][data-layout="portrait"] #status{width:320px;max-width:calc(100% - var(--game-nav-gutter) - 12px)}
+
+/* Thanh ngang cố định; cuộn chính thanh menu, không cuộn cả trang. */
+#game[data-navigation="bottom"] #menu{
+  top:auto;right:0;bottom:0;left:0;width:auto;height:var(--game-nav-bottom);min-height:0;max-height:none;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;
+  padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;
+  border:0;border-top:1px solid #c9a24e55;border-radius:0;background:#0b101bf5;box-shadow:0 -6px 20px #0005}
+#game[data-navigation="bottom"] #menu button:not(.menu-toggle){
+  flex:0 0 72px;width:72px;min-width:72px;min-height:var(--game-nav-row);height:var(--game-nav-row);padding:5px 3px;font-size:12px}
+#game[data-navigation="bottom"] #menu button:not(.menu-toggle) .hu-game-icon{width:28px;height:28px}
+#game[data-navigation="bottom"][data-menu] #menu .menu-toggle{
+  position:sticky;left:0;top:auto;right:auto;bottom:auto;z-index:2;order:-1;
+  flex:0 0 44px;width:44px;min-width:44px;height:var(--game-nav-row);min-height:var(--game-nav-row);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;padding:4px 0;
+  border:1px solid transparent;border-radius:6px;background:#0b101b;color:#b8b4a6;box-shadow:none}
+#game[data-navigation="bottom"] #menu .menu-toggle .hu-game-icon{width:22px;height:22px}
+#game[data-navigation="bottom"] #menu .menu-toggle span:not(.hu-game-icon){display:block;font:500 10.5px/1.1 var(--font)}
+#game[data-navigation="bottom"][data-menu="collapsed"] #menu{
+  top:auto;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:auto;
+  width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:6px;background:none;box-shadow:none;overflow:visible}
+#game[data-navigation="bottom"][data-menu="collapsed"] #menu .menu-toggle{
+  position:static;flex:none;width:44px;height:44px;min-height:44px;border:1px solid #c9a24e66;background:#0b101bf5}
+#game[data-navigation="bottom"][data-menu="collapsed"] #menu .menu-toggle span:not(.hu-game-icon){display:none}
+#game[data-navigation="bottom"] #stage{margin-bottom:var(--game-nav-bottom)}
+#game[data-navigation="bottom"] #stage .stage-hud{right:12px;padding-right:0}
+
+/* Trang desktop dùng dropdown ở góc phải; mobile giữ menu đáy. */
+#game[data-navigation="grid"][data-view="page"] #menu{display:none}
+#game[data-navigation] #pageNavigation[hidden]{display:none}
+#game[data-navigation="grid"] #pageNavigation{
+  position:fixed;top:8px;right:max(16px,env(safe-area-inset-right,0px));z-index:100;
+  display:block;width:200px;margin:0;pointer-events:auto}
+
+/* Giữ HUD sân khấu ngoài vùng của ấn đạo thân ở cả desktop và màn ngang thấp. */
+#game[data-layout="wide"]{
+  --wide-status-left:24px;
+  --wide-status-width:360px;
+  --wide-hud-gap:16px;
+}
+#game[data-layout="wide"] #stage .stage-hud{
+  left:calc(var(--wide-status-left) + var(--wide-status-width) + var(--wide-hud-gap));
+}
+@media(max-height:560px){
+  #game[data-layout="wide"]{
+    --wide-status-left:12px;
+    --wide-status-width:250px;
+    --wide-hud-gap:10px;
+  }
+  #game[data-layout="wide"] #status{
+    width:var(--wide-status-width);
+    margin-left:var(--wide-status-left);
+  }
+}
+#pageNavigation .page-nav-toggle{
+  display:flex;align-items:center;gap:8px;justify-content:flex-start;width:100%;min-height:44px;
+  padding:8px 12px;border:1px solid #706044;border-radius:6px;background:#101722f5;color:#ece4d6;font:600 13px var(--font)}
+#pageNavigation .page-nav-toggle-current{flex:1;text-align:left}
+#pageNavigation .page-nav-toggle-chevron{margin-left:auto}
+#pageNavigation .page-nav-menu{
+  display:none;position:absolute;top:calc(100% + 6px);right:0;width:260px;max-height:min(252px,calc(100dvh - 76px));
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;flex-direction:column;gap:3px;padding:6px;
+  border:1px solid #706044;border-radius:8px;background:#101722fa;box-shadow:0 12px 32px #0009;
+  scrollbar-width:thin;scrollbar-color:#8e7950 #101722;scrollbar-gutter:stable}
+#pageNavigation .page-nav-menu::-webkit-scrollbar{display:block;width:6px}
+#pageNavigation .page-nav-menu::-webkit-scrollbar-thumb{background:#8e7950;border-radius:3px}
+#pageNavigation.open .page-nav-menu{display:flex}
+#pageNavigation .page-nav-menu button{
+  flex:none;justify-content:flex-start;width:100%;min-height:44px;padding:8px 10px;gap:10px;
+  border:1px solid transparent;border-radius:5px;background:none;color:#d6d2c6;text-align:left;font:600 13px var(--font)}
+#pageNavigation .page-nav-menu button span{display:inline}
+#pageNavigation .page-nav-menu button:hover,#pageNavigation .page-nav-menu button.on{
+  border-color:#c9a24e;background:#c9a24e26;color:#ffe6aa}
+#pageNavigation button:focus-visible{outline:2px solid #f9df9a;outline-offset:2px}
+#pageNavigation[aria-disabled="true"]{opacity:.5}
+#game[data-navigation="grid"] .win.page>header{min-height:60px;padding-right:232px}
+body[data-navigation="grid"] :is(.bp-bar,.trib-page-bar){padding-right:232px}
+#game[data-navigation="grid"] .world-atlas .atlas-controls{right:232px}
+#game[data-navigation] .win.page{right:var(--game-nav-gutter)!important;bottom:var(--game-nav-bottom)!important}
+#game[data-navigation] .win.page>header>b span{display:inline}
+#game[data-navigation] .win.page>.win-body{container:game-page / inline-size}
+#game[data-navigation] .world-atlas{position:absolute;inset:0;width:100%;height:100%}
+body.in-game[data-navigation] :is(#craftPage,#forgePage,#battlePage,#tribulationFx){
+  right:var(--game-nav-gutter);bottom:var(--game-nav-bottom);width:auto;height:auto}
+body.in-game[data-navigation] :is(#craftPageBody,#forgePageBody,#battlePageBody){container:game-page / inline-size}
+body.in-game:is(.in-battle,.in-craft,.in-tribulation) #game{z-index:90;pointer-events:none}
+body.in-game:is(.in-battle,.in-craft,.in-tribulation) #game :is(#stage,#status,#wins,#logPanel){visibility:hidden}
+body.in-game:has(#game[data-navigation="bottom"]) .chat-bubble:not(.drag-positioned){bottom:calc(var(--game-nav-bottom) + 12px)}
+body.in-game[data-navigation="grid"] .toasts{right:calc(var(--game-nav-gutter) + 12px)}
+
+@container game-page (max-width:760px){
+  #game[data-navigation="grid"] .win.page :is(.inventory-scene-layout,.lt-body,.screen-grid){grid-template-columns:minmax(0,1fr)}
+  #game[data-navigation="grid"] .world-atlas .atlas-controls{top:84px;left:12px;right:12px;justify-content:flex-start;gap:6px}
+  body[data-navigation="grid"] .battle-page .battle-panel{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:560px){
+  #game[data-navigation="grid"] #menu{gap:6px;padding:10px}
+  #game[data-navigation="grid"] #menu button:not(.menu-toggle){min-height:64px;gap:3px;padding:5px 3px;font-size:12px}
+  #game[data-navigation="grid"] #menu button:not(.menu-toggle) .hu-game-icon{width:28px;height:28px}
+  body[data-navigation="bottom"]{--game-nav-row:48px;--game-nav-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  body[data-navigation="bottom"][data-menu="collapsed"]{--game-nav-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+
+/* --- Tạo nhân vật: một tờ kính mờ, ô nhập dạng gạch chân, lựa chọn phẳng --- */
+.welcome-card.create-screen{width:min(620px,100%);border:0;background:none;box-shadow:none;border-radius:0}
+.create-right{background:#080b12b0;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);
+  border:1px solid #ffffff1c;border-radius:20px;padding:34px 38px 30px;gap:14px}
+.create-right::before{display:none}
+.create-heading{text-align:center;padding:0 0 6px}
+.create-heading .eyebrow{display:none}
+.create-heading h1{font-size:clamp(28px,3vw,36px);margin:0 0 6px;font-weight:400;letter-spacing:.02em}
+.create-heading p{color:#c4bda9;font-size:14px;margin:0}
+.create-heading .create-rebirth{display:none}
+.creation-divider{margin:10px 0 2px;font:600 11px/1 var(--font);letter-spacing:.22em;color:#b9ad8c}
+.creation-divider span{color:#e2c77d;margin-right:8px}
+.creation-divider i{opacity:.35}
+.seg-row{justify-content:center;gap:0;background:#ffffff0d;border-radius:999px;padding:3px;width:max-content;margin-inline:auto}
+.seg{min-width:96px;border:0;border-radius:999px;background:transparent;padding:9px 20px;color:#cfc8b4}
+.seg.active{background:#e2c77d;color:#241706}
+.form-grid{grid-template-columns:96px minmax(0,1fr) 36px;gap:6px 12px}
+.form-grid label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9a18a}
+.create-right .field,.create-right .form-grid input.field,.create-right .field:not(input),.create-right .creation-info-trigger.field{border:0;border-image:none;border-bottom:1px solid #ffffff2e;border-radius:0;background:transparent;box-shadow:none;
+  text-align:left;justify-content:flex-start;font:600 17px var(--font);color:#fbf5e4;min-height:42px;padding:6px 2px}
+.create-right .form-grid input.field:focus,.create-right .creation-info-trigger:hover,.create-right .creation-info-trigger:focus-visible{border-bottom-color:#e2c77d;filter:none;outline:0}
+.create-right .dice{background:none;border:0;border-image:none;box-shadow:none;width:32px;height:32px;padding:3px;opacity:.7;justify-self:center;min-height:0}
+.create-right .dice:hover:not(:disabled){opacity:1;background:#ffffff14;border-radius:8px}
+.creation-shop-trigger{border:0;border-image:none;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f;border-radius:0;background:transparent;padding:12px 2px}
+.path-grid{gap:10px}
+.path-card{border:1px solid #ffffff22;border-radius:14px;background:#ffffff08;padding:14px 16px}
+.path-card:hover{border-color:#e2c77d88}
+.path-card.active,.path-card[aria-checked="true"]{border-color:#e2c77d;background:#e2c77d17;filter:none}
+.branch-choice{border:1px solid #ffffff26;border-radius:999px;background:transparent}
+.branch-choice[aria-checked="true"]{background:#e2c77d;color:#241706;border-color:#e2c77d}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){
+  .create-right{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;padding:0}
+}
+.create-right .creation-info-trigger{justify-content:flex-start;text-align:left;gap:8px}
+.create-right .creation-info-trigger .field-main{flex:0 1 auto;text-align:left}
+.create-right .form-grid{grid-template-columns:112px minmax(0,1fr) 36px}
+.create-right .form-grid label{white-space:nowrap}
+.create-right .seg.active{border:0;box-shadow:none;background:#e2c77d;color:#241706}
+.create-right #raceValue,.create-right #creationLife{justify-content:flex-start;text-align:left;min-height:42px}
+.create-right #raceValue .field-main,.create-right #creationLife .field-main{font-size:17px}
+.create-right #raceValue::after,.create-right #creationLife::after{margin-left:auto}
+
+/* --- Tạo nhân vật desktop: tranh lớp nhân vật bên trái, biểu mẫu bên phải.
+   Mobile giữ tranh trong từng trang trượt (.cs-art); khối này chỉ hiện ở desktop. --- */
+.create-art{display:none}
+@media(min-width:1101px){
+  .welcome:not(.cs-slides) .welcome-card.create-screen{
+    width:min(1080px,100%);
+    grid-template-columns:minmax(0,420px) minmax(0,1fr);
+    gap:16px;
+    align-items:stretch;
+  }
+  .welcome:not(.cs-slides) .create-art{
+    display:flex;position:relative;min-width:0;overflow:hidden;isolation:isolate;
+    align-items:flex-end;justify-content:center;
+    border:1px solid #ffffff1c;border-radius:20px;
+    background:radial-gradient(120% 85% at 50% 8%,#263343 0,#111823 55%,#070a0f 100%)
+  }
+  .welcome:not(.cs-slides) .create-art::before{
+    content:"";position:absolute;inset:12px;z-index:2;pointer-events:none;
+    border:1px solid #c5ad7733;border-radius:14px
+  }
+  .welcome:not(.cs-slides) .create-art::after{
+    content:"";position:absolute;inset:auto 0 0;height:45%;z-index:1;pointer-events:none;
+    background:linear-gradient(transparent,#070a0fbd 58%,#070a0f)
+  }
+  .welcome:not(.cs-slides) .create-art-img{
+    position:relative;z-index:0;
+    width:100%;height:100%;max-height:calc(100dvh - 32px);
+    padding:26px 22px 0;
+    object-fit:contain;object-position:center bottom;
+    filter:drop-shadow(0 18px 44px #000c)
+  }
+}
+
+/* ===== Bản đồ: giữ style cũ, tăng cỡ chữ ===== */
+.world-atlas .atlas-node b{font-size:24px;line-height:1.25}
+.world-atlas .atlas-node small{font-size:15px;font-weight:600;line-height:1.35;text-shadow:0 1px 3px #000,0 0 8px #000}
+.world-atlas[data-atlas-level="3"] .atlas-node b{font-size:20px}
+.world-atlas[data-atlas-level="3"] .atlas-node small{font-size:14px}
+.atlas-kicker{font-size:13px}
+.atlas-home,.atlas-places-toggle{font-size:15px}
+.atlas-zoom-value{font-size:13px}
+.atlas-scale span{font-size:14px}
+.atlas-compass b,.atlas-compass span{font-size:13px}
+.atlas-detail-status{font-size:14px}
+.atlas-description{font-size:15px;line-height:1.75}
+.atlas-detail dl{font-size:14px}
+.atlas-detail-note,.atlas-access-note,.atlas-geographic-note{font-size:13.5px}
+.atlas-directory>header>span,.atlas-directory>p{font-size:13.5px}
+.atlas-primary,.atlas-shortcut,.atlas-travel{font-size:15px}
+.atlas-place b{font-size:19px}
+.atlas-place small{font-size:13.5px}
+@media(max-width:760px){
+  .world-atlas .atlas-node b,.world-atlas[data-atlas-level="3"] .atlas-node b,.atlas-node:not(.atlas-kind-province) b{font-size:19px}
+  .world-atlas .atlas-node.atlas-kind-province small{font-size:14px}
+}
+
+/* ===== Các trang nội dung: chữ đọc được, bỏ khung thừa ===== */
+/* Tiêu đề giữ font thư pháp; chỉ nới cỡ để dễ đọc */
+.win.page :is(h2,h3,h4,.tab,.section-title,.card-head h3,.pop-title){font-weight:400;letter-spacing:.01em}
+.win.page[data-window="character"] .tab{font-size:22px}
+.win.page[data-window="character"] .card-head h3,.win.page[data-window="character"] .section-title{font-size:28px}
+/* nền sáng của tranh (mặt trăng, vàng kim) không được xuyên qua chữ */
+.win.page[data-window="character"] .win-body,.win.page[data-window="character"] .page-body{background:#0a0e16ee}
+
+/* Ô pháp bảo, công pháp, hành trang: ô phẳng, viền mảnh theo phẩm */
+.gear-stage .gear-slot,.manual-gear-slot,.inventory-items .inventory-cell{border:1px solid #ffffff2e!important;border-image:none!important;border-radius:10px;background:#101622cc!important;box-shadow:none}
+.inventory-items .inventory-cell:has(img[data-q="1"]){border-color:#5fbf7f99!important}
+.inventory-items .inventory-cell:has(img[data-q="2"]){border-color:#d6b25acc!important}
+.inventory-items .inventory-cell:has(img[data-q="3"]){border-color:#5b9be0cc!important}
+.inventory-items .inventory-cell.selected{border-color:#f2d27a!important;box-shadow:0 0 0 2px #f2d27a40}
+.gear-stage .gear-slot.empty,.manual-gear-slot.empty{border-style:dashed!important;color:#b9ad8c}
+.rarity-legend{margin:12px 0 12px;font-size:12.5px;gap:6px 14px}
+.bag-filter-note{margin:8px 0 0}
+
+/* Công pháp: hàng chữ không bị ép thành cột dọc */
+.technique-item.technique-compact{flex-wrap:wrap}
+.technique-item.technique-compact>div:not(.technique-actions){flex:1 1 150px}
+.technique-item>.technique-actions{flex:1 1 100%;justify-content:flex-start}
+.technique-actions .btn{min-height:38px;padding:6px 16px;border-image:none;border:1px solid #9a8861;border-radius:8px;background:#1b2332;color:#f1e6c8}
+.technique-actions .btn.btn-gold,.technique-actions .btn:not(.btn-outline){background:#d8b865;border-color:#d8b865;color:#231c0c}
+
+/* Kiếm Linh / Đạo Ấn: tranh ở giữa, không vòng quỹ đạo đè lên nhãn */
+.cultivation-orbit{display:none}
+.cultivation-art-image{inset:12% 28% 14%!important;width:44%!important;height:74%!important}
+.path-cultivation[data-cultivation="bone"] .cultivation-art-image{inset:6% 14% 10%!important;width:72%!important;height:84%!important}
+.cultivation-node-label{top:46px;min-width:0;max-width:none;padding:2px 8px;font-size:13px;background:#0a0f17f2;border-radius:6px;color:#f0e8d2}
+.cultivation-node-level{top:68px;font-size:12px;color:#c9c3b0}
+.cultivation-heading h3{font-size:clamp(24px,3vw,32px)}
+.cultivation-heading p{font-size:14px}
+.cultivation-scene-hint,.cultivation-scene-caption{font-size:13px}
+.cultivation-milestones li{font-size:12px}
+.cultivation-track-picker button{font-size:13px}.cultivation-track-picker button small{font-size:11.5px}
+.cultivation-effects dt{font-size:12.5px}.cultivation-effects dd{font-size:14px}
+.cultivation-track-desc{font-size:13.5px}
+
+/* Vấn Linh Đài: ghi chú nằm trên nền tối, không chìm vào tranh */
+.sect-rite>.info-note{margin:0 clamp(14px,2vw,24px);padding:10px 14px;border-radius:10px;background:#0a0e16d6;color:#e8e1cf;font-size:13.5px;line-height:1.6}
+.sect-rite-bottom{background:linear-gradient(0deg,#0a0e16ee,#0a0e1600)}
+.sect-rite-guide p{color:#f0e8d2;font-size:14px}
+
+/* Nghề phụ: ảnh cảnh chỉ là nền, bỏ tiêu đề và nút thừa */
+.craft-scene{min-height:230px;border-radius:12px}
+@media(max-width:420px){.craft-scene{min-height:200px}}
+
+/* Truyền âm: tiêu đề cửa sổ đã có sẵn, bỏ tiêu đề lặp */
+.chat-brand{display:none}
+.chat-heading{justify-content:flex-start;padding:10px 14px 8px;background:none}
+.chat-connection .btn,.chat-compose-row .btn{border-image:none;border:1px solid #9a8861;border-radius:8px;background:#1b2332;color:#f1e6c8;min-height:36px;font-size:13px}
+.chat-compose-row .btn.btn-gold{background:#d8b865;border-color:#d8b865;color:#231c0c;min-height:42px}
+.chat-compose-row .btn:disabled{background:#1b2332;border-color:#ffffff22;color:#7c8391;opacity:1}
+.chat-connection>span{font-size:13px}
+.chat-context p{font-size:13px}.chat-retention{font-size:11.5px}
+.chat-compose-meta,.chat-compose-meta small{font-size:12px}
+.chat-form label{font-size:12.5px}
+
+/* Bản đồ: điều khiển nhẹ, bo tròn, không khung vuông */
+.atlas-heading,.atlas-controls>*,.atlas-toolbar{border:0!important;border-radius:14px!important;background:#0a0f18c4!important;backdrop-filter:blur(6px);box-shadow:0 4px 14px #0007}
+.atlas-toolbar button{border-radius:12px;border:0}
+
+/* Bế quan: tiêu đề trùng thanh trên, nút thời lượng phẳng và rõ */
+.win.page[data-window="retreat"] .screen-title{display:none}
+.win.page[data-window="retreat"] .action-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.win.page[data-window="retreat"] .action-group .btn{min-height:64px;border-image:none;border:1px solid #9a8861;border-radius:12px;background:#151c2a;color:#f4e8c8;font-size:18px;font-weight:700}
+.win.page[data-window="retreat"] .action-group .btn:not(:disabled):hover{background:#1f2a3e;border-color:#e4c477;transform:none}
+.win.page[data-window="retreat"] .action-group .btn:disabled{opacity:.45}
+@media(max-width:480px){.win.page[data-window="retreat"] .action-group{grid-template-columns:1fr}}
+/* Lịch luyện: bỏ khung ngoài và điểm lịch luyện nhỏ xíu */
+.lt-points b{font-size:32px}.lt-points span{font-size:13px}
+/* Tông môn: phụ đề các mục đọc rõ hơn */
+.hub-zone small,.hub-zone-name+small{font-size:14px;color:#d6d3c6}
+
+/* ===================== GIAO CHIẾN: làm lại giao diện ===================== */
+/* Thanh sinh lực: dày, dễ đọc; địch có vạch giai đoạn; cạn máu thì nhấp nháy */
+.battle-page .battle-vital-head{font-size:13.5px}
+.battle-page .battle-vital-head b{font-size:16px;font-variant-numeric:tabular-nums}
+.battle-page .battle-vital-head b i{font-size:12.5px;opacity:.75}
+.battle-page .battle-vital .meter-bar{height:12px;border-radius:7px;background:#05080ccc;box-shadow:inset 0 0 0 1px #ffffff1a;overflow:hidden;position:relative}
+.battle-page .battle-vital.mini .meter-bar{height:7px}
+.battle-page .battle-vital .meter-bar.hp i{background:linear-gradient(180deg,#f0745c,#b83b2b)}
+.battle-page .battle-vital .meter-bar.mp i{background:linear-gradient(180deg,#6fb4f0,#3a76bd)}
+.battle-page .battle-card.foe.boss .battle-vital .meter-bar::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,transparent calc(50% - 1px),#ffe9a8cc calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(90deg,transparent calc(20% - 1px),#ffe9a8cc calc(20% - 1px) calc(20% + 1px),transparent calc(20% + 1px))}
+@media(prefers-reduced-motion:no-preference){
+  .battle-page .meter-bar.hp.low i{animation:bpLow 1s ease-in-out infinite}
+  @keyframes bpLow{50%{filter:brightness(1.6) saturate(1.3)}}}
+
+/* Tín hiệu của địch: dải ngang rõ ràng ngay trên đầu địch */
+.battle-page .battle-telegraph{justify-self:center;max-width:min(92%,520px);margin:12px 0 0;padding:8px 16px 8px 8px;border:1px solid #ffffff26;border-radius:999px;background:#070b12d9;font-size:14.5px;line-height:1.4;text-align:left}
+.battle-page .battle-telegraph.heavy{border-color:#e0674f;background:#3a1411e6;color:#ffe3d8}
+.battle-page .battle-telegraph b{color:#fff3d8}
+.battle-page .battle-telegraph::before{width:38px;height:38px;border-radius:50%;font-size:19px}
+@media(prefers-reduced-motion:no-preference){
+  .battle-page .battle-telegraph.heavy{animation:bpWarn 1.1s ease-in-out infinite}
+  @keyframes bpWarn{50%{box-shadow:0 0 0 4px #e0674f44,0 0 24px #e0674f66}}}
+/* Địch dồn sức: chiêu phòng ngự/né sáng lên như gợi ý */
+.battle-page .battle-panel.intent-heavy .battle-skill.jade:not(.is-off){border-color:#7fd9a0;box-shadow:0 0 0 2px #7fd9a044,0 0 18px #7fd9a055}
+.battle-page .battle-panel.intent-heavy .battle-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px #c0392b55}
+/* Ta sắp gục: viền đỏ nhịp tim; địch sắp gục: viền vàng */
+.battle-page .battle-panel.hero-low .battle-stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 90px #d0301f88}
+.battle-page .battle-panel.foe-low:not(.hero-low) .battle-stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 70px #f2c45c44}
+/* Kết thúc: ánh vàng khi thắng, tối đỏ khi bại */
+.battle-page .battle-panel.is-won .battle-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 60%,#ffe29a44,transparent 65%)}
+.battle-page .battle-panel.is-lost .battle-stage{filter:saturate(.45) brightness(.75)}
+
+/* Bảng lệnh: thẻ chiêu lớn, hai cột trên điện thoại, đan dược gọn */
+.battle-page .battle-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.battle-page .battle-skill{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:2px 10px;min-height:68px;padding:8px 10px;text-align:left;border:1px solid #ffffff26;border-radius:12px;background:#121a27}
+.battle-page .battle-skill-ico{grid-row:1/4;width:48px;height:48px}
+.battle-page .battle-skill-name{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.battle-page .battle-skill-hint{display:block!important;font-size:12.5px;color:#c9c5b4;white-space:normal;line-height:1.3}
+.battle-page .battle-skill-cost{font-size:12px;color:#e6c164}
+.battle-page .battle-key{display:none}
+.battle-page .battle-skill.seal:not(.is-off){border-color:#d7664f88}
+.battle-page .battle-skill:not(.is-off):active{transform:scale(.97)}
+.battle-page .battle-tool-list{max-height:150px;overflow:auto}
+.battle-page .battle-tool{padding:8px 10px;gap:10px}
+.battle-page .battle-tool small{font-size:12px}
+.battle-page .battle-footactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.battle-page .battle-footactions .auto-kit,.battle-page .battle-footactions .battle-note{grid-column:1/-1}
+.battle-page .battle-footactions .btn{min-height:46px;border-image:none;border:1px solid #ffffff2e;border-radius:12px;background:#1a2231;color:#f4e8c8;font-size:15px;font-weight:700}
+.battle-page .battle-footactions .btn[data-action="guard"]{border-color:#7fd9a099}
+.battle-page .battle-footactions .btn[data-action="flee"]{color:#e9a99b}
+.battle-page .battle-note{font-size:12.5px;color:#aaa595}
+.battle-page .battle-log .run-log{font-size:13.5px;line-height:1.6}
+.battle-page .battle-log .run-log li:first-child{color:#fff3d8}
+/* Kết quả */
+.battle-page .battle-verdict{padding:18px;text-align:center}
+.battle-page .battle-verdict b{font:400 30px/1.2 var(--display)}
+.battle-page .battle-verdict.won b{color:#f2d27a}
+.battle-page .battle-verdict.lost b{color:#e0674f}
+@media(max-width:940px){
+  .battle-page .battle-stage{height:min(46dvh,420px);min-height:300px}
+  .battle-page .battle-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .battle-page .battle-skill-hint{display:block!important}}
+
+/* Preact bọc HTML dựng sẵn của các tab văn bản trong một lớp trong suốt để bố cục không đổi. */
+.settings-raw, .settings-mount { display: contents; }
+
+/* Linh điền 4×3: mười hai ô, gọn để vừa bốn cột trên điện thoại */
+.garden-field .plot-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}
+.garden-field .plot{position:static;min-height:0;padding:6px 3px;gap:3px}
+.garden-field .plot>img{width:100%;max-width:72px;margin:0 auto}
+.garden-field .plot>b{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.garden-field .plot>.btn,.garden-field .plot .farm-care summary{min-height:32px;padding:2px 4px;font-size:11px;line-height:1.2}
+.garden-field .plot .plot-status{font-size:10.5px;line-height:1.2}
+.garden-field{padding:20px 10px}
+.garden-field .farm-care-body{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;padding:10px;border:1px solid #d6b45d88;border-radius:12px;background:#0b0e18f5;box-shadow:0 10px 26px #000a}
+.garden-field .farm-care[open] summary{color:#f6de92}
+#game .garden-field .plot>.btn{background:#ffffff12!important;background-image:none!important;border:1px solid #8a7d5788!important;border-radius:8px!important;box-shadow:none!important;min-height:30px;padding:2px 4px;font-size:11px;color:#e6dcc0}
+
+/* Thanh báo có bản cập nhật */
+.hu-update{position:fixed;z-index:9000;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 8px 8px 14px;border:1px solid #c9a24e;border-radius:999px;background:#10131cf2;color:#f1ead8;font:600 13px/1.3 var(--font);box-shadow:0 8px 24px #000a}
+.hu-update[hidden]{display:none}
+.hu-update button{min-height:34px;padding:4px 14px;border:1px solid #c9a24e;border-radius:999px;background:#e5b13f;color:#241a05;font:700 13px var(--font);cursor:pointer}
+.hu-update .hu-update-later{min-width:34px;padding:4px 0;background:transparent;color:#d9d2bf;border-color:#ffffff33}
+
+/* Thanh ví: linh thạch, yêu đan, điểm lịch luyện, cống hiến */
+.wallet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
+.wallet-item{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid #3a4a68;border-radius:10px;background:linear-gradient(180deg,#16203400,#0f1727),#0f1727;box-shadow:inset 0 1px 0 #ffffff0d}
+.wallet-item.is-focus{border-color:#c9a24e;background:linear-gradient(180deg,#e6bd5c1f,#0f1727 85%);box-shadow:0 0 0 1px #e6bd5c33,0 6px 18px #0006}
+.wallet-ico{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e6bd5c1a;border:1px solid #e6bd5c55;color:var(--gold);font-size:18px;line-height:1}
+.wallet-ico .coin-label{display:grid;place-items:center}
+.wallet-ico .coin{width:24px;height:24px}
+.wallet-text{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.wallet-text small{color:var(--dim);font-size:12px;line-height:1.2;letter-spacing:.02em}
+.wallet-val{color:var(--gold);font-size:20px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.wallet-val .coin-value{font-size:inherit}
+.wallet-val .coin-value img{width:22px;height:22px}
+.wallet-btn{flex:0 0 auto;min-height:36px;padding:4px 14px}
+@media (max-width:520px){.wallet{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.wallet-item{padding:8px 9px;gap:7px}.wallet-ico{width:28px;height:28px;font-size:15px}.wallet-ico .coin{width:20px;height:20px}.wallet-val{font-size:17px}.wallet-text small{font-size:11px}.wallet-n2 .wallet-item,.wallet-item:has(.wallet-btn){grid-column:1/-1}.wallet-item:has(.wallet-btn) .wallet-val{font-size:19px}}

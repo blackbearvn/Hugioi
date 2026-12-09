@@ -1,0 +1,57 @@
+{
+  "pass2Scans": [
+    {
+      "file": "docs/story/kich_ban_hoi_thoai_hu_gioi.md",
+      "exit": 3,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-kich_ban_hoi_thoai_hu_gioi.md.txt"
+    },
+    {
+      "file": "docs/story/hoi_thoai_hu_gioi.yaml",
+      "exit": 3,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-hoi_thoai_hu_gioi.yaml.txt"
+    },
+    {
+      "file": "docs/kich_ban_dai_hoi_tong_mon.md",
+      "exit": 0,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-kich_ban_dai_hoi_tong_mon.md.txt"
+    },
+    {
+      "file": "client/ui/companion-brain.js",
+      "exit": 0,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-companion-brain.js.txt"
+    },
+    {
+      "file": "client/ui/companion.js",
+      "exit": 3,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-companion.js.txt"
+    },
+    {
+      "file": "client/ui/novice-tour.js",
+      "exit": 0,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-novice-tour.js.txt"
+    },
+    {
+      "file": "client/ui/onboarding.js",
+      "exit": 0,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-onboarding.js.txt"
+    },
+    {
+      "file": "client/ui/sect-trial.js",
+      "exit": 0,
+      "log": "docs/story/evidence/template-2026-12-07/pass2-pronouns-sect-trial.js.txt"
+    }
+  ],
+  "postPass2StructureSha256": "584fb031ebb257b9ae28112d1de922cc871fcdec9455288badd318ea38260c5f",
+  "postPass2Counts": {
+    "quests": 47,
+    "main": 11,
+    "stages": 112,
+    "terminalPaths": 513,
+    "scenes": 268,
+    "lines": 1194,
+    "choices": 309,
+    "callbacks": 315
+  },
+  "temporaryBaselineNote": "Previous /tmp snapshots were removed externally; 684/684 changed runtime lines had already been compared before the first regeneration. This checkpoint covers structural preservation during pass 3.",
+  "pass2NineFixesVerified": true
+}

@@ -1,0 +1,57 @@
+/* Tinh chỉnh UI/UX dùng chung (nạp cuối cùng): focus rõ, giảm chuyển động, thanh cuộn gọn, vùng chạm, chống chọn chữ nhầm */
+:where(button,[role="button"],[role="tab"],a,input,select,textarea,summary):focus-visible{outline:2px solid #e6c46a;outline-offset:2px;border-radius:3px}
+:where(button,[role="tab"],[role="button"]){-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:where(button:disabled,[aria-disabled="true"]){cursor:not-allowed}
+:where(html){scrollbar-width:thin;scrollbar-color:#c9a24e66 transparent}
+:where(*){scrollbar-width:thin;scrollbar-color:#c9a24e66 transparent}
+:where(.qd-list,#menu,.modal,.page-body){overscroll-behavior:contain}
+@media(hover:none) and (pointer:coarse){
+  :where(#menu button,.qd-tab,.qd-row,.qd-fold){min-height:44px}
+  #game[data-layout="wide"] #menu .menu-toggle{height:26px;width:52px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+
+/* Mở rộng vùng chạm cho điều khiển nhỏ mà không đổi bố cục nhìn thấy */
+#game .account-exit{padding:9px 4px;margin:-9px -4px}
+#game .status-settings{position:relative}
+#game .status-settings::after{content:"";position:absolute;inset:-8px}
+#game[data-layout="wide"] .qd-tab,#game[data-layout="wide"] .qd-fold{position:relative}
+#game[data-layout="wide"] .qd-tab::after,#game[data-layout="wide"] .qd-fold::after{content:"";position:absolute;inset:-4px 0}
+
+/* Bong bóng chat khi đang mở một trang: mờ đi để không che nút/số liệu, rõ lại khi chạm, rê chuột hoặc có tin mới */
+body:has(#game.page-open) .chat-bubble:not(.has-new):not(:hover):not(:focus-within){opacity:.5;transition:opacity .2s}
+body:has(#game.page-open) .chat-bubble:not(.has-new):not(:hover):not(:focus-within):active{opacity:1}
+
+/* Máy tính bảng dọc (layout portrait nhưng rộng > 700px): thanh tab ở đáy, đưa bong bóng chat lên trên thanh */
+@media(orientation:portrait) and (min-width:701px){
+  body:has(#game[data-layout="portrait"]:not(.page-open)) .chat-bubble{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+/* Màn rộng vừa (<1180px): HUD hẹp, ẩn thời tiết và cho chip xuống dòng để menu không che tiền tệ */
+@media(min-width:900px) and (max-width:1180px){
+  #game[data-layout="wide"] #stage .stage-hud{flex-wrap:wrap;gap:6px;align-items:flex-start}
+  #game[data-layout="wide"] #stage .stage-weather{display:none}
+  #game[data-layout="wide"] .stage-rate{margin-left:0}
+  #game[data-layout="wide"] #idleQuote{display:none}
+}
+
+/* Lý do khoá bế quan: nổi bật hơn ghi chú thường để người chơi biết vì sao nút bị mờ */
+.retreat-blocked{padding:8px 12px;border-left:3px solid #c9a24e;background:#c9a24e1a;color:#f0dfae!important;font-size:13px!important}
+
+/* Chuẩn bị Tham ngộ: điều khiển và nguồn hỗ trợ trong Bế quan. */
+.study-mode,.study-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.study-mode .btn[aria-pressed="true"]{border-color:var(--bronze,#c9a24e);color:#f0dfae;background:#c9a24e20}
+.study-book-label{display:grid;gap:8px;margin:18px 0;color:var(--paper,#f0dfae)}
+.study-book-label select{width:100%;min-width:0;min-height:44px;padding:10px;color:var(--paper,#eee);background:#151b20;border:1px solid var(--rule,#79715e);font:inherit}
+.study-details{margin:12px 0;border-top:1px solid var(--rule,#79715e)}
+.study-details summary{min-height:44px;padding:12px 0;cursor:pointer;color:var(--paper,#eee)}
+.study-source{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px dotted #ffffff33}
+.study-source .mini-img{width:44px;height:44px;object-fit:contain}
+.study-source b,.study-source small{display:block;overflow-wrap:anywhere}
+.study-source small{color:var(--dim,#bbb);margin-top:5px;line-height:1.5}
+.study-source .study-actions{grid-column:2;margin:0}
+.study-mentor{padding:14px 0}
+.study-mode .btn,.study-actions .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.study-mentor .study-actions{display:grid;grid-template-columns:minmax(0,1fr)}.study-source .study-actions{grid-column:1/-1}.study-mode .btn{flex:1}}

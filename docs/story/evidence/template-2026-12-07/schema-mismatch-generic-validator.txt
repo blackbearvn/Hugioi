@@ -1,0 +1,432 @@
+
+##### docs/story/hoi_thoai_hu_gioi.yaml
+
+======== Kiểm dữ liệu (validate_data.py) ========
+# Kiểm dữ liệu: 47 quest, 0 hội thoại, 0 node, 0 cờ được đặt / 0 cờ được dùng, 315 callback
+
+## Lỗi (409)
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_tap_dich_lac_ha] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_tap_dich_lac_ha] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_duoc_lo_co_doc] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_duoc_lo_co_doc] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_quy_tuc_u_lam] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_quy_tuc_u_lam] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_dai_hoi_lac_ha] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_dai_hoi_lac_ha] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_ngoc_vo_hem_nui] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_ngoc_vo_hem_nui] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_thuong_khung] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_thuong_khung] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_tam_ma_so_tam] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_tam_ma_so_tam] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_pha_tran_co_hoang] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_pha_tran_co_hoang] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_van_tong_than_mo] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_van_tong_than_mo] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_hu_khong_sinh_tu] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_hu_khong_sinh_tu] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_ngoc_tieu_tai_sinh] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_main_ngoc_tieu_tai_sinh] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_01_day_han_tuyen] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_01_day_han_tuyen] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_02_ma_tu_hoan_luong] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_02_ma_tu_hoan_luong] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_03_thanh_tay_hoang_phong] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_03_thanh_tay_hoang_phong] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_04_so_sach_lau_am] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_04_so_sach_lau_am] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_05_bia_da_lac_nhat] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_05_bia_da_lac_nhat] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_06_khieu_huyet_81] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_06_khieu_huyet_81] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_14_hon_dang_khong_tat] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_14_hon_dang_khong_tat] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_21_tranh_chap_tinh_thiet] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_21_tranh_chap_tinh_thiet] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_22_dan_phuong_thanh_tam] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_22_dan_phuong_thanh_tam] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_27_loi_day_thanh_moc] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_27_loi_day_thanh_moc] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_31_cho_den_duoc_lieu] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_31_cho_den_duoc_lieu] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_32_ruou_xuong_huyet_cot] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_32_ruou_xuong_huyet_cot] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_33_thanh_van_tay_kiem] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_33_thanh_van_tay_kiem] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_34_ly_thanh_phong_buon_lau] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_34_ly_thanh_phong_buon_lau] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_36_hoang_phong_tu_phuc_hoi] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_36_hoang_phong_tu_phuc_hoi] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_37_lam_trach_uyen_giao_quyen] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_37_lam_trach_uyen_giao_quyen] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_bach_thao_linh] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_bach_thao_linh] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_2] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_2] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_3] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_3] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_4] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_vong_hu_nhai_4] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_2] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_2] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_3] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_3] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_4] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_hac_thuy_dam_4] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_huyen_bang_coc_1] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_huyen_bang_coc_1] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_huyen_bang_coc_2] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_huyen_bang_coc_2] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc_2] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc_2] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc_3] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_thanh_moc_coc_3] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh_2] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh_2] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh_3] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_side_hg_van_bao_thanh_3] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_38_la_thu_khong_gui] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_38_la_thu_khong_gui] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_39_so_no_mac_tieu] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_39_so_no_mac_tieu] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_40_den_ben_doi] thiếu trường bắt buộc `type`
+- [docs/story/hoi_thoai_hu_gioi.yaml › quest q_hid_40_den_ben_doi] thiếu trường bắt buộc `name`
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'C'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'A'
+- [docs/story/hoi_thoai_hu_gioi.yaml] dòng callback thiếu `line_id`: 'B'
+
+======== Rà xưng hô hiện đại (scan_pronouns.py) ========
+# Rà soát xưng hô hiện đại — docs/story/hoi_thoai_hu_gioi.yaml
+- CẦN SỬA: 0 | XEM LẠI: 2
+
+## XEM LẠI (đọc ngữ cảnh rồi quyết)
+- Dòng 23303 `mình` (thoại): …hách, cũng chẳng mang trong mình chí lớn kinh thiên động địa…
+    gợi ý: ta (nếu là đại từ); 'thân mình/ một mình/ mình rồng' là danh từ, giữ được
+- Dòng 24017 `bạn` (thoại): …u thì nhớ chỗ cuối còn thấy bạn đồng hành. Đừng cả hai cùng…
+    gợi ý: đạo hữu / huynh / ngươi / bằng hữu (nếu là danh từ thì giữ được); lời hệ thống gọi người chơi: dùng --allow bạn nếu đã khai báo
+
+
+======== TÓM TẮT ========
+- validate_data: CẦN SỬA
+- scan_pronouns: cần xem lại
+→ Sửa hết mục CẦN SỬA rồi chạy lại cho tới khi thoát 0 (hoặc chỉ còn mục XEM LẠI có lý do).

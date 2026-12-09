@@ -1,0 +1,174 @@
+/* ===== Bộ UI "Tiên Hiệp" (media/assets/ui/kit): nút bảng vàng/xanh, khung hộp thoại 9-slice, nút đóng. =====
+   Nạp cuối cùng nên ghi đè kiểu cũ; chỉ dùng border-image nên mọi kích thước đều co giãn đúng, góc hoa văn không méo. */
+:root{
+  --kit-gold-ink:#3b2a0c;
+}
+
+/* ----- Nút chính: bảng vàng ----- */
+.btn-gold{
+  --kit-img:url("../media/assets/ui/kit/btn_gold_up.webp");
+  border:solid transparent;border-width:10px 26px;border-radius:0;
+  border-image:var(--kit-img) 29 72 fill / 10px 26px stretch;
+  background:none;box-shadow:none;padding:4px 0;color:var(--kit-gold-ink);
+  text-shadow:0 1px 0 #fff6;font-weight:800;letter-spacing:.01em}
+.btn-gold:not(:disabled):hover{--kit-img:url("../media/assets/ui/kit/btn_gold_hover.webp");background:none;box-shadow:none;transform:translateY(-1px)}
+.btn-gold:not(:disabled):active{--kit-img:url("../media/assets/ui/kit/btn_gold_down.webp");background:none;transform:translateY(1px)}
+.btn-gold:disabled{--kit-img:url("../media/assets/ui/kit/btn_gold_off.webp");opacity:1;filter:none;color:#262b37;text-shadow:0 1px 0 #ffffff30}
+
+/* ----- Nút phụ: bảng xanh đêm ----- */
+.btn-outline{
+  --kit-img:url("../media/assets/ui/kit/btn_navy_up.webp");
+  border:solid transparent;border-width:10px 26px;border-radius:0;
+  border-image:var(--kit-img) 29 72 fill / 10px 26px stretch;
+  background:none;box-shadow:none;padding:4px 0;color:#eadfc3;font-weight:750}
+.btn-outline:not(:disabled):hover{--kit-img:url("../media/assets/ui/kit/btn_navy_hover.webp");background:none;color:#fff3cf;transform:translateY(-1px)}
+.btn-outline:not(:disabled):active{--kit-img:url("../media/assets/ui/kit/btn_navy_down.webp");background:none;transform:translateY(1px)}
+.btn-outline:disabled{--kit-img:url("../media/assets/ui/kit/btn_navy_off.webp");opacity:1;filter:none;color:#e4e8f1;text-shadow:0 1px 2px #000b}
+.btn-wide.btn-gold,.btn-wide.btn-outline{min-height:52px}
+
+/* Ghi đè các luật cũ cùng độ ưu tiên cao hơn: nền, bóng, chữ của ngữ cảnh riêng */
+.create-actions .btn-gold,.create-actions .btn-gold:not(:disabled):hover,.create-actions .btn-gold:disabled{background:none;box-shadow:none;border-color:transparent;filter:none;opacity:1}
+.create-actions .btn-gold{color:var(--kit-gold-ink)}
+.create-actions .btn-gold:disabled{color:#262b37}
+.book-page .btn-outline,.book-page .btn-outline:not(:disabled):hover{color:#eadfc3;background:none;border-color:transparent}
+.buddy-row .btn-gold,.buddy-row .btn-gold:not(:disabled):hover{box-shadow:none}
+
+/* Nút nguy hiểm: cùng bảng xanh đêm nhưng chữ đỏ nhạt */
+.btn-danger{
+  --kit-img:url("../media/assets/ui/kit/btn_navy_up.webp");
+  border:solid transparent;border-width:10px 26px;border-radius:0;
+  border-image:var(--kit-img) 29 72 fill / 10px 26px stretch;
+  background:none;box-shadow:none;padding:4px 0;color:#ffb9aa;font-weight:750}
+.btn-danger:not(:disabled):hover{--kit-img:url("../media/assets/ui/kit/btn_navy_hover.webp");background:none;color:#ffd3c8;transform:translateY(-1px)}
+.btn-danger:not(:disabled):active{--kit-img:url("../media/assets/ui/kit/btn_navy_down.webp");background:none;transform:translateY(1px)}
+.btn-danger:disabled{--kit-img:url("../media/assets/ui/kit/btn_navy_off.webp");opacity:1;filter:none;color:#e4e8f1}
+
+/* ----- Hộp thoại game: khung vàng hoa văn ----- */
+.game-modal{
+  border:solid transparent;border-width:26px;border-radius:0;
+  border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 fill / 26px stretch;
+  background:none;padding:18px 14px 14px;box-shadow:none;filter:drop-shadow(0 18px 40px #000c)}
+@media(max-width:600px){.game-modal{border-width:20px;border-image-width:20px;padding:14px 8px 10px}}
+.creation-info-dialog{
+  border:solid transparent;border-width:26px;border-radius:0;
+  border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 fill / 26px stretch;
+  background:none;box-shadow:none}
+
+/* ----- Nút đóng ----- */
+.modal-x,.win-close,#creationInfoClose,#creationShopClose{
+  background:url("../media/assets/ui/kit/btn_close.webp") center/contain no-repeat;
+  border:0;border-radius:50%;color:transparent;font-size:0;text-shadow:none;min-width:34px}
+.modal-x:hover,.win-close:hover,#creationInfoClose:hover,#creationShopClose:hover{background-color:transparent;filter:brightness(1.18);border:0;color:transparent}
+
+/* Màn thấp (≤560px) giữ HUD gọn như cũ nên khung và thanh dày chỉ áp từ 561px chiều cao */
+@media(min-height:561px){
+/* ===== Khung các bảng HUD (trạng thái, menu, nhiệm vụ): chỉ vẽ viền, nền kính giữ nguyên ===== */
+#game[data-layout="wide"] #status,#game[data-layout="wide"] #menu,#game[data-layout="wide"] #questDock{
+  border:1px solid transparent;
+  border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 / 13px / 8px stretch;
+}
+#game[data-layout="wide"] #status{background:#0a0f1bc4;padding:8px 8px 10px}
+/* Cửa sổ nổi: khung đặc, nền xanh đêm có vân giấy */
+.win{
+  border:solid transparent;border-width:22px;border-radius:0;
+  border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 fill / 22px stretch;
+  background:none;box-shadow:none;filter:drop-shadow(0 16px 36px #000c)}
+.win.desktop-window{background:none;border-radius:0}
+.win>header{background:none!important;border-bottom:1px solid #d9bd8444;min-height:36px}
+.win.maximized{border-width:12px;border-image-width:12px}
+
+/* ===== Thanh tài nguyên: gọn, viền vàng mảnh, số liệu căn phải phía trên thanh ===== */
+#game[data-layout="wide"] .vital-row .meter,
+#game[data-layout="wide"] #status .status-progress .bar{
+  position:relative;display:block;height:9px;border:1px solid #b08f45;border-radius:5px;background:#06080d;
+  box-shadow:inset 0 1px 3px #000c,0 0 0 1px #000a;overflow:visible;margin-top:2px}
+#game[data-layout="wide"] .vital-row .meter>i,
+#game[data-layout="wide"] #status .status-progress .bar>i{height:100%;border-radius:4px;opacity:1;box-shadow:inset 0 1px 0 #fff4}
+#game[data-layout="wide"] .vital-row{padding-bottom:7px}
+#game[data-layout="wide"] .vital-row .vital-label{display:block;margin-bottom:2px;color:#d9cdb0;font-size:12.5px}
+#game[data-layout="wide"] .vital-row .meter small.bar-text,
+#game[data-layout="wide"] #status .status-progress .bar>.bar-text{position:absolute;left:auto;right:0;top:auto;bottom:calc(100% + 3px);display:block;inset:auto 0 calc(100% + 3px) auto;font-size:12px;color:#f3ead4;text-shadow:0 1px 2px #000}
+#game[data-layout="wide"] #status .status-progress .bar{overflow:visible}
+#game[data-layout="wide"] #status .status-progress{padding-bottom:6px}
+#game[data-layout="wide"] #status .status-progress .bar>.bar-text{inset:calc(100% + 2px) 0 auto auto;bottom:auto;color:#cfc6ad}
+#game[data-layout="wide"] #status .status-progress{padding-bottom:20px}
+
+/* Bảng trạng thái có khung nên rộng hơn một chút để tên cảnh giới không xuống dòng */
+#game[data-layout="wide"] #status{width:278px}
+#game[data-layout="wide"] #status .status-title h2{white-space:nowrap;font-size:21px;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ===== Màn loading: thanh tiến độ cùng kiểu, lời gợi ý trong khung ===== */
+#loading .loading-track{position:relative;overflow:visible;height:14px;border:1px solid #9c7f3e;border-radius:2px;background:#07090e;box-shadow:inset 0 1px 3px #000c,0 0 0 1px #0008;margin:6px 12px}
+#loading .loading-fill{border-radius:1px;transform-origin:left center}
+#loading .loading-track::before,#loading .loading-track::after{
+  content:'';position:absolute;top:50%;width:20px;height:28px;transform:translateY(-50%);background:center/contain no-repeat;pointer-events:none}
+#loading .loading-track::before{left:-14px;background-image:url("../media/assets/ui/kit/bar_cap_l.webp")}
+#loading .loading-track::after{right:-14px;background-image:url("../media/assets/ui/kit/bar_cap_r.webp")}
+#loading .loading-tip,#loading .loading-hint{
+  border:1px solid transparent;border-radius:0;
+  border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 / 14px / 10px stretch;background:#07080bb3}
+
+/* ===== Ô vật phẩm / hành trang: khung ô theo phẩm chất ===== */
+.inventory-pouch .inventory-items{padding:9px;gap:9px}
+.inventory-items .inventory-cell{
+  --slot:url("../media/assets/ui/kit/slot_grey.webp");
+  border:1px solid transparent;border-radius:0;background:none;box-shadow:none;
+  border-image:var(--slot) 34 fill / 9px / 5px stretch;transition:filter .15s}
+.inventory-items .inventory-cell:has(img[data-q="0"]){--slot:url("../media/assets/ui/kit/slot_green.webp")}
+.inventory-items .inventory-cell:has(img[data-q="1"]){--slot:url("../media/assets/ui/kit/slot_purple.webp")}
+.inventory-items .inventory-cell:has(img[data-q="2"]){--slot:url("../media/assets/ui/kit/slot_gold.webp")}
+.inventory-items .inventory-cell:has(img[data-q="3"]){--slot:url("../media/assets/ui/kit/slot_blue.webp")}
+.inventory-items .inventory-cell:hover,.inventory-items .inventory-cell:focus-visible{background:none;filter:brightness(1.22)}
+.inventory-items .inventory-cell.selected{border-image:url("../media/assets/ui/kit/slot_select.webp") 44 fill / 12px / 7px stretch;box-shadow:none;filter:none}
+.inventory-items .inventory-cell img{width:72%;height:72%}
+.inventory-items .inventory-cell .inv-count{background:#07080bd9;border-radius:2px;right:5px;bottom:4px}
+
+/* Ô pháp bảo / công pháp trên đạo thân */
+.gear-stage .gear-slot,.manual-gear-slot{
+  border:1px solid transparent;border-radius:0;box-shadow:none;background:none;
+  border-image:url("../media/assets/ui/kit/slot_base.webp") 44 fill / 14px / 0 stretch}
+.gear-stage .gear-slot:hover,.manual-gear-slot:hover{filter:brightness(1.2)}
+.gear-stage .gear-slot.empty,.manual-gear-slot.empty{color:#b7a574}
+
+/* ===== Công tắc: gạt vàng/xanh đêm của bộ kit ===== */
+.win.page[data-window="settings"] .settings-switch,.settings-switch,input.fox-chatter-toggle{
+  appearance:none;-webkit-appearance:none;position:relative;flex:0 0 46px;width:46px;height:22px;margin:0;padding:0;
+  border:0;border-radius:0;background:url("../media/assets/ui/kit/switch_off.webp") center/100% 100% no-repeat;cursor:pointer;transition:filter .15s}
+.win.page[data-window="settings"] .settings-switch:checked,.settings-switch:checked,input.fox-chatter-toggle:checked{
+  border:0;background:url("../media/assets/ui/kit/switch_on.webp") center/100% 100% no-repeat}
+.settings-switch::after,input.fox-chatter-toggle::after{display:none}
+.settings-switch:hover,input.fox-chatter-toggle:hover{filter:brightness(1.15)}
+.settings-switch:disabled,input.fox-chatter-toggle:disabled{background-image:url("../media/assets/ui/kit/switch_disabled.webp");cursor:not-allowed;filter:none}
+
+input[type=checkbox]:not(.settings-switch):not(.fox-chatter-toggle){appearance:none;-webkit-appearance:none;width:24px;height:24px;border:0;padding:0;border-radius:0;background:url("../media/assets/ui/kit/check_off.webp") center/100% 100% no-repeat;vertical-align:middle;cursor:pointer}
+input[type=checkbox]:not(.settings-switch):not(.fox-chatter-toggle):checked{background-image:url("../media/assets/ui/kit/check_on.webp")}
+/* ===== main menu / tạo nhân vật =====
+   Màn đăng nhập tự chứa trong css/auth.css (nạp cuối, không dùng khung kit). */
+.account-switch button,.account-exit{--kit-img:url("../media/assets/ui/kit/btn_navy_up.webp");
+  border:solid transparent;border-width:9px 20px;border-radius:0;border-image:var(--kit-img) 29 72 fill / 9px 20px stretch;background:none;padding:0;min-height:46px;color:#d9d3c0}
+
+#mainMenu nav{gap:10px}
+#mainMenu nav > button{--kit-img:url("../media/assets/ui/kit/btn_navy_up.webp");
+  border:solid transparent;border-width:12px 30px;border-radius:0;border-image:var(--kit-img) 29 72 fill / 12px 30px stretch;
+  background:none;min-height:68px;padding:0 4px;text-align:center;font-size:clamp(24px,3vw,32px);color:#eadfc3;box-shadow:none}
+#mainMenu nav > button::before{display:none}
+#mainMenu #menuStart{--kit-img:url("../media/assets/ui/kit/btn_gold_up.webp");color:#2b1a06;text-shadow:0 1px 0 #fff6;min-height:80px}
+#mainMenu nav > button:hover:not(:disabled),#mainMenu nav > button:focus-visible{--kit-img:url("../media/assets/ui/kit/btn_navy_hover.webp");background:none;color:#fff3cf}
+#mainMenu #menuStart:hover:not(:disabled),#mainMenu #menuStart:focus-visible{--kit-img:url("../media/assets/ui/kit/btn_gold_hover.webp");color:#1d1103}
+#mainMenu nav > button:active:not(:disabled){--kit-img:url("../media/assets/ui/kit/btn_navy_down.webp")}
+#mainMenu #menuStart:active:not(:disabled){--kit-img:url("../media/assets/ui/kit/btn_gold_down.webp")}
+#mainMenu nav > button:disabled{--kit-img:url("../media/assets/ui/kit/btn_navy_off.webp");opacity:1;color:#aab}
+#menuSettingsBack{--kit-img:url("../media/assets/ui/kit/btn_navy_up.webp");border:solid transparent;border-width:12px 28px;border-radius:0;border-image:var(--kit-img) 29 72 fill / 12px 28px stretch;background:none}
+
+.field input,.field select,.field textarea{min-height:46px}
+.field:not(input),.creation-info-trigger.field{border:9px solid transparent;border-image:url("../media/assets/ui/kit/input.webp") 40 fill / 9px / 0 stretch;border-radius:0;background:transparent;box-shadow:none;min-height:44px}
+
+.form-grid input.field{border:9px solid transparent;border-image:url("../media/assets/ui/kit/input.webp") 40 fill / 9px / 0 stretch;border-radius:0;background:transparent;box-shadow:none;min-height:44px;padding:0 6px}
+.form-grid input.field:focus{outline:0;filter:drop-shadow(0 0 5px #f1c86a99)}
+
+/* Màn tạo nhân vật: bỏ cột giới thiệu bên trái, biểu mẫu nằm giữa trên nền cảnh */
+.welcome-card.create-screen{grid-template-columns:minmax(0,1fr);width:min(760px,100%);margin-inline:auto}
+.create-right{border-left:0;border-top:0}
+.create-heading .create-rebirth{margin:6px 0 0;font:400 13px/1.45 var(--font);color:#c9bfa6;text-align:left}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){.create-heading .create-rebirth{display:none}}

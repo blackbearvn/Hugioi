@@ -1,0 +1,11 @@
+✔ ký ức các nhánh cũ gọi lại đúng việc của canon Lạc Hà, không kể lại phiên bản cũ (102.305357ms)
+✔ hồ sơ và lời thân thiết dùng được trước mọi việc phụ với đạo thân nữ Thể tu (52.211362ms)
+✔ ký ức chỉ xuất hiện theo lựa chọn đã lưu, mâu thuẫn vẫn chặn quan hệ sau khôi phục (28.683943ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.179461

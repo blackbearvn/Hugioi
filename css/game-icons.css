@@ -1,0 +1,9 @@
+/* Hư Giới · hệ icon 5 × 6 dùng chung cho giao diện */
+.hu-game-icon{display:inline-block;flex:none;width:1.35em;height:1.35em;background-image:url('../media/assets/ui/icons/system.webp');background-repeat:no-repeat;background-size:500% 600%;vertical-align:middle}
+.hu-game-icon--01{background-position:0% 0%}.hu-game-icon--02{background-position:25% 0%}.hu-game-icon--03{background-position:50% 0%}.hu-game-icon--04{background-position:75% 0%}.hu-game-icon--05{background-position:100% 0%}
+.hu-game-icon--06{background-position:0% 20%}.hu-game-icon--07{background-position:25% 20%}.hu-game-icon--08{background-position:50% 20%}.hu-game-icon--09{background-position:75% 20%}.hu-game-icon--10{background-position:100% 20%}
+.hu-game-icon--11{background-position:0% 40%}.hu-game-icon--12{background-position:25% 40%}.hu-game-icon--13{background-position:50% 40%}.hu-game-icon--14{background-position:75% 40%}.hu-game-icon--15{background-position:100% 40%}
+.hu-game-icon--16{background-position:0% 60%}.hu-game-icon--17{background-position:25% 60%}.hu-game-icon--18{background-position:50% 60%}.hu-game-icon--19{background-position:75% 60%}.hu-game-icon--20{background-position:100% 60%}
+.hu-game-icon--21{background-position:0% 80%}.hu-game-icon--22{background-position:25% 80%}.hu-game-icon--23{background-position:50% 80%}.hu-game-icon--24{background-position:75% 80%}.hu-game-icon--25{background-position:100% 80%}
+.hu-game-icon--26{background-position:0% 100%}.hu-game-icon--27{background-position:25% 100%}.hu-game-icon--28{background-position:50% 100%}.hu-game-icon--29{background-position:75% 100%}.hu-game-icon--30{background-position:100% 100%}
+#menu .hu-game-icon{width:24px;height:24px}.page-nav .hu-game-icon,.tabbar .hu-game-icon{width:19px;height:19px}.goal-icon .hu-game-icon{width:22px;height:22px}

@@ -1,0 +1,82 @@
+/* Màn tạo đạo thân trên điện thoại: các trang trượt ngang (bật bởi client/ui/create-slides.js → .welcome.cs-slides).
+   Máy tính để bàn không có lớp này nên bố cục cũ giữ nguyên; thanh điều hướng chỉ hiện khi đang ở chế độ trượt. */
+.cs-nav{display:none}
+.cs-step{display:contents}
+/* Các khối trong bước là phần tử flex của .create-right (display:contents) nên phải giữ luật không co như .create-right>* */
+.create-right .cs-step>*{flex-shrink:0}
+
+.welcome.cs-slides{--cs-nav:calc(62px + env(safe-area-inset-bottom,0px));padding:0;overflow:hidden}
+.welcome.cs-slides .welcome-card{display:block;position:relative;width:100%;height:100dvh;max-height:none;min-height:0;border:0;border-radius:0;overflow:hidden;animation:none}
+.welcome.cs-slides .create-right{display:contents}
+.welcome.cs-slides .create-right::before{display:none}
+
+/* Mỗi trang chiếm trọn vùng phía trên thanh điều hướng, trượt theo --cur. */
+.welcome.cs-slides .create-screen{--cur:0}
+.welcome.cs-slides .create-screen[data-step="1"]{--cur:1}
+.welcome.cs-slides .create-screen[data-step="2"]{--cur:2}
+.welcome.cs-slides .create-screen[data-step="3"]{--cur:3}
+.welcome.cs-slides .create-left,.welcome.cs-slides .cs-step{
+  position:absolute;top:0;left:0;right:0;bottom:var(--cs-nav);
+  transform:translateX(calc((var(--i) - var(--cur)) * 100%));
+  transition:transform .5s cubic-bezier(.22,.8,.2,1),opacity .35s ease;
+  opacity:0;will-change:transform}
+.welcome.cs-slides .create-left{--i:0;min-height:0;height:auto;padding:22px 22px 18px}
+.welcome.cs-slides .cs-step[data-step="1"]{--i:1}
+.welcome.cs-slides .cs-step[data-step="2"]{--i:2}
+.welcome.cs-slides .cs-step[data-step="3"]{--i:3}
+.welcome.cs-slides .create-screen[data-step="0"] .create-left,
+.welcome.cs-slides .create-screen[data-step="1"] .cs-step[data-step="1"],
+.welcome.cs-slides .create-screen[data-step="2"] .cs-step[data-step="2"],
+.welcome.cs-slides .create-screen[data-step="3"] .cs-step[data-step="3"]{opacity:1}
+
+.welcome.cs-slides .cs-step{display:flex;flex-direction:column;gap:10px;padding:84px 20px 14px;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(160deg,#161a21,#0e1116 65%);scrollbar-width:thin}
+.welcome.cs-slides .create-left .scene-copy{padding-top:70px}
+.welcome.cs-slides .create-left .scene-footer{margin-top:14px}
+@media(max-height:760px){.welcome.cs-slides .create-left .journey-features{display:none}.welcome.cs-slides .create-left .scene-copy{padding-top:44px}}
+@media(max-height:600px){.welcome.cs-slides .create-left .scene-copy .story{display:none}}
+
+/* Tiêu đề thu gọn nằm trên cùng khi đã qua trang giới thiệu. */
+.welcome.cs-slides .create-heading{position:absolute;z-index:3;top:0;left:0;right:0;padding:14px 20px 10px;margin:0;
+  background:linear-gradient(#0e1116 70%,#0e111600);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.welcome.cs-slides .create-screen:not([data-step="0"]) .create-heading{opacity:1}
+.welcome.cs-slides .create-heading h1{font-size:22px;margin:3px 0 0}
+.welcome.cs-slides .create-heading p{display:none}
+
+/* Nút gửi bám đáy trang thiên phú. */
+.welcome.cs-slides .cs-step .create-actions{position:sticky;bottom:-14px;margin:auto -20px -14px;padding:12px 20px 14px;z-index:2;
+  background:linear-gradient(#0e111600,#0e1116 28%)}
+
+.welcome.cs-slides .cs-nav{display:grid;grid-template-columns:minmax(92px,1fr) auto minmax(92px,1fr);align-items:center;gap:8px;position:absolute;z-index:4;left:0;right:0;bottom:0;
+  height:var(--cs-nav);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0b0d12f2;border-top:1px solid #c5c49a33;box-sizing:border-box}
+.cs-nav button{font:inherit}
+.cs-back,.cs-next{min-height:44px;border-radius:3px;border:1px solid #c5ad7766;background:#171b24;color:#f1e6c8;font-size:14px;font-weight:650;padding:0 12px;cursor:pointer}
+.cs-back{justify-self:start}
+.cs-next{justify-self:end;background:linear-gradient(180deg,#d9bd84,#b8964f);border-color:#fae6bd80;color:#201808;grid-column:3}
+.cs-back[hidden],.cs-next[hidden]{display:block;visibility:hidden}
+.cs-dots{grid-column:2;display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.cs-dots button{width:26px;height:44px;border:0;background:none;padding:0;position:relative;cursor:pointer}
+.cs-dots button::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:99px;background:#5a5f6e;transition:width .35s,background .35s,margin .35s}
+.cs-dots .on button::after{width:22px;margin-left:-11px;background:#d9bd84}
+
+@media(max-height:520px) and (orientation:landscape){
+  .welcome.cs-slides{--cs-nav:calc(50px + env(safe-area-inset-bottom,0px))}
+  .welcome.cs-slides .cs-step{padding-top:52px}
+  .welcome.cs-slides .create-heading{padding:8px 20px 6px}
+  .welcome.cs-slides .create-heading .eyebrow{display:none}
+  .welcome.cs-slides .create-heading h1{font-size:18px;margin:0}
+  .welcome.cs-slides .cs-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+  .cs-back,.cs-next{min-height:38px}
+  .welcome.cs-slides .create-left .journey-features,.welcome.cs-slides .create-left .story{display:none}
+  .welcome.cs-slides .create-left .scene-copy{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.welcome.cs-slides .create-left,.welcome.cs-slides .cs-step,.welcome.cs-slides .create-heading,.cs-dots button::after{transition:none}}
+body.device-reduced-motion .welcome.cs-slides .create-left,body.device-reduced-motion .welcome.cs-slides .cs-step{transition:none}
+
+/* Ảnh minh họa đạo thân (tranh nhánh tu theo giới tính) ở đầu trang chọn đạo thân và đạo lộ; chỉ có ở chế độ trượt. */
+.cs-art{display:none}
+.welcome.cs-slides .cs-art{display:block;flex:0 0 auto;margin:0 -20px -6px;height:clamp(190px,36dvh,340px);position:relative;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.welcome.cs-slides .cs-art-img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 18px #000a)}
+@media(max-height:620px){.welcome.cs-slides .cs-art{height:clamp(140px,30dvh,200px)}}
+@media(max-height:520px) and (orientation:landscape){.welcome.cs-slides .cs-art{display:none}}
