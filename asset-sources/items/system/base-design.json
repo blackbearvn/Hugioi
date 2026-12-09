@@ -1,0 +1,5191 @@
+{
+  "schemaVersion": "hu-gioi.dao-lo-equipment-pills.design.v1",
+  "status": "design_proposal_not_runtime_loaded",
+  "date": "2026-12-06",
+  "game": "Hư Giới",
+  "language": "vi",
+  "requestedScope": "Bộ trang bị và đan dược cho mọi nhánh đạo lộ hiện có.",
+  "assumptions": [
+    "Thiết kế nội dung để xem xét; không sửa catalog, engine, giao diện hoặc dữ liệu lưu.",
+    "Ưu tiên PvE idle đơn nhân và Lịch luyện; không giả định có tổ đội hay PvP theo lượt.",
+    "Mốc phát hành đầu: tier 2, Pháp là Kết Đan; Thể là Hoán Huyết Tẩy Tủy.",
+    "Các bậc sau giữ họ vật phẩm và công thức tỷ lệ; chưa tạo thêm hàng trăm bản thể catalog.",
+    "Không thêm cảnh giới, loại tiền, ô trang bị, khí linh hoặc cơ chế gacha."
+  ],
+  "evidence": [
+    {
+      "path": "data/character.js",
+      "lines": "123-163",
+      "fact": "Hai đạo lộ gốc, 8 nhánh thực, Nho dùng branch rỗng; Ma là trạng thái."
+    },
+    {
+      "path": "data/schema.js",
+      "lines": "79-225",
+      "fact": "7 cấp bậc, 5 phẩm chất; rank độc lập quality."
+    },
+    {
+      "path": "data/formulas.js",
+      "lines": "32-68,93-96,123-142",
+      "fact": "Chỉ số, hệ số phẩm chất hiện hành, giá, luyện đan và trần chỉ số."
+    },
+    {
+      "path": "engine/rules/inventory.js",
+      "lines": "80-93",
+      "fact": "Bốn ô EQ tự do, không phải bốn ô khóa theo loại."
+    },
+    {
+      "path": "engine/rules/progression.js",
+      "lines": "114-165",
+      "fact": "Cộng chỉ số pháp bảo trước hình thái Thể, nhánh và các hệ số sau đó."
+    },
+    {
+      "path": "engine/rules/crafting.js",
+      "lines": "12-20,38-88,129-143,213-234",
+      "fact": "Mượn sách nghề, 3 viên/mẻ, xác suất tối đa 95%, rèn hiện tại chỉ cho phẩm cơ sở."
+    },
+    {
+      "path": "engine/rules/combat.js",
+      "lines": "15-26,68-112,326-368",
+      "fact": "Một lượt quy đổi 6 giây; trần hút máu và các loại đan thực sự đang được xử lý."
+    },
+    {
+      "path": "data/path-cultivation.js",
+      "lines": "61-66",
+      "fact": "Cầm/Nho dùng Đạo Ấn, Kiếm dùng Kiếm Linh, Đan dùng Linh Hỏa, Thể dùng Linh Cốt."
+    },
+    {
+      "path": "engine/rules/social.js",
+      "lines": "236-255",
+      "fact": "Sinh Tử Đài hiện là PvP mô phỏng, không chạy chuỗi hành động như Lịch luyện."
+    },
+    {
+      "path": "data/social.js",
+      "lines": "65",
+      "fact": "Ưu đãi NPC tối đa 30%; kiểm vòng mua-chế-bán phải tính cả mức này và giá linh thảo theo tuổi."
+    }
+  ],
+  "anchor": {
+    "tier": 2,
+    "stage": 1,
+    "rank": 2,
+    "rankLabel": "Linh giai",
+    "quality": 1,
+    "qualityLabel": "Hạ phẩm",
+    "phapRealm": "Kết Đan",
+    "bodyRealm": "Hoán Huyết Tẩy Tủy",
+    "baseStats": {
+      "HP": 6400,
+      "ATK": 640,
+      "DEF": 320
+    },
+    "priceHa": 500000
+  },
+  "quality": {
+    "labels": [
+      "Hạ",
+      "Trung",
+      "Thượng",
+      "Cực",
+      "Tuyệt"
+    ],
+    "statMultipliers": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "potionPotencyMultipliers": [
+      1,
+      1.1,
+      1.22,
+      1.36,
+      1.5
+    ],
+    "minAffixQuality": 2,
+    "affixCounts": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "affixMagnitudeScales": false,
+    "setEffectMagnitudeScales": false
+  },
+  "statBudget": {
+    "perPiece": 0.15,
+    "fullSet": 0.6,
+    "formula": "flat[stat] = F.stats(item.tier, 0, null)[stat] * weights[stat] * 2 ** (quality - 1)",
+    "statOrder": [
+      "HP",
+      "ATK",
+      "DEF"
+    ],
+    "referenceGenericWeightsPerPiece": {
+      "HP": 0.05,
+      "ATK": 0.05,
+      "DEF": 0.05
+    },
+    "rounding": "Giữ số thực; chỉ làm tròn hiển thị tối đa 2 chữ số thập phân."
+  },
+  "equipmentRules": {
+    "slotRoles": [
+      "weapon",
+      "armor",
+      "accessory",
+      "artifact"
+    ],
+    "slotRoleIsOnlyDesign": true,
+    "slotCount": 4,
+    "bodyOnlyForBodySets": true,
+    "attunement": "Chỉ dòng phụ, hiệu ứng 2/4 món cần đúng path và branch; chỉ số phẳng vẫn dùng theo cổng trang bị hiện có.",
+    "twoPiecesMinQuality": 1,
+    "fourPiecesMinQuality": 2,
+    "uniquePieceCounting": "Đếm role khác nhau trong cùng set; cùng món khác phẩm/cảnh giới chỉ tính một. Nếu nhiều bản, chọn phẩm hợp lệ cao nhất.",
+    "initialTier": 2,
+    "futurePhapTiers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "futureBodyTiers": [
+      3,
+      4,
+      5,
+      7,
+      9,
+      11
+    ],
+    "tradePolicy": "Giữ quy tắc túi/xếp chồng theo item-key hiện có; không thêm ràng buộc mới.",
+    "resonanceTierWindow": "Chỉ tính dòng phụ/bộ từ món không quá 1 tier thấp hơn Pháp hiện tại; với Thể cho dùng đến đúng mốc Thể liền trước trong bodyRealmMap. Chỉ số phẳng vẫn giữ như trang bị cũ.",
+    "duplicates": "Cùng code khác quality hoặc cùng họ khác tier có thể vẫn cộng chỉ số phẳng nếu cổng equip hiện có cho phép, nhưng cùng role chỉ tính 1 cho hiệu ứng bộ; không tự thêm ô hoặc khóa trang bị."
+  },
+  "caps": {
+    "native": {
+      "crit": 0.75,
+      "dodge": 0.6,
+      "penetration": 1,
+      "alchemyChance": 0.95,
+      "cuongBaoLifestealHpPerAction": 0.02
+    },
+    "newContent": {
+      "primaryDamageBonus": 0.35,
+      "gearPenetrationBonus": 0.14,
+      "pillPenetrationBonus": 0.08,
+      "extraDamageReduction": 0.15,
+      "manualCostReduction": 0.2,
+      "maxMpBonus": 0.1,
+      "healingBonus": 0.3,
+      "shieldHpTotal": 0.25,
+      "instantHealHpPerDose": 0.3,
+      "periodicHealHpPerOwnAction": 0.1,
+      "instantRestoreMpPerDose": 0.25,
+      "periodicRestoreMpPerOwnAction": 0.12,
+      "alchemyConsumableAndSupportChanceBonus": 0.12
+    }
+  },
+  "economy": {
+    "equipment": {
+      "baseValueMultiplier": 3,
+      "qualityValue": "2 ** (quality - 1)",
+      "mainMaterialCount": 2,
+      "alternativeMaterialCount": 3,
+      "materialCountScalesWithQuality": true,
+      "forgeFeeRatio": 0.1,
+      "buyMarkup": 1.2,
+      "sellRatio": 0.4,
+      "targetQualityForge": "Đề xuất mở chọn phẩm 1-5 bằng chi phí nhân cùng hệ số chỉ số; không coi rèn định phẩm là tính năng đã có.",
+      "upgrade": "Có thể rèn lại cùng họ ở tier mới; món cũ bán theo 40% giá trị. Không chuyển phẩm hay nguyên liệu miễn phí."
+    },
+    "pills": {
+      "baseValueMultiplier": 1,
+      "qualityValue": "potionPotencyMultipliers[quality - 1]",
+      "batchYield": 3,
+      "feeRatioOfTierBase": 0.1,
+      "primaryHerbs": 4,
+      "alternativeHerbs": 5,
+      "successCap": 0.95,
+      "refundOnFailure": false,
+      "professionPotionFeeMarkup": 0.25,
+      "buyMarkup": 1.2,
+      "sellRatio": 0.25,
+      "criticalIntegration": "Giá mua PILL-DL dùng tinh thuần tối đa 1,50 lần; giá bán NPC bằng 25% giá trị mới. Không dùng nhầm 2 ** sub và hệ số bán 40% của đan cũ."
+    },
+    "currency": "Mọi giá tính ở đơn vị nội bộ linh thạch hạ phẩm; hiển thị qua F.currency.",
+    "antiArbitrageAssumptions": {
+      "minimumHerbAgeMultiplier": 0.7,
+      "maximumNpcDiscount": 0.3,
+      "successRateForStressTest": 1,
+      "resultQualityForStressTest": 5,
+      "scope": "Thử bảo thủ cả nguồn nguyên liệu có ưu đãi tối đa; không giả định shop hiện luôn bày mọi nguyên liệu."
+    }
+  },
+  "sources": [
+    {
+      "id": "src_dao_shop",
+      "name": "Tàng Bảo Các",
+      "existing": true,
+      "extension": "Thêm các mã mới vào đợt hàng và bộ định giá mới; giữ trọng số phẩm hiện tại 60/24/11/4/1."
+    },
+    {
+      "id": "src_dao_forge",
+      "name": "Rèn pháp bảo",
+      "existing": true,
+      "extension": "Mở ở tier 2, cần sách nghề EQ đúng dải; thêm chế độ chọn phẩm và đủ lượng nguyên liệu đã báo giá."
+    },
+    {
+      "id": "src_dao_alchemy",
+      "name": "Luyện đan",
+      "existing": true,
+      "extension": "Cần sách nghề PILL đúng dải, giữ 3 ô hàng đợi, 3 viên/mẻ; thêm đan phương thay thế phía máy chủ."
+    },
+    {
+      "id": "src_legacy_catalog",
+      "name": "Danh mục đang có",
+      "existing": true,
+      "extension": "Tham chiếu trực tiếp; không đổi tên, công dụng hoặc số liệu đan cũ."
+    }
+  ],
+  "affixDefinitions": [
+    {
+      "id": "aff_dao_manual_damage",
+      "label": "Uy lực ngoại tu công kích",
+      "unit": "ratio",
+      "rule": "Cộng vào nhóm tăng sát thương mới; chỉ hành động chính, không áp cho Ma kỹ."
+    },
+    {
+      "id": "aff_dao_control_duration",
+      "label": "Giảm thời gian khống chế",
+      "unit": "ratio",
+      "rule": "Nhân với các nguồn giảm thời gian hiện có; không tạo miễn nhiễm."
+    },
+    {
+      "id": "aff_dao_max_mp",
+      "label": "Linh lực tối đa",
+      "unit": "ratio",
+      "rule": "Cộng trong nhóm trang bị rồi nhân với linh lực nền theo pipeline hiện tại."
+    },
+    {
+      "id": "aff_dao_manual_cost",
+      "label": "Giảm tiêu hao ngoại tu",
+      "unit": "ratio",
+      "rule": "Nhân sau hệ số tiêu hao của nhánh; không hoàn quá linh lực thực trả."
+    },
+    {
+      "id": "aff_dao_crit_damage",
+      "label": "Sát thương bạo kích",
+      "unit": "multiplier_points",
+      "rule": "Cộng vào CRIT_DMG, ví dụ 0.04 đổi 1.50 thành 1.54."
+    },
+    {
+      "id": "aff_dao_dodge",
+      "label": "Né tránh",
+      "unit": "probability_points",
+      "rule": "Cộng điểm phần trăm trước trần né 60% hiện có."
+    },
+    {
+      "id": "aff_dao_crit",
+      "label": "Bạo kích",
+      "unit": "probability_points",
+      "rule": "Cộng điểm phần trăm trước trần bạo 75% hiện có."
+    },
+    {
+      "id": "aff_dao_penetration",
+      "label": "Xuyên phòng thủ",
+      "unit": "probability_points",
+      "rule": "Cộng trước trần xuyên phòng thủ hiện có; thêm trần riêng cho nội dung mới."
+    },
+    {
+      "id": "aff_dao_healing",
+      "label": "Hiệu lực hồi phục",
+      "unit": "ratio",
+      "rule": "Cộng nhóm trang bị; tôn trọng trần hồi theo từng hành động."
+    },
+    {
+      "id": "aff_dao_shield_gain",
+      "label": "Lượng hộ thuẫn tạo ra",
+      "unit": "ratio",
+      "rule": "Chỉ tăng lượng khiên được tạo; không kéo dài thời gian hoặc tự tái tạo."
+    },
+    {
+      "id": "aff_dao_alchemy_chance",
+      "label": "Xác suất thành đan",
+      "unit": "probability_points",
+      "rule": "Chụp lúc xếp mẻ; không vượt xác suất thành đan 95%."
+    },
+    {
+      "id": "aff_dao_control_resist",
+      "label": "Kháng choáng/đóng băng",
+      "unit": "probability_points",
+      "rule": "Cộng vào xác suất kháng của nhánh; không áp cho mọi loại trạng thái."
+    },
+    {
+      "id": "aff_dao_damage_reduction",
+      "label": "Giảm sát thương bổ sung",
+      "unit": "ratio",
+      "rule": "Gộp theo 1-tích(1-nguồn), sau đó giới hạn nhóm mới ở 15%."
+    },
+    {
+      "id": "aff_dao_combo_multiplier",
+      "label": "Uy lực liên kích tự nhiên",
+      "unit": "multiplier_points",
+      "rule": "Chỉ cộng hệ số liên kích vốn có của Huyễn Ảnh; không tăng số đòn."
+    },
+    {
+      "id": "aff_dao_lifesteal",
+      "label": "Hút máu",
+      "unit": "ratio",
+      "rule": "Cộng tỷ lệ hút máu nhưng giữ trần 2% HP tối đa mỗi hành động của Cuồng Bạo."
+    },
+    {
+      "id": "aff_dao_low_hp_damage",
+      "label": "Sát thương khi HP không quá 35%",
+      "unit": "ratio",
+      "rule": "Chụp HP trước hành động; thuộc nhóm tăng sát thương mới."
+    }
+  ],
+  "branches": [
+    {
+      "id": "nho",
+      "name": "Nho tu",
+      "condition": {
+        "path": "phap",
+        "branch": ""
+      },
+      "cultivationSystem": "phap",
+      "role": "Ngoại tu bền nhịp, quản lý linh lực và chọn lúc tung ấn.",
+      "currentIdentity": "Nhánh gốc Pháp tu: linh lực +15%, hệ số tiêu hao ngoại tu 0,88; dùng Đạo Ấn.",
+      "priority": "Hiệu quả linh lực → uy lực ngoại tu → sinh tồn.",
+      "weakness": "Cần hoàn thành chuỗi ngoại tu; đổi nhịp bằng đánh thường hoặc hết linh lực sẽ giảm hiệu quả.",
+      "setId": "set_dao_van_tam_dinh_an",
+      "pillIds": [
+        "PILL-DL-001",
+        "PILL-DL-002",
+        "PILL-DL-003"
+      ],
+      "sharedPillRecommendation": "PILL-009"
+    },
+    {
+      "id": "kiem",
+      "name": "Kiếm tu",
+      "condition": {
+        "path": "phap",
+        "branch": "kiem"
+      },
+      "cultivationSystem": "kiem",
+      "role": "Tạo kiếm ngân bằng ngoại tu rồi dùng đánh thường kết thúc chuỗi.",
+      "currentIdentity": "Công kích +14%; HP -8%, DEF -6%, linh lực -10%; dùng Kiếm Linh và kiếm văn.",
+      "priority": "Công kích → bạo kích/xuyên phòng thủ → đủ linh lực hoàn thành chuỗi.",
+      "weakness": "Mỏng, cần bám một mục tiêu; chuyển mục tiêu làm mất kiếm ngân.",
+      "setId": "set_dao_tram_ngan_quy_kiem",
+      "pillIds": [
+        "PILL-DL-004",
+        "PILL-DL-005",
+        "PILL-DL-006"
+      ],
+      "sharedPillRecommendation": "PILL-009"
+    },
+    {
+      "id": "dan",
+      "name": "Đan tu",
+      "condition": {
+        "path": "phap",
+        "branch": "dan"
+      },
+      "cultivationSystem": "dan",
+      "role": "Dùng hồi phục đúng thời điểm để dựng một lớp khiên nhỏ.",
+      "currentIdentity": "Tay nghề luyện đan +0,20, hồi phục +15%, HP +5%, công kích -6%; dùng Linh Hỏa và ưu thế linh lực của Pháp gốc.",
+      "priority": "Hiệu lực hồi phục → HP/DEF → linh lực; nghề đan là lợi ích phụ.",
+      "weakness": "Sát thương thấp; khiên có hạn ngắn và không thể tự sinh từ hồi theo thời gian.",
+      "setId": "set_dao_on_lo_duong_mach",
+      "pillIds": [
+        "PILL-DL-007",
+        "PILL-DL-008",
+        "PILL-DL-009"
+      ],
+      "sharedPillRecommendation": "PILL-018"
+    },
+    {
+      "id": "cam_tu",
+      "name": "Cầm tu",
+      "condition": {
+        "path": "phap",
+        "branch": "cam_tu"
+      },
+      "cultivationSystem": "phap",
+      "role": "Luân phiên công và thủ để hồi một lượng nhỏ tài nguyên.",
+      "currentIdentity": "SPD +10%, né +4 điểm phần trăm, hồi phục +12%, linh lực +10%, tiêu hao ngoại tu x0,90, ATK -6%; dùng chung Đạo Ấn.",
+      "priority": "Né tránh → linh lực → hồi phục; đánh xen hỗ trợ.",
+      "weakness": "Lặp một loại hành động không tạo cộng hưởng; không có giả định tổ đội hoặc chữa cho người chơi khác.",
+      "setId": "set_dao_luu_huyen_hoi_am",
+      "pillIds": [
+        "PILL-DL-010",
+        "PILL-DL-011",
+        "PILL-DL-012"
+      ],
+      "sharedPillRecommendation": "PILL-009"
+    },
+    {
+      "id": "kim_than",
+      "name": "Kim Thân",
+      "condition": {
+        "path": "the",
+        "branch": "kim_than"
+      },
+      "cultivationSystem": "the",
+      "role": "Chịu một đòn khi thủ thế rồi trả lực ở lần công kích sau.",
+      "currentIdentity": "HP +18%, DEF +28%, giảm sát thương 8%, ATK/SPD -10%, kháng choáng/đóng băng 30%; thuộc Linh Cốt.",
+      "priority": "DEF → HP → kháng khống chế.",
+      "weakness": "Phản kích cần thật sự nhận sát thương HP khi thủ; không tích lực từ tự trừ HP hoặc khiên hấp thụ hết đòn.",
+      "setId": "set_dao_quy_nhac_kim_than",
+      "pillIds": [
+        "PILL-DL-013",
+        "PILL-DL-014",
+        "PILL-DL-015"
+      ],
+      "sharedPillRecommendation": "PILL-017"
+    },
+    {
+      "id": "ba_the",
+      "name": "Bá Thể",
+      "condition": {
+        "path": "the",
+        "branch": "ba_the"
+      },
+      "cultivationSystem": "the",
+      "role": "Cam kết tấn công liên tiếp để mở cửa sổ phá phòng.",
+      "currentIdentity": "ATK +22%, xuyên phòng thủ +18 điểm phần trăm, CRIT_DMG +0,20; DEF -10%, SPD -4%.",
+      "priority": "ATK → xuyên phòng thủ → bạo kích.",
+      "weakness": "Phải giữ thế công; phòng thủ/hồi phục/dùng vật phẩm làm đứt chuỗi đang tích.",
+      "setId": "set_dao_doan_nhac_ba_the",
+      "pillIds": [
+        "PILL-DL-016",
+        "PILL-DL-017",
+        "PILL-DL-018"
+      ],
+      "sharedPillRecommendation": "PILL-018"
+    },
+    {
+      "id": "huyen_anh",
+      "name": "Huyễn Ảnh",
+      "condition": {
+        "path": "the",
+        "branch": "huyen_anh"
+      },
+      "cultivationSystem": "the",
+      "role": "Biến lần né thành một cơ hội đánh bồi có thể chủ động giữ.",
+      "currentIdentity": "SPD +24%, ATK +4%, né +10 điểm phần trăm; HP/DEF -8%; liên kích tự nhiên 22% ở hệ số 0,45.",
+      "priority": "Né tránh → ATK → độ ổn định của liên kích.",
+      "weakness": "Né không giúp tránh mọi sát thương định kỳ; yếu khi không né được hoặc bị khống chế.",
+      "setId": "set_dao_vo_tung_luu_anh",
+      "pillIds": [
+        "PILL-DL-019",
+        "PILL-DL-020",
+        "PILL-DL-021"
+      ],
+      "sharedPillRecommendation": "PILL-013"
+    },
+    {
+      "id": "cuong_bao_chien_the",
+      "name": "Cuồng Bạo Chiến Thể",
+      "condition": {
+        "path": "the",
+        "branch": "cuong_bao_chien_the"
+      },
+      "cultivationSystem": "the",
+      "role": "Có một cửa sổ liều chiến ở thấp máu, không biến thành hồi sinh miễn phí.",
+      "currentIdentity": "HP +15%, ATK +10%, DEF -5%, hồi phục +10%; sát thương tăng theo HP thiếu tới 28%, hút máu 7% và trần hồi 2% HP tối đa/hành động.",
+      "priority": "HP/ATK cân bằng → hút máu trong trần → một lớp chắn cứu nhịp.",
+      "weakness": "Đòn chí mạng trước đầu lượt vẫn giết được; hồi HP nhiều làm giảm ưu thế cuồng nộ.",
+      "setId": "set_dao_tang_no_huyet_chien",
+      "pillIds": [
+        "PILL-DL-022",
+        "PILL-DL-023",
+        "PILL-DL-024"
+      ],
+      "sharedPillRecommendation": "PILL-018"
+    }
+  ],
+  "sets": [
+    {
+      "id": "set_dao_van_tam_dinh_an",
+      "name": "Văn Tâm Định Ấn",
+      "branchId": "nho",
+      "equipmentCodes": [
+        "EQ-DL-001",
+        "EQ-DL-002",
+        "EQ-DL-003",
+        "EQ-DL-004"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_van_tam_dinh_an_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Linh lực tối đa +6%.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_max_mp",
+              "value": 0.06
+            }
+          ]
+        },
+        {
+          "id": "eff_set_van_tam_dinh_an_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_van_tam_dinh_an",
+          "description": "Văn Mạch: ngoại tu công kích có trả linh lực và gây sát thương thật nhận 1 Văn Mạch, tối đa 2. Khi có 2 tầng, lần thi triển ngoại tu công kích tiếp theo tiêu cả 2 tầng ngay lúc ra chiêu, tăng 20% sát thương chính và hoàn 20% linh lực thực trả. Lần tiêu tầng không tạo tầng mới; trượt vẫn mất tầng nhưng không được hoàn linh lực.",
+          "parameters": {
+            "maxStacks": 2,
+            "primaryDamageBonus": 0.2,
+            "paidMpRefund": 0.2,
+            "empoweredActionRecharges": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_tram_ngan_quy_kiem",
+      "name": "Trầm Ngân Quy Kiếm",
+      "branchId": "kiem",
+      "equipmentCodes": [
+        "EQ-DL-005",
+        "EQ-DL-006",
+        "EQ-DL-007",
+        "EQ-DL-008"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_tram_ngan_quy_kiem_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Bạo kích +3 điểm phần trăm.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_crit",
+              "value": 0.03
+            }
+          ]
+        },
+        {
+          "id": "eff_set_tram_ngan_quy_kiem_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_tram_ngan_quy_kiem",
+          "description": "Quy Kiếm: mỗi ngoại tu công kích chính đánh trúng tạo 1 Kiếm Ngân trên mục tiêu, tối đa 2, hết sau 3 hành động của bản thân nếu không được làm mới. Đánh thường khi mục tiêu có 2 tầng tiêu cả 2 để thêm một kiếm khí bằng 0,45 × D0. Đòn phụ không bạo kích, hút máu hoặc tạo Kiếm Ngân. Đổi mục tiêu xóa tầng.",
+          "parameters": {
+            "maxStacks": 2,
+            "markOwnActions": 3,
+            "followupCoefficient": 0.45,
+            "consumer": "basic_attack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_on_lo_duong_mach",
+      "name": "Ôn Lô Dưỡng Mạch",
+      "branchId": "dan",
+      "equipmentCodes": [
+        "EQ-DL-009",
+        "EQ-DL-010",
+        "EQ-DL-011",
+        "EQ-DL-012"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_on_lo_duong_mach_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Hiệu lực hồi phục +8%.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_healing",
+              "value": 0.08
+            }
+          ]
+        },
+        {
+          "id": "eff_set_on_lo_duong_mach_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_on_lo_duong_mach",
+          "description": "Dư Dược: hồi HP trực tiếp từ ngoại tu hoặc một lần dùng đan có thể chuyển 25% phần hồi dư thành khiên. Mỗi hành động tạo tối đa 4% HP tối đa, tổng khiên Dư Dược tối đa 8% HP, tồn tại 2 hành động của bản thân. Làm mới lượng khiên theo trần và đặt lại hạn khi có hồi dư mới. Hồi định kỳ, hút máu, hồi MP và khiên tự vỡ không kích hoạt.",
+          "parameters": {
+            "overhealConversion": 0.25,
+            "perActionShieldHpCap": 0.04,
+            "totalShieldHpCap": 0.08,
+            "shieldOwnActions": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_luu_huyen_hoi_am",
+      "name": "Lưu Huyền Hồi Âm",
+      "branchId": "cam_tu",
+      "equipmentCodes": [
+        "EQ-DL-013",
+        "EQ-DL-014",
+        "EQ-DL-015",
+        "EQ-DL-016"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_luu_huyen_hoi_am_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Né tránh +3 điểm phần trăm.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_dodge",
+              "value": 0.03
+            }
+          ]
+        },
+        {
+          "id": "eff_set_luu_huyen_hoi_am_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_luu_huyen_hoi_am",
+          "description": "Hồi Âm: ghép một hành động công thành công với một hành động thủ hữu ích theo bất kỳ thứ tự nào để hồi 2% HP và 2% MP. Công là đánh thường/ngoại tu gây mất HP hoặc khiên thật; thủ là thủ thế thực sự giảm sát thương HP, hoặc ngoại tu hồi được HP thật. Mỗi hành động chỉ thuộc một cặp, tối đa 1 lần mỗi 2 hành động và 5 lần/trận. Ghép lặp cùng nhóm thay lượt đầu; quá 2 hành động không ghép được thì xóa lượt đầu. Dùng vật phẩm không tạo cặp.",
+          "parameters": {
+            "healHpPct": 0.02,
+            "restoreMpPct": 0.02,
+            "minActionGap": 2,
+            "maxProcsPerBattle": 5,
+            "pairWindowOwnActions": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_quy_nhac_kim_than",
+      "name": "Quy Nhạc Kim Thân",
+      "branchId": "kim_than",
+      "equipmentCodes": [
+        "EQ-DL-017",
+        "EQ-DL-018",
+        "EQ-DL-019",
+        "EQ-DL-020"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_quy_nhac_kim_than_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Giảm sát thương bổ sung 3%, ghép nhân với giảm 8% vốn có.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_damage_reduction",
+              "value": 0.03
+            }
+          ]
+        },
+        {
+          "id": "eff_set_quy_nhac_kim_than_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_quy_nhac_kim_than",
+          "description": "Tàng Kình: đòn địch làm mất HP khi đang thủ thế cho phép giữ 20% phần sát thương được riêng thủ thế ngăn lại. Giữ tối đa 8% HP tối đa, mỗi hành động nhận thêm tối đa 6% HP. Đánh thường/ngoại tu công kích tiếp theo tiêu lượng giữ để gây thêm min(lượng giữ, 0,60 × D0). Không bạo kích, hút máu hoặc tạo lại Tàng Kình; không chống đỡ được đòn chí mạng bằng cơ chế này.",
+          "parameters": {
+            "preventedDamageStore": 0.2,
+            "perActionStoredHpCap": 0.06,
+            "totalStoredHpCap": 0.08,
+            "releaseD0Cap": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_doan_nhac_ba_the",
+      "name": "Đoạn Nhạc Bá Thể",
+      "branchId": "ba_the",
+      "equipmentCodes": [
+        "EQ-DL-021",
+        "EQ-DL-022",
+        "EQ-DL-023",
+        "EQ-DL-024"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_doan_nhac_ba_the_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Xuyên phòng thủ +4 điểm phần trăm.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_penetration",
+              "value": 0.04
+            }
+          ]
+        },
+        {
+          "id": "eff_set_doan_nhac_ba_the_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_doan_nhac_ba_the",
+          "description": "Phá Nhạc: hai hành động công liên tiếp gây sát thương thật chuẩn bị Phá Nhạc cho ngoại tu công kích kế tiếp. Lần đó tăng 10% sát thương chính và xuyên thêm 8 điểm phần trăm phòng thủ, rồi xóa chuỗi; không tự tính là hành động đầu của chuỗi mới. Hạn chờ 2 hành động của bản thân; hành động không công xóa cả chuỗi và thế đã chuẩn bị.",
+          "parameters": {
+            "requiredAttacks": 2,
+            "primaryDamageBonus": 0.1,
+            "penetrationBonus": 0.08,
+            "readyOwnActions": 2,
+            "consumer": "attack_manual",
+            "refreshReadyTimer": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_vo_tung_luu_anh",
+      "name": "Vô Tung Lưu Ảnh",
+      "branchId": "huyen_anh",
+      "equipmentCodes": [
+        "EQ-DL-025",
+        "EQ-DL-026",
+        "EQ-DL-027",
+        "EQ-DL-028"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_vo_tung_luu_anh_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Xác suất liên kích tự nhiên +4 điểm phần trăm; hệ số cơ bản vẫn 0,45.",
+          "modifiers": [],
+          "parameters": {
+            "comboChanceBonus": 0.04
+          }
+        },
+        {
+          "id": "eff_set_vo_tung_luu_anh_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_vo_tung_luu_anh",
+          "description": "Ảnh Dư: né thành công một đòn trực tiếp tạo 1 Ảnh Dư, tối đa 1, tồn tại 2 hành động của bản thân; hồi nội tại 3 hành động từ lúc tạo. Công kích chính kế tiếp tiêu Ảnh Dư ngay khi ra chiêu. Nếu trúng, có đúng một ảnh thân hệ số 0,30 × D0 thay cho lần gieo liên kích tự nhiên của hành động đó. Nếu đồng thời có đan bảo đảm ảnh thân, chỉ dùng hệ số bảo đảm lớn nhất và tiêu cả hai quyền bảo đảm; không gieo thêm liên kích.",
+          "parameters": {
+            "maxStacks": 1,
+            "chargeOwnActions": 2,
+            "internalCooldownOwnActions": 3,
+            "guaranteedFollowup": 0.3,
+            "replacesNaturalCombo": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dao_tang_no_huyet_chien",
+      "name": "Tàng Nộ Huyết Chiến",
+      "branchId": "cuong_bao_chien_the",
+      "equipmentCodes": [
+        "EQ-DL-029",
+        "EQ-DL-030",
+        "EQ-DL-031",
+        "EQ-DL-032"
+      ],
+      "bonuses": [
+        {
+          "id": "eff_set_tang_no_huyet_chien_2",
+          "count": 2,
+          "minQuality": 1,
+          "description": "Hút máu +1 điểm phần trăm; giữ trần hồi 2% HP tối đa mỗi hành động.",
+          "modifiers": [
+            {
+              "affixId": "aff_dao_lifesteal",
+              "value": 0.01
+            }
+          ]
+        },
+        {
+          "id": "eff_set_tang_no_huyet_chien_4",
+          "count": 4,
+          "minQuality": 2,
+          "stateId": "st_set_tang_no_huyet_chien",
+          "description": "Tàng Nộ: ở đầu hành động khi còn sống và HP không quá 35%, nhận khiên bằng 8% HP tối đa trong 2 hành động và tăng 15% sát thương cho công kích chính kế tiếp trong 2 hành động. Mỗi trận đúng 1 lần. Không hồi HP, không hồi sinh, không đặt lại khi tháo đồ, đổi mục tiêu hoặc tải lại.",
+          "parameters": {
+            "triggerHpAtMost": 0.35,
+            "shieldHpPct": 0.08,
+            "shieldOwnActions": 2,
+            "nextPrimaryDamageBonus": 0.15,
+            "bonusOwnActions": 2,
+            "maxProcsPerBattle": 1
+          }
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "it_eq_van_tam_dinh_an_weapon_01",
+      "code": "EQ-DL-001",
+      "name": "Mặc Trì Vấn Tâm Bút",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_van_tam_dinh_an",
+      "branchId": "nho",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.01,
+        "ATK": 0.13,
+        "DEF": 0.01
+      },
+      "baseStats": {
+        "HP": 64,
+        "ATK": 83.2,
+        "DEF": 3.2
+      },
+      "affix": {
+        "id": "aff_dao_manual_damage",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Dồn chỉ số vào ngoại tu công kích.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Nho tu; Uy lực ngoại tu công kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Mực chưa khô trên thân bút, linh văn đã nối thành một mạch.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_van_tam_dinh_an_armor_01",
+      "code": "EQ-DL-002",
+      "name": "Tĩnh Văn Pháp Y",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_van_tam_dinh_an",
+      "branchId": "nho",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0,
+        "DEF": 0.07
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 0,
+        "DEF": 22.4
+      },
+      "affix": {
+        "id": "aff_dao_control_duration",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Bảo toàn nhịp vận công trước khống chế.",
+        "identity": "Phân bổ hộ thân của Nho tu; Giảm thời gian khống chế.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Áo lót nhiều lớp văn tuyến, mỗi nếp gấp giữ một hơi thở đều.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_van_tam_dinh_an_accessory_01",
+      "code": "EQ-DL-003",
+      "name": "Hàm Chương Ngọc Bội",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_van_tam_dinh_an",
+      "branchId": "nho",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.08,
+        "DEF": 0.04
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 51.2,
+        "DEF": 12.8
+      },
+      "affix": {
+        "id": "aff_dao_max_mp",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Dự trữ linh lực cho chuỗi dài.",
+        "identity": "Phân bổ trang sức của Nho tu; Linh lực tối đa.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Chữ chìm trong ngọc chỉ sáng khi người đeo giữ được tâm định.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_van_tam_dinh_an_artifact_01",
+      "code": "EQ-DL-004",
+      "name": "Quy Mạch Đạo Ấn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_van_tam_dinh_an",
+      "branchId": "nho",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.04,
+        "ATK": 0.05,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 256,
+        "ATK": 32,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_manual_cost",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giảm giá phải trả cho mỗi lần ra chiêu.",
+        "identity": "Phân bổ pháp khí bổ trợ của Nho tu; Giảm tiêu hao ngoại tu.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ấn không ép linh lực bùng ra, chỉ dẫn nó trở về đúng mạch.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_tram_ngan_quy_kiem_weapon_01",
+      "code": "EQ-DL-005",
+      "name": "Trầm Ngân Kiếm",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tram_ngan_quy_kiem",
+      "branchId": "kiem",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0,
+        "ATK": 0.15,
+        "DEF": 0
+      },
+      "baseStats": {
+        "HP": 0,
+        "ATK": 96,
+        "DEF": 0
+      },
+      "affix": {
+        "id": "aff_dao_crit_damage",
+        "value": 0.04,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Mũi nhọn công phạt, tăng giá trị bạo kích.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Kiếm tu; Sát thương bạo kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Kiếm ngân lắng xuống rồi mới dội lại nơi vết chém.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_tram_ngan_quy_kiem_armor_01",
+      "code": "EQ-DL-006",
+      "name": "Tàng Phong Kiếm Y",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tram_ngan_quy_kiem",
+      "branchId": "kiem",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.05,
+        "ATK": 0.02,
+        "DEF": 0.08
+      },
+      "baseStats": {
+        "HP": 320,
+        "ATK": 12.8,
+        "DEF": 25.6
+      },
+      "affix": {
+        "id": "aff_dao_dodge",
+        "value": 0.015,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giữ một khoảng né giữa những lần xuất kiếm.",
+        "identity": "Phân bổ hộ thân của Kiếm tu; Né tránh.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Tà áo khép kiếm phong, để lại khoảng trống vừa một bước lui.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_tram_ngan_quy_kiem_accessory_01",
+      "code": "EQ-DL-007",
+      "name": "Nhất Tuyến Kiếm Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tram_ngan_quy_kiem",
+      "branchId": "kiem",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.02,
+        "ATK": 0.12,
+        "DEF": 0.01
+      },
+      "baseStats": {
+        "HP": 128,
+        "ATK": 76.8,
+        "DEF": 3.2
+      },
+      "affix": {
+        "id": "aff_dao_crit",
+        "value": 0.015,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Ổn định xác suất bạo kích của chuỗi.",
+        "identity": "Phân bổ trang sức của Kiếm tu; Bạo kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Một đường chỉ bạc chạy quanh nhẫn như lằn kiếm chưa dứt.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_tram_ngan_quy_kiem_artifact_01",
+      "code": "EQ-DL-008",
+      "name": "Quy Phong Kiếm Hạp",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tram_ngan_quy_kiem",
+      "branchId": "kiem",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.09,
+        "DEF": 0.03
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 57.6,
+        "DEF": 9.6
+      },
+      "affix": {
+        "id": "aff_dao_penetration",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Bổ trợ xuyên phòng thủ mà không tăng số lần ra đòn.",
+        "identity": "Phân bổ pháp khí bổ trợ của Kiếm tu; Xuyên phòng thủ.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vỏ kiếm khép lại, tiếng gió vẫn còn mắc trong khe gỗ.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_on_lo_duong_mach_weapon_01",
+      "code": "EQ-DL-009",
+      "name": "Dẫn Hỏa Dược Xích",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_on_lo_duong_mach",
+      "branchId": "dan",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.09,
+        "DEF": 0.03
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 57.6,
+        "DEF": 9.6
+      },
+      "affix": {
+        "id": "aff_dao_healing",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Dẫn dược lực cho hồi phục chủ động.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Đan tu; Hiệu lực hồi phục.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Thước dược chỉ ấm vừa đủ để giữ lại một tia sinh cơ.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_on_lo_duong_mach_armor_01",
+      "code": "EQ-DL-010",
+      "name": "Dư Sinh Đan Y",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_on_lo_duong_mach",
+      "branchId": "dan",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.1,
+        "ATK": 0,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 640,
+        "ATK": 0,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_shield_gain",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Tăng độ bền lớp hộ thuẫn nhỏ.",
+        "identity": "Phân bổ hộ thân của Đan tu; Lượng hộ thuẫn tạo ra.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Hương thuốc thấm trong vạt áo, che phần sinh khí chưa kịp trở về.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_on_lo_duong_mach_accessory_01",
+      "code": "EQ-DL-011",
+      "name": "Hộ Mạch Ngọc Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_on_lo_duong_mach",
+      "branchId": "dan",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.07,
+        "ATK": 0.02,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 448,
+        "ATK": 12.8,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_max_mp",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Đủ linh lực tiếp tục dưỡng thương.",
+        "identity": "Phân bổ trang sức của Đan tu; Linh lực tối đa.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ngọc hoàn mát tay, giữ mạch đập không chênh theo lửa lò.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_on_lo_duong_mach_artifact_01",
+      "code": "EQ-DL-012",
+      "name": "Tam Tức Dược Lô",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_on_lo_duong_mach",
+      "branchId": "dan",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0.01,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 6.4,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_alchemy_chance",
+        "value": 0.005,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Một lợi ích nghề nhỏ, không tạo thêm sản lượng.",
+        "identity": "Phân bổ pháp khí bổ trợ của Đan tu; Xác suất thành đan.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ba lỗ thông hơi giữ lửa đều, không cho hỏa khí lấn át dược hương.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_luu_huyen_hoi_am_weapon_01",
+      "code": "EQ-DL-013",
+      "name": "Lưu Huyền Dao Cầm",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_luu_huyen_hoi_am",
+      "branchId": "cam_tu",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.02,
+        "ATK": 0.11,
+        "DEF": 0.02
+      },
+      "baseStats": {
+        "HP": 128,
+        "ATK": 70.4,
+        "DEF": 6.4
+      },
+      "affix": {
+        "id": "aff_dao_manual_cost",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giữ linh lực cho nhịp công-thủ.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Cầm tu; Giảm tiêu hao ngoại tu.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Một dây trầm ngân lâu hơn, để người gảy đủ thời gian đổi nhịp.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_luu_huyen_hoi_am_armor_01",
+      "code": "EQ-DL-014",
+      "name": "Tĩnh Ba Vân Y",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_luu_huyen_hoi_am",
+      "branchId": "cam_tu",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.07,
+        "ATK": 0,
+        "DEF": 0.08
+      },
+      "baseStats": {
+        "HP": 448,
+        "ATK": 0,
+        "DEF": 25.6
+      },
+      "affix": {
+        "id": "aff_dao_dodge",
+        "value": 0.015,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Bổ trợ né tránh, vẫn cần chịu đòn khi thủ thế.",
+        "identity": "Phân bổ hộ thân của Cầm tu; Né tránh.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vân áo rung như mặt nước vừa lặng tiếng đàn.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_luu_huyen_hoi_am_accessory_01",
+      "code": "EQ-DL-015",
+      "name": "Hồi Âm Linh Bội",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_luu_huyen_hoi_am",
+      "branchId": "cam_tu",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.04,
+        "ATK": 0.05,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 256,
+        "ATK": 32,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_healing",
+        "value": 0.025,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Tăng lượng hồi nhỏ của nhịp Hồi Âm.",
+        "identity": "Phân bổ trang sức của Cầm tu; Hiệu lực hồi phục.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ngọc giữ một âm cũ, chỉ trả lại khi nhịp mới đã tới.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_luu_huyen_hoi_am_artifact_01",
+      "code": "EQ-DL-016",
+      "name": "Điều Tức Ngân Linh",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_luu_huyen_hoi_am",
+      "branchId": "cam_tu",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": false,
+      "weights": {
+        "HP": 0.05,
+        "ATK": 0.04,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 320,
+        "ATK": 25.6,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_max_mp",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Dự trữ linh lực thay cho thêm tốc độ ra lượt.",
+        "identity": "Phân bổ pháp khí bổ trợ của Cầm tu; Linh lực tối đa.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Chuông bạc ngân ngắn, đủ nhắc người tu điều lại hơi thở.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_quy_nhac_kim_than_weapon_01",
+      "code": "EQ-DL-017",
+      "name": "Trấn Nhạc Hộ Uyển",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_quy_nhac_kim_than",
+      "branchId": "kim_than",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.04,
+        "ATK": 0.06,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 256,
+        "ATK": 38.4,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_control_resist",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Vừa chặn quyền vừa giữ một phần lực trả.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Kim Thân; Kháng choáng/đóng băng.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Hộ uyển nặng vừa đủ để cổ tay không chệch trước đòn lớn.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_quy_nhac_kim_than_armor_01",
+      "code": "EQ-DL-018",
+      "name": "Quy Sơn Trọng Giáp",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_quy_nhac_kim_than",
+      "branchId": "kim_than",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0,
+        "DEF": 0.07
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 0,
+        "DEF": 22.4
+      },
+      "affix": {
+        "id": "aff_dao_damage_reduction",
+        "value": 0.01,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Lớp giảm sát thương bổ sung có giới hạn.",
+        "identity": "Phân bổ hộ thân của Kim Thân; Giảm sát thương bổ sung.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vảy giáp khép như sườn núi, chịu gió rồi mới trả tiếng vang.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_quy_nhac_kim_than_accessory_01",
+      "code": "EQ-DL-019",
+      "name": "Thủ Mạch Thạch Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_quy_nhac_kim_than",
+      "branchId": "kim_than",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0.02,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 12.8,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_shield_gain",
+        "value": 0.03,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Bổ trợ khiên nhưng không tăng hồi sinh.",
+        "identity": "Phân bổ trang sức của Kim Thân; Lượng hộ thuẫn tạo ra.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vân đá ôm lấy mạch tay, giữ khí huyết không tán.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_quy_nhac_kim_than_artifact_01",
+      "code": "EQ-DL-020",
+      "name": "Bất Di Trấn Ấn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_quy_nhac_kim_than",
+      "branchId": "kim_than",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0,
+        "DEF": 0.07
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 0,
+        "DEF": 22.4
+      },
+      "affix": {
+        "id": "aff_dao_healing",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Hồi phục sau khi đổi nhịp phòng thủ.",
+        "identity": "Phân bổ pháp khí bổ trợ của Kim Thân; Hiệu lực hồi phục.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ấn đặt xuống chỉ một lần, bóng núi đã hiện trên mặt đất.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_doan_nhac_ba_the_weapon_01",
+      "code": "EQ-DL-021",
+      "name": "Liệt Nham Quyền Sáo",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_doan_nhac_ba_the",
+      "branchId": "ba_the",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0,
+        "ATK": 0.15,
+        "DEF": 0
+      },
+      "baseStats": {
+        "HP": 0,
+        "ATK": 96,
+        "DEF": 0
+      },
+      "affix": {
+        "id": "aff_dao_crit_damage",
+        "value": 0.04,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Đòn mạnh tận dụng bạo kích.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Bá Thể; Sát thương bạo kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Mặt quyền sần như đá vỡ, chỉ để lại vết nứt ở nơi trúng đòn.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_doan_nhac_ba_the_armor_01",
+      "code": "EQ-DL-022",
+      "name": "Phá Phong Chiến Giáp",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_doan_nhac_ba_the",
+      "branchId": "ba_the",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.08,
+        "ATK": 0.02,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 512,
+        "ATK": 12.8,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_control_resist",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giữ nhịp tiến công trước choáng và đóng băng.",
+        "identity": "Phân bổ hộ thân của Bá Thể; Kháng choáng/đóng băng.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Giáp mỏng ở khớp để người mặc không chậm nửa quyền.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_doan_nhac_ba_the_accessory_01",
+      "code": "EQ-DL-023",
+      "name": "Chấn Cốt Đồng Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_doan_nhac_ba_the",
+      "branchId": "ba_the",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.1,
+        "DEF": 0.02
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 64,
+        "DEF": 6.4
+      },
+      "affix": {
+        "id": "aff_dao_crit",
+        "value": 0.01,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Ổn định cơ hội bạo kích.",
+        "identity": "Phân bổ trang sức của Bá Thể; Bạo kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Mỗi lần siết tay, vòng đồng chấn lên một tiếng đục.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_doan_nhac_ba_the_artifact_01",
+      "code": "EQ-DL-024",
+      "name": "Đoạn Nhạc Chiến Cổ",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_doan_nhac_ba_the",
+      "branchId": "ba_the",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.07,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 44.8,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_penetration",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Mở thêm một phần phòng thủ, không bỏ qua toàn bộ giáp.",
+        "identity": "Phân bổ pháp khí bổ trợ của Bá Thể; Xuyên phòng thủ.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Tiếng trống không gọi người lui bước.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_vo_tung_luu_anh_weapon_01",
+      "code": "EQ-DL-025",
+      "name": "Vô Tung Chỉ Nhận",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_vo_tung_luu_anh",
+      "branchId": "huyen_anh",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0,
+        "ATK": 0.14,
+        "DEF": 0.01
+      },
+      "baseStats": {
+        "HP": 0,
+        "ATK": 89.6,
+        "DEF": 3.2
+      },
+      "affix": {
+        "id": "aff_dao_combo_multiplier",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Tăng uy lực liên kích tự nhiên, không thêm số đòn.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Huyễn Ảnh; Uy lực liên kích tự nhiên.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Lưỡi nhận ôm sát đầu ngón, chỉ hiện khi bóng tay đã đi qua.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_vo_tung_luu_anh_armor_01",
+      "code": "EQ-DL-026",
+      "name": "Tàn Nguyệt Khinh Y",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_vo_tung_luu_anh",
+      "branchId": "huyen_anh",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.05,
+        "ATK": 0.02,
+        "DEF": 0.08
+      },
+      "baseStats": {
+        "HP": 320,
+        "ATK": 12.8,
+        "DEF": 25.6
+      },
+      "affix": {
+        "id": "aff_dao_dodge",
+        "value": 0.015,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Bổ trợ né trong trần chung.",
+        "identity": "Phân bổ hộ thân của Huyễn Ảnh; Né tránh.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vạt áo đứt một đường cong như trăng khuyết.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_vo_tung_luu_anh_accessory_01",
+      "code": "EQ-DL-027",
+      "name": "Lưu Quang Ảnh Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_vo_tung_luu_anh",
+      "branchId": "huyen_anh",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.03,
+        "ATK": 0.1,
+        "DEF": 0.02
+      },
+      "baseStats": {
+        "HP": 192,
+        "ATK": 64,
+        "DEF": 6.4
+      },
+      "affix": {
+        "id": "aff_dao_crit",
+        "value": 0.01,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giữ khả năng bạo kích cho đòn chính.",
+        "identity": "Phân bổ trang sức của Huyễn Ảnh; Bạo kích.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-011",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-009",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Một đốm sáng luôn đi chậm hơn cổ tay nửa nhịp.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_vo_tung_luu_anh_artifact_01",
+      "code": "EQ-DL-028",
+      "name": "Hồi Bộ Ảnh Luân",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_vo_tung_luu_anh",
+      "branchId": "huyen_anh",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.04,
+        "ATK": 0.06,
+        "DEF": 0.05
+      },
+      "baseStats": {
+        "HP": 256,
+        "ATK": 38.4,
+        "DEF": 16
+      },
+      "affix": {
+        "id": "aff_dao_control_duration",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giảm thời gian bị giữ chân bởi khống chế.",
+        "identity": "Phân bổ pháp khí bổ trợ của Huyễn Ảnh; Giảm thời gian khống chế.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Ảnh luân quay về dưới gót trước khi dấu chân cũ tan đi.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "artifact"
+      ]
+    },
+    {
+      "id": "it_eq_tang_no_huyet_chien_weapon_01",
+      "code": "EQ-DL-029",
+      "name": "Xích Mạch Quyền Sáo",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tang_no_huyet_chien",
+      "branchId": "cuong_bao_chien_the",
+      "slotRole": "weapon",
+      "slotLabel": "Vũ khí/pháp bảo chính",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.02,
+        "ATK": 0.12,
+        "DEF": 0.01
+      },
+      "baseStats": {
+        "HP": 128,
+        "ATK": 76.8,
+        "DEF": 3.2
+      },
+      "affix": {
+        "id": "aff_dao_lifesteal",
+        "value": 0.005,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Hút thêm một ít máu nhưng không nới trần hồi.",
+        "identity": "Phân bổ vũ khí/pháp bảo chính của Cuồng Bạo Chiến Thể; Hút máu.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Đường chỉ đỏ chỉ sáng khi bàn tay vẫn còn nắm chặt.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "weapon"
+      ]
+    },
+    {
+      "id": "it_eq_tang_no_huyet_chien_armor_01",
+      "code": "EQ-DL-030",
+      "name": "Tàng Nộ Huyết Giáp",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tang_no_huyet_chien",
+      "branchId": "cuong_bao_chien_the",
+      "slotRole": "armor",
+      "slotLabel": "Hộ thân",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.09,
+        "ATK": 0,
+        "DEF": 0.06
+      },
+      "baseStats": {
+        "HP": 576,
+        "ATK": 0,
+        "DEF": 19.2
+      },
+      "affix": {
+        "id": "aff_dao_control_resist",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Giảm nguy cơ mất nhịp ở thấp máu.",
+        "identity": "Phân bổ hộ thân của Cuồng Bạo Chiến Thể; Kháng choáng/đóng băng.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Giáp không che vết cũ, chỉ giữ máu nóng khỏi tản ra.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "armor"
+      ]
+    },
+    {
+      "id": "it_eq_tang_no_huyet_chien_accessory_01",
+      "code": "EQ-DL-031",
+      "name": "Bất Khuất Huyết Hoàn",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tang_no_huyet_chien",
+      "branchId": "cuong_bao_chien_the",
+      "slotRole": "accessory",
+      "slotLabel": "Trang sức",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.06,
+        "ATK": 0.07,
+        "DEF": 0.02
+      },
+      "baseStats": {
+        "HP": 384,
+        "ATK": 44.8,
+        "DEF": 6.4
+      },
+      "affix": {
+        "id": "aff_dao_healing",
+        "value": 0.025,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Hồi phục hữu hạn để đủ sức ra đòn kế.",
+        "identity": "Phân bổ trang sức của Cuồng Bạo Chiến Thể; Hiệu lực hồi phục.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-009",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-010",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Vòng ngọc đỏ sẫm, chạm vào vẫn nghe nhịp đập nhỏ.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "accessory"
+      ]
+    },
+    {
+      "id": "it_eq_tang_no_huyet_chien_artifact_01",
+      "code": "EQ-DL-032",
+      "name": "Tục Chiến Huyết Kỳ",
+      "kind": "EQ",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "setId": "set_dao_tang_no_huyet_chien",
+      "branchId": "cuong_bao_chien_the",
+      "slotRole": "artifact",
+      "slotLabel": "Pháp khí bổ trợ",
+      "bodyOnly": true,
+      "weights": {
+        "HP": 0.07,
+        "ATK": 0.05,
+        "DEF": 0.03
+      },
+      "baseStats": {
+        "HP": 448,
+        "ATK": 32,
+        "DEF": 9.6
+      },
+      "affix": {
+        "id": "aff_dao_low_hp_damage",
+        "value": 0.02,
+        "minQuality": 2
+      },
+      "design": {
+        "role": "Tăng nhẹ sát thương khi không quá 35% HP.",
+        "identity": "Phân bổ pháp khí bổ trợ của Cuồng Bạo Chiến Thể; Sát thương khi HP không quá 35%.",
+        "tradeoff": "Chiếm 1 trong 4 ô; chỉ số HP/ATK/DEF cùng ngân sách 0,15. Dòng phụ và cộng hưởng không hoạt động nếu sai nhánh.",
+        "progression": "Bắt đầu tier 2, thay bằng cùng họ ở tier cao hơn; giữ vai trò và hệ số, không nhân lại hiệu ứng đặc biệt."
+      },
+      "recipe": {
+        "main": {
+          "material": "MAT-010",
+          "countAtQuality1": 2
+        },
+        "alternative": {
+          "material": "MAT-011",
+          "countAtQuality1": 3
+        },
+        "countMultiplier": "2 ** (quality - 1)",
+        "feeRule": "0.10 * 3 * F.price_ha(tier, quality - 1)",
+        "output": 1,
+        "success": 1
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_forge"
+      ],
+      "desc": "Lá cờ sờn giữ thẳng một nếp dù cán đã nứt.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "artifact"
+      ]
+    }
+  ],
+  "pills": [
+    {
+      "id": "it_pill_dao_nho_01",
+      "code": "PILL-DL-001",
+      "name": "Minh Văn Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "nho",
+      "useCondition": {
+        "path": "phap",
+        "branch": ""
+      },
+      "effectProfileId": "eff_pill_dao_nho_01",
+      "stateId": "st_pill_dao_nho_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "manual_cost_reduction",
+          "maxUses": 2,
+          "base": 0.12,
+          "cap": 0.18,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "manual_damage_bonus",
+          "value": -0.05,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Tiết kiệm linh lực cho chuỗi ngoại tu.",
+        "identity": "Hai ngoại tu kế tiếp trong 3 hành động giảm 12% tiêu hao linh lực (trần 18% theo phẩm).",
+        "tradeoff": "Ngoại tu công kích giảm 5% sát thương trong cả 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-022": 2,
+          "HERB-024": 2
+        },
+        "alternativeHerbs": {
+          "HERB-103": 3,
+          "HERB-024": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Vân mực nổi quanh viên đan, tan theo nhịp đọc thầm pháp quyết.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_nho_02",
+      "code": "PILL-DL-002",
+      "name": "Trữ Linh Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "nho",
+      "useCondition": {
+        "path": "phap",
+        "branch": ""
+      },
+      "effectProfileId": "eff_pill_dao_nho_02",
+      "stateId": "st_pill_dao_nho_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "periodic_restore_mp",
+          "ticks": 3,
+          "start": "next_own_action",
+          "base": 0.08,
+          "cap": 0.12,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.05,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Bù linh lực trong trận dài thay vì hồi ngay.",
+        "identity": "Hồi 8% linh lực tối đa ở đầu mỗi hành động trong 3 hành động kế tiếp, tối đa 12% mỗi nhịp theo phẩm.",
+        "tradeoff": "Phòng thủ giảm 5% trong 3 hành động; nhịp hồi đầu không chạy ngay lúc uống.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-100": 2
+        },
+        "alternativeHerbs": {
+          "HERB-103": 3,
+          "HERB-100": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược khí tụ thành ba vòng sương, lần lượt lắng xuống đan điền.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_nho_03",
+      "code": "PILL-DL-003",
+      "name": "Tịnh Ý Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "nho",
+      "useCondition": {
+        "path": "phap",
+        "branch": ""
+      },
+      "effectProfileId": "eff_pill_dao_nho_03",
+      "stateId": "st_pill_dao_nho_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "cleanse_one",
+          "priority": [
+            "freeze",
+            "stun",
+            "bleed"
+          ]
+        },
+        {
+          "type": "new_control_duration_reduction",
+          "base": 0.2,
+          "cap": 0.3,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "primary_damage_bonus",
+          "value": -0.05,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Giữ chuỗi vận công trước khống chế.",
+        "identity": "Giải 1 trạng thái hiện có theo thứ tự đóng băng → choáng → chảy máu; giảm 20% thời gian khống chế mới trong 3 hành động, trần 30% theo phẩm.",
+        "tradeoff": "Sát thương chính giảm 5% trong 3 hành động; không giải Tâm Ma hoặc tác dụng phụ của đan.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-023": 2,
+          "HERB-103": 2
+        },
+        "alternativeHerbs": {
+          "HERB-105": 3,
+          "HERB-103": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược hương lạnh vừa đủ để một ý niệm lắng lại.",
+      "tags": [
+        "dao-lo",
+        "nho",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kiem_01",
+      "code": "PILL-DL-004",
+      "name": "Lệ Phong Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kiem",
+      "useCondition": {
+        "path": "phap",
+        "branch": "kiem"
+      },
+      "effectProfileId": "eff_pill_dao_kiem_01",
+      "stateId": "st_pill_dao_kiem_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "crit_chance_bonus",
+          "base": 0.06,
+          "cap": 0.09,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Chuẩn bị cửa sổ bạo kích.",
+        "identity": "Bạo kích +6 điểm phần trăm trong 3 hành động, trần +9 điểm theo phẩm.",
+        "tradeoff": "Phòng thủ giảm 8% trong 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-104": 2,
+          "HERB-106": 2
+        },
+        "alternativeHerbs": {
+          "HERB-107": 3,
+          "HERB-106": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Vỏ đan mỏng như lá kiếm, chạm môi nghe vị gió hanh.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kiem_02",
+      "code": "PILL-DL-005",
+      "name": "Tàng Phong Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kiem",
+      "useCondition": {
+        "path": "phap",
+        "branch": "kiem"
+      },
+      "effectProfileId": "eff_pill_dao_kiem_02",
+      "stateId": "st_pill_dao_kiem_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "next_attack_manual_damage",
+          "maxUses": 1,
+          "base": 0.16,
+          "cap": 0.24,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "next_attack_manual_cost_increase",
+          "value": 0.1,
+          "qualityScaled": false,
+          "maxUses": 1
+        }
+      ],
+      "design": {
+        "role": "Dồn lực cho một ngoại tu quyết định.",
+        "identity": "Ngoại tu công kích kế tiếp trong 3 hành động tăng 16% sát thương chính, trần 24% theo phẩm.",
+        "tradeoff": "Lần ngoại tu đó tốn thêm 10% linh lực; trả phí và tiêu quyền tăng lực ngay khi ra chiêu, kể cả trượt.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-024": 2,
+          "HERB-105": 2
+        },
+        "alternativeHerbs": {
+          "HERB-104": 3,
+          "HERB-105": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Kiếm phong giấu trong lớp đan sương, chỉ thoát ra một lần.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kiem_03",
+      "code": "PILL-DL-006",
+      "name": "Dưỡng Kiếm Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kiem",
+      "useCondition": {
+        "path": "phap",
+        "branch": "kiem"
+      },
+      "effectProfileId": "eff_pill_dao_kiem_03",
+      "stateId": "st_pill_dao_kiem_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "restore_mp",
+          "base": 0.12,
+          "cap": 0.18,
+          "qualityScaled": true
+        },
+        {
+          "type": "manual_cost_reduction",
+          "maxUses": 2,
+          "base": 0.08,
+          "cap": 0.12,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "crit_damage_multiplier_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Kéo dài chuỗi kiếm pháp khi thiếu linh lực.",
+        "identity": "Hồi ngay 12% linh lực tối đa (trần 18%); hai ngoại tu kế tiếp trong 3 hành động giảm 8% tiêu hao (trần 12%).",
+        "tradeoff": "Sát thương bạo kích giảm 0,08 lần trong 3 hành động; không giảm xác suất bạo kích.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-106": 2
+        },
+        "alternativeHerbs": {
+          "HERB-101": 3,
+          "HERB-106": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược lực chạy dọc kinh mạch như dầu mỏng dưỡng lưỡi kiếm.",
+      "tags": [
+        "dao-lo",
+        "kiem",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_dan_01",
+      "code": "PILL-DL-007",
+      "name": "Ôn Mạch Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "dan",
+      "useCondition": {
+        "path": "phap",
+        "branch": "dan"
+      },
+      "effectProfileId": "eff_pill_dao_dan_01",
+      "stateId": "st_pill_dao_dan_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "periodic_heal_hp",
+          "ticks": 3,
+          "start": "next_own_action",
+          "base": 0.06,
+          "cap": 0.09,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "manual_damage_bonus",
+          "value": -0.05,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Dưỡng thương dài nhịp với lượng hồi nhỏ.",
+        "identity": "Hồi 6% HP tối đa ở đầu mỗi hành động trong 3 hành động kế tiếp, trần gốc 9% mỗi nhịp theo phẩm và chịu trần hồi định kỳ chung.",
+        "tradeoff": "Ngoại tu công kích giảm 5% sát thương trong 3 hành động; hồi định kỳ không tạo khiên Dư Dược.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-103": 2
+        },
+        "alternativeHerbs": {
+          "HERB-100": 3,
+          "HERB-103": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược khí ấm len qua từng đoạn mạch, không nóng gấp như lửa bùng.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_dan_02",
+      "code": "PILL-DL-008",
+      "name": "Dư Sinh Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "dan",
+      "useCondition": {
+        "path": "phap",
+        "branch": "dan"
+      },
+      "effectProfileId": "eff_pill_dao_dan_02",
+      "stateId": "st_pill_dao_dan_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "shield_hp",
+          "durationOwnActions": 2,
+          "base": 0.12,
+          "cap": 0.18,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "received_healing_bonus",
+          "value": -0.15,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Dựng khiên trước một đòn nặng.",
+        "identity": "Tạo khiên bằng 12% HP tối đa, trần gốc 18% theo phẩm, tồn tại 2 hành động.",
+        "tradeoff": "Hiệu lực hồi HP nhận vào giảm 15% trong 3 hành động; khiên không kích hoạt Dư Dược.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-103": 2,
+          "HERB-101": 2
+        },
+        "alternativeHerbs": {
+          "HERB-106": 3,
+          "HERB-101": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Phần sinh cơ chưa thành máu tụ lại như một lớp ngọc mỏng.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_dan_03",
+      "code": "PILL-DL-009",
+      "name": "Định Hỏa Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "dan",
+      "useCondition": {
+        "path": "phap",
+        "branch": "dan"
+      },
+      "effectProfileId": "eff_pill_dao_dan_03",
+      "stateId": "st_pill_dao_dan_03",
+      "group": "alchemy_preparation",
+      "durationOwnActions": null,
+      "durationSeconds": 3600,
+      "effects": [
+        {
+          "type": "craft_success_bonus",
+          "maxJobs": 3,
+          "durationSeconds": 3600,
+          "base": 0.04,
+          "cap": 0.06,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "supported_batch_fee_markup",
+          "value": 0.25,
+          "qualityScaled": false,
+          "maxJobs": 3
+        }
+      ],
+      "design": {
+        "role": "Chuẩn bị ba mẻ đan với xác suất ổn định hơn.",
+        "identity": "Ba mẻ xếp hàng kế tiếp nhận +4 điểm phần trăm xác suất thành đan, trần +6 điểm theo phẩm; hết hiệu lực sau 1 giờ hoặc đủ 3 mẻ.",
+        "tradeoff": "Phí linh thạch của mỗi mẻ được hỗ trợ tăng 25%; không tăng số viên, không hoàn nguyên liệu khi thất bại.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-099": 2,
+          "HERB-023": 2
+        },
+        "alternativeHerbs": {
+          "HERB-107": 3,
+          "HERB-023": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Một tia hỏa khí được khóa giữa hai tầng dược lạnh.",
+      "tags": [
+        "dao-lo",
+        "dan",
+        "dan-nghe"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cam_tu_01",
+      "code": "PILL-DL-010",
+      "name": "Điều Huyền Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cam_tu",
+      "useCondition": {
+        "path": "phap",
+        "branch": "cam_tu"
+      },
+      "effectProfileId": "eff_pill_dao_cam_tu_01",
+      "stateId": "st_pill_dao_cam_tu_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "dodge_chance_bonus",
+          "base": 0.05,
+          "cap": 0.075,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "primary_damage_bonus",
+          "value": -0.06,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Điều nhịp né tránh trước trận khó.",
+        "identity": "Né tránh +5 điểm phần trăm trong 3 hành động, trần +7,5 điểm theo phẩm.",
+        "tradeoff": "Sát thương chính giảm 6% trong 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-104": 2,
+          "HERB-102": 2
+        },
+        "alternativeHerbs": {
+          "HERB-107": 3,
+          "HERB-102": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Viên đan rung rất nhẹ khi đặt gần dây đàn đang ngân.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cam_tu_02",
+      "code": "PILL-DL-011",
+      "name": "Dư Âm Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cam_tu",
+      "useCondition": {
+        "path": "phap",
+        "branch": "cam_tu"
+      },
+      "effectProfileId": "eff_pill_dao_cam_tu_02",
+      "stateId": "st_pill_dao_cam_tu_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "periodic_heal_hp",
+          "ticks": 3,
+          "start": "next_own_action",
+          "base": 0.05,
+          "cap": 0.075,
+          "qualityScaled": true
+        },
+        {
+          "type": "periodic_restore_mp",
+          "ticks": 3,
+          "start": "next_own_action",
+          "base": 0.05,
+          "cap": 0.075,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "manual_cost_increase",
+          "value": 0.1,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Bù đồng thời hai tài nguyên cho lối đánh xen thủ.",
+        "identity": "Hồi 5% HP và 5% MP tối đa ở đầu mỗi hành động trong 3 hành động kế tiếp, trần gốc 7,5% mỗi loại mỗi nhịp theo phẩm.",
+        "tradeoff": "Ngoại tu tốn thêm 10% linh lực trong 3 hành động; các nhịp hồi không tạo cặp Hồi Âm.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-100": 2,
+          "HERB-022": 2
+        },
+        "alternativeHerbs": {
+          "HERB-103": 3,
+          "HERB-022": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược hương nhạt dần rồi trở lại, giống tiếng đàn qua hai vách núi.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cam_tu_03",
+      "code": "PILL-DL-012",
+      "name": "Tĩnh Huyền Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cam_tu",
+      "useCondition": {
+        "path": "phap",
+        "branch": "cam_tu"
+      },
+      "effectProfileId": "eff_pill_dao_cam_tu_03",
+      "stateId": "st_pill_dao_cam_tu_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "new_control_duration_reduction",
+          "base": 0.25,
+          "cap": 0.35,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.06,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Phòng khống chế trong lúc đổi nhịp công-thủ.",
+        "identity": "Giảm 25% thời gian khống chế mới trong 3 hành động, trần 35% theo phẩm; không giải trạng thái đã có.",
+        "tradeoff": "Phòng thủ giảm 6% trong 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-023": 2,
+          "HERB-105": 2
+        },
+        "alternativeHerbs": {
+          "HERB-022": 3,
+          "HERB-105": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Đan sương lắng như mặt dây vừa thôi rung.",
+      "tags": [
+        "dao-lo",
+        "cam_tu",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kim_than_01",
+      "code": "PILL-DL-013",
+      "name": "Thạch Tủy Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kim_than",
+      "useCondition": {
+        "path": "the",
+        "branch": "kim_than"
+      },
+      "effectProfileId": "eff_pill_dao_kim_than_01",
+      "stateId": "st_pill_dao_kim_than_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "extra_damage_reduction",
+          "base": 0.08,
+          "cap": 0.12,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "primary_damage_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Chuẩn bị chịu đòn nặng.",
+        "identity": "Giảm sát thương bổ sung 8% trong 3 hành động, trần riêng 12% theo phẩm và chịu trần nhóm mới 15%.",
+        "tradeoff": "Sát thương chính giảm 8% trong 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-101": 2,
+          "HERB-106": 2
+        },
+        "alternativeHerbs": {
+          "HERB-021": 3,
+          "HERB-106": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Tủy đan đặc mà không cứng, nuốt xuống như một ngụm suối trong đá.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kim_than_02",
+      "code": "PILL-DL-014",
+      "name": "Kiên Mạch Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kim_than",
+      "useCondition": {
+        "path": "the",
+        "branch": "kim_than"
+      },
+      "effectProfileId": "eff_pill_dao_kim_than_02",
+      "stateId": "st_pill_dao_kim_than_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "control_resist_bonus",
+          "statuses": [
+            "freeze",
+            "stun"
+          ],
+          "base": 0.15,
+          "cap": 0.225,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "manual_cost_increase",
+          "value": 0.1,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Chống mất lượt bởi choáng/đóng băng.",
+        "identity": "Xác suất kháng choáng hoặc đóng băng +15 điểm phần trăm trong 3 hành động, trần +22,5 điểm theo phẩm.",
+        "tradeoff": "Ngoại tu tốn thêm 10% linh lực trong 3 hành động; không miễn nhiễm chảy máu.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-023": 2,
+          "HERB-101": 2
+        },
+        "alternativeHerbs": {
+          "HERB-105": 3,
+          "HERB-101": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Vân đan bám nhau như những thớ gân không chịu đứt.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_kim_than_03",
+      "code": "PILL-DL-015",
+      "name": "Hồi Nham Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "kim_than",
+      "useCondition": {
+        "path": "the",
+        "branch": "kim_than"
+      },
+      "effectProfileId": "eff_pill_dao_kim_than_03",
+      "stateId": "st_pill_dao_kim_than_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "periodic_heal_hp",
+          "ticks": 3,
+          "start": "next_own_action",
+          "base": 0.04,
+          "cap": 0.06,
+          "qualityScaled": true
+        },
+        {
+          "type": "shield_hp",
+          "durationOwnActions": 2,
+          "requireHpAtMost": 0.4,
+          "base": 0.06,
+          "cap": 0.09,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "primary_damage_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Dưỡng thương khi cần giữ thế thủ.",
+        "identity": "Hồi 4% HP tối đa mỗi đầu hành động trong 3 hành động kế tiếp, trần gốc 6% theo phẩm. Nếu HP lúc uống không quá 40%, thêm khiên 6% HP (trần 9%) trong 2 hành động.",
+        "tradeoff": "Sát thương chính giảm 8% trong 3 hành động; điều kiện khiên chỉ xét một lần lúc uống.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-107": 2
+        },
+        "alternativeHerbs": {
+          "HERB-103": 3,
+          "HERB-107": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược lực chậm rãi vá lại khe đá vừa bị chấn vỡ.",
+      "tags": [
+        "dao-lo",
+        "kim_than",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_ba_the_01",
+      "code": "PILL-DL-016",
+      "name": "Phá Chướng Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "ba_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "ba_the"
+      },
+      "effectProfileId": "eff_pill_dao_ba_the_01",
+      "stateId": "st_pill_dao_ba_the_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "penetration_bonus",
+          "base": 0.06,
+          "cap": 0.08,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.1,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Đánh vào mục tiêu giáp dày.",
+        "identity": "Xuyên phòng thủ +6 điểm phần trăm trong 3 hành động, trần +8 điểm theo phẩm.",
+        "tradeoff": "Phòng thủ bản thân giảm 10% trong 3 hành động.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-106": 2,
+          "HERB-099": 2
+        },
+        "alternativeHerbs": {
+          "HERB-101": 3,
+          "HERB-099": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Đan khí hăng nơi đầu lưỡi, dồn thẳng vào một quyền phá chướng.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_ba_the_02",
+      "code": "PILL-DL-017",
+      "name": "Trọng Kình Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "ba_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "ba_the"
+      },
+      "effectProfileId": "eff_pill_dao_ba_the_02",
+      "stateId": "st_pill_dao_ba_the_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "next_attack_manual_damage",
+          "maxUses": 1,
+          "base": 0.2,
+          "cap": 0.3,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Dồn một ngoại tu vào cửa sổ Phá Nhạc.",
+        "identity": "Ngoại tu công kích kế tiếp trong 3 hành động tăng 20% sát thương chính, trần 30% theo phẩm.",
+        "tradeoff": "Phòng thủ giảm 8% trong 3 hành động; dùng giữa chuỗi làm đứt Phá Nhạc như mọi hành động vật phẩm.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-101": 2,
+          "HERB-024": 2
+        },
+        "alternativeHerbs": {
+          "HERB-099": 3,
+          "HERB-024": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược lực chìm xuống vai và khuỷu, nặng mà không tản.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_ba_the_03",
+      "code": "PILL-DL-018",
+      "name": "Hộ Cốt Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "ba_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "ba_the"
+      },
+      "effectProfileId": "eff_pill_dao_ba_the_03",
+      "stateId": "st_pill_dao_ba_the_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "shield_hp",
+          "durationOwnActions": 2,
+          "base": 0.1,
+          "cap": 0.15,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "crit_chance_bonus",
+          "value": -0.04,
+          "qualityScaled": false,
+          "durationOwnActions": 2
+        }
+      ],
+      "design": {
+        "role": "Đổi một phần bạo kích lấy lớp khiên ngắn.",
+        "identity": "Tạo khiên 10% HP tối đa, trần gốc 15% theo phẩm, trong 2 hành động.",
+        "tradeoff": "Bạo kích giảm 4 điểm phần trăm trong 2 hành động, kể cả khi khiên vỡ sớm.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-101": 2
+        },
+        "alternativeHerbs": {
+          "HERB-107": 3,
+          "HERB-101": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Hương sâm đi sâu vào cốt tủy, giữ khớp xương qua lần va đập tới.",
+      "tags": [
+        "dao-lo",
+        "ba_the",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_huyen_anh_01",
+      "code": "PILL-DL-019",
+      "name": "Tật Ảnh Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "huyen_anh",
+      "useCondition": {
+        "path": "the",
+        "branch": "huyen_anh"
+      },
+      "effectProfileId": "eff_pill_dao_huyen_anh_01",
+      "stateId": "st_pill_dao_huyen_anh_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "dodge_chance_bonus",
+          "base": 0.06,
+          "cap": 0.09,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "received_healing_bonus",
+          "value": -0.1,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Tăng cơ hội mở Ảnh Dư.",
+        "identity": "Né tránh +6 điểm phần trăm trong 3 hành động, trần +9 điểm theo phẩm.",
+        "tradeoff": "Hiệu lực hồi HP nhận vào giảm 10% trong 3 hành động; không vượt trần né 60%.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-104": 2,
+          "HERB-107": 2
+        },
+        "alternativeHerbs": {
+          "HERB-102": 3,
+          "HERB-107": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược hương thoảng qua trước khi người dùng kịp thở ra.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_huyen_anh_02",
+      "code": "PILL-DL-020",
+      "name": "Lưu Ảnh Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "huyen_anh",
+      "useCondition": {
+        "path": "the",
+        "branch": "huyen_anh"
+      },
+      "effectProfileId": "eff_pill_dao_huyen_anh_02",
+      "stateId": "st_pill_dao_huyen_anh_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "guaranteed_followup",
+          "maxUses": 1,
+          "replacesNaturalCombo": true,
+          "base": 0.45,
+          "cap": 0.65,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "direct_damage_taken_bonus",
+          "value": 0.08,
+          "qualityScaled": false,
+          "durationOwnActions": 2
+        }
+      ],
+      "design": {
+        "role": "Bảo đảm một ảnh thân thay vì chờ ngẫu nhiên.",
+        "identity": "Công kích chính kế tiếp trong 3 hành động được một ảnh thân hệ số 0,45 × D0, trần 0,65 theo phẩm. Thay lần gieo liên kích tự nhiên; nếu có Ảnh Dư chỉ dùng hệ số bảo đảm lớn nhất và tiêu cả hai quyền.",
+        "tradeoff": "Sát thương trực tiếp nhận vào tăng 8% trong 2 hành động; tiêu quyền ảnh thân khi ra chiêu, trượt không hoàn lại.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-102": 2,
+          "HERB-024": 2
+        },
+        "alternativeHerbs": {
+          "HERB-107": 3,
+          "HERB-024": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Một lớp vỏ đan mỏng vẫn lưu hình sau khi lõi đã tan.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_huyen_anh_03",
+      "code": "PILL-DL-021",
+      "name": "Tịnh Ảnh Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "huyen_anh",
+      "useCondition": {
+        "path": "the",
+        "branch": "huyen_anh"
+      },
+      "effectProfileId": "eff_pill_dao_huyen_anh_03",
+      "stateId": "st_pill_dao_huyen_anh_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "cleanse_status",
+          "status": "bleed"
+        },
+        {
+          "type": "dot_damage_reduction",
+          "base": 0.25,
+          "cap": 0.35,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "primary_damage_bonus",
+          "value": -0.05,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Ứng phó chảy máu và sát thương định kỳ.",
+        "identity": "Giải chảy máu hiện có; giảm 25% sát thương định kỳ nhận trong 3 hành động, trần 35% theo phẩm.",
+        "tradeoff": "Sát thương chính giảm 5% trong 3 hành động; không tạo miễn nhiễm hoặc tự giải mỗi nhịp.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-023": 2,
+          "HERB-100": 2
+        },
+        "alternativeHerbs": {
+          "HERB-105": 3,
+          "HERB-100": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Đan dịch lạnh cuốn lớp huyết khí rối khỏi bóng thân.",
+      "tags": [
+        "dao-lo",
+        "huyen_anh",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cuong_bao_chien_the_01",
+      "code": "PILL-DL-022",
+      "name": "Nhiên Huyết Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cuong_bao_chien_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "cuong_bao_chien_the"
+      },
+      "effectProfileId": "eff_pill_dao_cuong_bao_chien_the_01",
+      "stateId": "st_pill_dao_cuong_bao_chien_the_01",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "primary_damage_bonus",
+          "base": 0.14,
+          "cap": 0.21,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "hp_cost_pct",
+          "value": 0.06,
+          "qualityScaled": false,
+          "requireHpAbove": 0.35,
+          "requireRemainingHpAtLeast": 1,
+          "costIsDamage": false,
+          "chargeTiming": "on_use_in_combat_or_before_first_own_action_if_prepared"
+        }
+      ],
+      "design": {
+        "role": "Đổi HP thật lấy một cửa sổ liều chiến.",
+        "identity": "Tăng 14% sát thương chính trong 3 hành động, trần 21% theo phẩm.",
+        "tradeoff": "Trả 6% HP tối đa lúc dùng trong trận, hoặc ngay trước hành động đầu nếu đã chuẩn bị. Khi thu phí phải còn hơn 35% HP và sau phí còn ít nhất 1 HP; không đủ điều kiện thì không có buff. Phí không phải sát thương, không kích hoạt proc nhận đòn/cứu mệnh; Tàng Nộ vẫn xét HP thật ở đầu hành động kế tiếp.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-099": 2,
+          "HERB-024": 2
+        },
+        "alternativeHerbs": {
+          "HERB-106": 3,
+          "HERB-024": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Một vệt đỏ bùng lên trong tâm đan rồi giữ lửa dưới lớp tro.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cuong_bao_chien_the_02",
+      "code": "PILL-DL-023",
+      "name": "Dưỡng Chiến Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cuong_bao_chien_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "cuong_bao_chien_the"
+      },
+      "effectProfileId": "eff_pill_dao_cuong_bao_chien_the_02",
+      "stateId": "st_pill_dao_cuong_bao_chien_the_02",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "lifesteal_bonus",
+          "unchangedNativeHealHpCap": 0.02,
+          "base": 0.02,
+          "cap": 0.03,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [
+        {
+          "type": "defense_bonus",
+          "value": -0.08,
+          "qualityScaled": false
+        }
+      ],
+      "design": {
+        "role": "Bám trận bằng hút máu hữu hạn.",
+        "identity": "Hút máu +2 điểm phần trăm trong 3 hành động, trần +3 điểm theo phẩm.",
+        "tradeoff": "Phòng thủ giảm 8% trong 3 hành động; tổng hồi hút máu vẫn tối đa 2% HP tối đa mỗi hành động, sau mọi tăng hồi phục.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-099": 2
+        },
+        "alternativeHerbs": {
+          "HERB-103": 3,
+          "HERB-099": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Dược khí quấn quanh huyết mạch, đợi lúc chiến ý kéo nó chảy về.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "dan-chien-dau"
+      ]
+    },
+    {
+      "id": "it_pill_dao_cuong_bao_chien_the_03",
+      "code": "PILL-DL-024",
+      "name": "Tục Huyết Đan",
+      "kind": "PILL",
+      "tier": 2,
+      "rank": 2,
+      "quality": 1,
+      "sub": 0,
+      "branchId": "cuong_bao_chien_the",
+      "useCondition": {
+        "path": "the",
+        "branch": "cuong_bao_chien_the"
+      },
+      "effectProfileId": "eff_pill_dao_cuong_bao_chien_the_03",
+      "stateId": "st_pill_dao_cuong_bao_chien_the_03",
+      "group": "combat_tonic",
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "effects": [
+        {
+          "type": "heal_hp",
+          "requireHpAtMost": 0.4,
+          "resultingHpCeiling": 0.5,
+          "base": 0.12,
+          "cap": 0.18,
+          "qualityScaled": true
+        },
+        {
+          "type": "extra_damage_reduction",
+          "durationOwnActions": 2,
+          "base": 0.06,
+          "cap": 0.09,
+          "qualityScaled": true
+        }
+      ],
+      "negativeEffects": [],
+      "design": {
+        "role": "Thoát ngưỡng nguy cấp mà vẫn giữ một phần cuồng nộ.",
+        "identity": "Chỉ dùng khi HP không quá 40%: hồi ngay 12% HP tối đa (trần gốc 18% theo phẩm) nhưng không nâng HP quá 50%; thêm giảm sát thương bổ sung 6% (trần 9%) trong 2 hành động.",
+        "tradeoff": "Không dùng trên 40% HP, không hồi vượt 50% HP và chiếm cùng nhóm đan chiến đấu nên không chồng với Dưỡng Chiến/Nhiên Huyết.",
+        "progression": "Mốc tier 2; cùng họ ở tier cao hơn giữ cơ chế và trần, chỉ giảm phạt lệch cảnh giới."
+      },
+      "recipe": {
+        "herbs": {
+          "HERB-103": 2,
+          "HERB-107": 2
+        },
+        "alternativeHerbs": {
+          "HERB-021": 3,
+          "HERB-107": 2
+        },
+        "alternativeRule": "Đổi 2 vị chủ thành 3 vị thay thế; giữ phẩm/hiệu lực, không cộng thêm thưởng.",
+        "batchYield": 3,
+        "fee": "0.10 * F.price_ha(tier, 0)",
+        "timeSeconds": 145.2
+      },
+      "sources": [
+        "src_dao_shop",
+        "src_dao_alchemy"
+      ],
+      "desc": "Sắc đỏ trở lại vừa đủ nơi đầu ngón, không dập hết chiến ý còn nóng.",
+      "tags": [
+        "dao-lo",
+        "cuong_bao_chien_the",
+        "dan-chien-dau"
+      ]
+    }
+  ],
+  "sharedPills": [
+    {
+      "code": "PILL-018",
+      "name": "Tử Hồn Đan",
+      "tier": 2,
+      "effect": "HOI_HP",
+      "recipe": {
+        "herbs": {
+          "HERB-023": 2,
+          "HERB-024": 2
+        }
+      },
+      "sourceId": "src_legacy_catalog",
+      "policy": "Giữ toàn bộ công thức F.dan_effect và cách dùng hiện hành, không áp bảng tinh thuần mới."
+    },
+    {
+      "code": "PILL-009",
+      "name": "Hồng Liên Đan",
+      "tier": 0,
+      "effect": "HOI_MP",
+      "recipe": {
+        "herbs": {
+          "HERB-003": 2,
+          "HERB-004": 2
+        }
+      },
+      "sourceId": "src_legacy_catalog",
+      "policy": "Giữ toàn bộ công thức F.dan_effect và cách dùng hiện hành, không áp bảng tinh thuần mới."
+    },
+    {
+      "code": "PILL-013",
+      "name": "Xích Hỏa Đan",
+      "tier": 1,
+      "effect": "GIAI_DOC",
+      "recipe": {
+        "herbs": {
+          "HERB-011": 2,
+          "HERB-012": 2
+        }
+      },
+      "sourceId": "src_legacy_catalog",
+      "policy": "Giữ toàn bộ công thức F.dan_effect và cách dùng hiện hành, không áp bảng tinh thuần mới."
+    },
+    {
+      "code": "PILL-017",
+      "name": "Hàn Nguyệt Đan",
+      "tier": 2,
+      "effect": "KIEP",
+      "recipe": {
+        "herbs": {
+          "HERB-021": 2,
+          "HERB-022": 2
+        }
+      },
+      "sourceId": "src_legacy_catalog",
+      "policy": "Giữ toàn bộ công thức F.dan_effect và cách dùng hiện hành, không áp bảng tinh thuần mới."
+    }
+  ],
+  "states": [
+    {
+      "id": "st_set_van_tam_dinh_an",
+      "owner": "set",
+      "branchId": "nho",
+      "maxStacks": 2,
+      "duration": "battle",
+      "refresh": "add_to_cap",
+      "clear": "battle_end_or_branch_change"
+    },
+    {
+      "id": "st_set_tram_ngan_quy_kiem",
+      "owner": "set",
+      "branchId": "kiem",
+      "maxStacks": 2,
+      "durationOwnActions": 3,
+      "refresh": "refresh_all",
+      "clear": "target_change_or_battle_end"
+    },
+    {
+      "id": "st_set_on_lo_duong_mach",
+      "owner": "set",
+      "branchId": "dan",
+      "maxStacks": 1,
+      "durationOwnActions": 2,
+      "refresh": "add_amount_to_cap_then_refresh",
+      "clear": "battle_end"
+    },
+    {
+      "id": "st_set_luu_huyen_hoi_am",
+      "owner": "set",
+      "branchId": "cam_tu",
+      "maxStacks": 1,
+      "durationOwnActions": 2,
+      "refresh": "replace_first_action_of_same_group",
+      "clear": "pair_resolution_or_battle_end"
+    },
+    {
+      "id": "st_set_quy_nhac_kim_than",
+      "owner": "set",
+      "branchId": "kim_than",
+      "maxStacks": 1,
+      "duration": "battle",
+      "refresh": "add_amount_to_cap",
+      "clear": "release_or_battle_end"
+    },
+    {
+      "id": "st_set_doan_nhac_ba_the",
+      "owner": "set",
+      "branchId": "ba_the",
+      "maxStacks": 2,
+      "durationOwnActions": 2,
+      "refresh": "consecutive_attack_only",
+      "clear": "consume_or_non_attack_or_battle_end"
+    },
+    {
+      "id": "st_set_vo_tung_luu_anh",
+      "owner": "set",
+      "branchId": "huyen_anh",
+      "maxStacks": 1,
+      "durationOwnActions": 2,
+      "refresh": "do_not_stack",
+      "clear": "attack_attempt_or_battle_end"
+    },
+    {
+      "id": "st_set_tang_no_huyet_chien",
+      "owner": "set",
+      "branchId": "cuong_bao_chien_the",
+      "maxStacks": 1,
+      "durationOwnActions": 2,
+      "refresh": "once_per_battle",
+      "clear": "battle_end_keep_used_flag_until_end"
+    },
+    {
+      "id": "st_pill_dao_nho_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-001",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_nho_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-002",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_nho_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-003",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kiem_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-004",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kiem_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-005",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kiem_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-006",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_dan_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-007",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_dan_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-008",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_dan_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-009",
+      "maxStacks": 1,
+      "durationOwnActions": null,
+      "durationSeconds": 3600,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cam_tu_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-010",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cam_tu_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-011",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cam_tu_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-012",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kim_than_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-013",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kim_than_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-014",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_kim_than_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-015",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_ba_the_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-016",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_ba_the_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-017",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_ba_the_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-018",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_huyen_anh_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-019",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_huyen_anh_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-020",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_huyen_anh_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-021",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cuong_bao_chien_the_01",
+      "owner": "pill",
+      "pillCode": "PILL-DL-022",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cuong_bao_chien_the_02",
+      "owner": "pill",
+      "pillCode": "PILL-DL-023",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    },
+    {
+      "id": "st_pill_dao_cuong_bao_chien_the_03",
+      "owner": "pill",
+      "pillCode": "PILL-DL-024",
+      "maxStacks": 1,
+      "durationOwnActions": 3,
+      "durationSeconds": null,
+      "refresh": "reject_while_same_group_active",
+      "clear": "benefits_on_expiry_or_branch_change; medicine_drawback_only_on_original_expiry",
+      "medicineDrawbackCleanseable": false
+    }
+  ],
+  "materials": [
+    {
+      "code": "MAT-009",
+      "name": "Lôi Tinh",
+      "tier": 2
+    },
+    {
+      "code": "MAT-010",
+      "name": "Hỏa Tủy",
+      "tier": 2
+    },
+    {
+      "code": "MAT-011",
+      "name": "Hàn Tinh",
+      "tier": 2
+    }
+  ],
+  "herbs": [
+    {
+      "code": "HERB-021",
+      "name": "Bạch Hoa Linh Sâm",
+      "tier": 2
+    },
+    {
+      "code": "HERB-022",
+      "name": "Thanh Hồn Liên",
+      "tier": 2
+    },
+    {
+      "code": "HERB-023",
+      "name": "Băng Tâm Liên",
+      "tier": 2
+    },
+    {
+      "code": "HERB-024",
+      "name": "Tử Tinh Diệp",
+      "tier": 2
+    },
+    {
+      "code": "HERB-099",
+      "name": "Xích Diễm Hoa",
+      "tier": 2
+    },
+    {
+      "code": "HERB-100",
+      "name": "Thủy Tâm Liên",
+      "tier": 2
+    },
+    {
+      "code": "HERB-101",
+      "name": "Kim Diệp Linh Chi",
+      "tier": 2
+    },
+    {
+      "code": "HERB-102",
+      "name": "Tử Huyễn Hoa",
+      "tier": 2
+    },
+    {
+      "code": "HERB-103",
+      "name": "Ngọc Liên Tâm",
+      "tier": 2
+    },
+    {
+      "code": "HERB-104",
+      "name": "Thanh Vân Thảo",
+      "tier": 2
+    },
+    {
+      "code": "HERB-105",
+      "name": "Băng Lam Liên",
+      "tier": 2
+    },
+    {
+      "code": "HERB-106",
+      "name": "Kim Quang Thảo",
+      "tier": 2
+    },
+    {
+      "code": "HERB-107",
+      "name": "Tử Hà Linh Hoa",
+      "tier": 2
+    }
+  ],
+  "realmScale": [
+    {
+      "tier": 0,
+      "name": "Luyện Khí",
+      "rank": 1,
+      "rankLabel": "Phàm giai",
+      "baseStats": {
+        "HP": 100,
+        "ATK": 10,
+        "DEF": 5,
+        "SPD": 10
+      }
+    },
+    {
+      "tier": 1,
+      "name": "Trúc Cơ",
+      "rank": 2,
+      "rankLabel": "Linh giai",
+      "baseStats": {
+        "HP": 800,
+        "ATK": 80,
+        "DEF": 40,
+        "SPD": 15
+      }
+    },
+    {
+      "tier": 2,
+      "name": "Kết Đan",
+      "rank": 2,
+      "rankLabel": "Linh giai",
+      "baseStats": {
+        "HP": 6400,
+        "ATK": 640,
+        "DEF": 320,
+        "SPD": 22.5
+      }
+    },
+    {
+      "tier": 3,
+      "name": "Nguyên Anh",
+      "rank": 3,
+      "rankLabel": "Huyền giai",
+      "baseStats": {
+        "HP": 51200,
+        "ATK": 5120,
+        "DEF": 2560,
+        "SPD": 33.75
+      }
+    },
+    {
+      "tier": 4,
+      "name": "Hóa Thần",
+      "rank": 3,
+      "rankLabel": "Huyền giai",
+      "baseStats": {
+        "HP": 409600,
+        "ATK": 40960,
+        "DEF": 20480,
+        "SPD": 50.625
+      }
+    },
+    {
+      "tier": 5,
+      "name": "Luyện Hư",
+      "rank": 4,
+      "rankLabel": "Địa giai",
+      "baseStats": {
+        "HP": 3276800,
+        "ATK": 327680,
+        "DEF": 163840,
+        "SPD": 75.9375
+      }
+    },
+    {
+      "tier": 6,
+      "name": "Hợp Thể",
+      "rank": 4,
+      "rankLabel": "Địa giai",
+      "baseStats": {
+        "HP": 26214400,
+        "ATK": 2621440,
+        "DEF": 1310720,
+        "SPD": 113.90625
+      }
+    },
+    {
+      "tier": 7,
+      "name": "Đại Thừa",
+      "rank": 5,
+      "rankLabel": "Thiên giai",
+      "baseStats": {
+        "HP": 209715200,
+        "ATK": 20971520,
+        "DEF": 10485760,
+        "SPD": 170.859375
+      }
+    },
+    {
+      "tier": 8,
+      "name": "Độ Kiếp",
+      "rank": 5,
+      "rankLabel": "Thiên giai",
+      "baseStats": {
+        "HP": 1677721600,
+        "ATK": 167772160,
+        "DEF": 83886080,
+        "SPD": 256.2890625
+      }
+    },
+    {
+      "tier": 9,
+      "name": "Chân Tiên",
+      "rank": 5,
+      "rankLabel": "Thiên giai",
+      "baseStats": {
+        "HP": 13421772800,
+        "ATK": 1342177280,
+        "DEF": 671088640,
+        "SPD": 384.43359375
+      }
+    },
+    {
+      "tier": 10,
+      "name": "Kim Tiên",
+      "rank": 6,
+      "rankLabel": "Tiên giai",
+      "baseStats": {
+        "HP": 107374182400,
+        "ATK": 10737418240,
+        "DEF": 5368709120,
+        "SPD": 576.650390625
+      }
+    },
+    {
+      "tier": 11,
+      "name": "Thái Ất",
+      "rank": 6,
+      "rankLabel": "Tiên giai",
+      "baseStats": {
+        "HP": 858993459200,
+        "ATK": 85899345920,
+        "DEF": 42949672960,
+        "SPD": 864.9755859375
+      }
+    },
+    {
+      "tier": 12,
+      "name": "Đại La",
+      "rank": 6,
+      "rankLabel": "Tiên giai",
+      "baseStats": {
+        "HP": 6871947673600,
+        "ATK": 687194767360,
+        "DEF": 343597383680,
+        "SPD": 1297.46337890625
+      }
+    },
+    {
+      "tier": 13,
+      "name": "Đạo Tổ",
+      "rank": 7,
+      "rankLabel": "Đế giai",
+      "baseStats": {
+        "HP": 54975581388800,
+        "ATK": 5497558138880,
+        "DEF": 2748779069440,
+        "SPD": 1946.195068359375
+      }
+    }
+  ],
+  "bodyRealmMap": [
+    {
+      "name": "Luyện Bì Nhục",
+      "tier": 0
+    },
+    {
+      "name": "Dịch Cân Đoán Cốt",
+      "tier": 1
+    },
+    {
+      "name": "Hoán Huyết Tẩy Tủy",
+      "tier": 2
+    },
+    {
+      "name": "Khai Khiếu Cảnh",
+      "tier": 3
+    },
+    {
+      "name": "Ngọc Cốt Kim Thân",
+      "tier": 4
+    },
+    {
+      "name": "Khí Huyết Pháp Tướng",
+      "tier": 5
+    },
+    {
+      "name": "Niết Bàn Bất Diệt",
+      "tier": 7
+    },
+    {
+      "name": "Vô Cấu Đạo Thể",
+      "tier": 9
+    },
+    {
+      "name": "Hỗn Nguyên Thánh Khu",
+      "tier": 11
+    }
+  ],
+  "potionRules": {
+    "useBranch": "Cần đúng path/branch lúc dùng; mọi người vẫn có thể chế với sách nghề phù hợp. Đan cũ dùng chung không bị khóa theo nhánh mới.",
+    "equipAndUseTierGate": "Giữ cổng hiện có: item.tier <= player.realm + 1. Mốc tier 2 không phải khóa sử dụng mới; rèn vẫn yêu cầu item.tier <= player.realm.",
+    "preparation": "Ngoài trận có thể chuẩn bị đúng 1 đan combat trong tối đa 60 giây; uống tiêu vật phẩm ngay, vào trận PvE đầu tiên mới bắt đầu đếm thời hạn. Hồi tức thời xảy ra lúc uống; hiệu ứng theo thời hạn và tác dụng phụ luôn cùng bắt đầu đầu trận, không thể đợi hết phần hại rồi mang phần lợi vào. Riêng phí HP của Nhiên Huyết được kiểm tra và thu ngay trước hành động đầu trận; nếu không đủ điều kiện thì toàn bộ thuốc mất hiệu lực, không hoàn vật phẩm. Đổi trang bị/nhánh sau chuẩn bị hủy phần lợi, giữ phí đã trả và không rút ngắn tác dụng phụ/hồi chung.",
+    "activeGroup": "Chỉ 1 combat_tonic có lợi đang hoạt động; từ chối dùng mới khi nhóm còn hiệu lực hoặc còn hồi chung. Không dùng thuốc khác để xóa tác dụng phụ.",
+    "actions": "Trong trận uống đan tiêu 1 hành động chính và cho địch phản ứng theo luật hiện có; không thi triển thêm ngoại tu trong cùng lượt.",
+    "cooldown": {
+      "ownActions": 5,
+      "wallSeconds": 30,
+      "maximumDosesPerPveBattle": 2,
+      "preparationCountsAsDose": true,
+      "rollingWindowSeconds": 60,
+      "maximumDosesPerRollingWindow": 2,
+      "sameTurnBattleUsesOnlyOwnActionCounter": true
+    },
+    "cooldownPersistence": "Trong cùng trận lượt: chờ đủ 5 hành động của bản thân từ liều trước; không bắt chờ thêm 30 giây thật. Khi sang trận khác hoặc ngoài trận: chờ đủ 30 giây máy chủ từ lần dùng trước. Trận thời gian thực dùng 30 giây. Đan đã chuẩn bị được chuyển vào trận là cùng một liều, không kiểm hồi chung lần hai. Chạy trốn rồi mở trận mới không né được mốc 30 giây; checkpoint giữ chỉ số hành động và mốc thời gian. Ngoài ra mọi cửa sổ trượt 60 giây chỉ nhận tối đa 2 liều mới; tính thời điểm uống, kể cả liều chuẩn bị.",
+    "quality": "Mọi lượng tốt có qualityScaled dùng min(cap, base * potionPotencyMultipliers[quality-1]) * 0.5 ** max(0, player.realm - pill.tier). Không nhân thời lượng, số lần, phần trăm HP phải trả hoặc tác dụng phụ. Giải trạng thái nhị phân không giảm theo tier.",
+    "recovery": "HP/MP tối đa và healPower chụp lúc hiệu ứng thực sự bắt đầu; đan chuẩn bị chụp ở đầu trận. Mỗi nhịp chỉ hồi phần còn thiếu, dừng khi chết. Khiên dùng HP đã chụp, không nhận healPower. Áp tăng hồi rồi mới áp trần hồi thực; áp tăng khiên rồi mới trần 25% HP từ các nguồn mới. Nhận đan KIEP cũ không bị ép vào trần khiên mới.",
+    "periodic": "Nhịp đầu ở đầu hành động kế tiếp; thuốc chuẩn bị nhịp đầu ở đầu hành động đầu trận. Ba nhịp là đúng ba, không bù hàng trăm nhịp sau offline. Hồi định kỳ/MP không tạo Dư Dược hoặc cặp Hồi Âm.",
+    "negativeEffects": "Mọi tác dụng phụ là medicine_drawback, không bị GIAI_DOC/thuốc giải khống chế xóa. Khi chuẩn bị ngoài trận, phần lợi và phần hại bắt đầu cùng nhau khi vào trận; bỏ phần lợi/đổi nhánh không làm biến mất phần hại đã bắt đầu. Tác dụng phụ đã bắt đầu dùng hạn gốc, quy đổi thời gian còn lại khi ra khỏi trận; không hồi lại vật phẩm hoặc phí HP.",
+    "profession": "Định Hỏa chỉ ngoài trận; một trạng thái ba mẻ/1 giờ. Chụp và tiêu một lượt hỗ trợ khi mẻ được chấp nhận, kể cả mẻ thất bại. Kết hợp trợ lực luyện đan hiện có trong trần +12 điểm phần trăm của nhóm trợ lực/thuốc; tổng xác suất không quá 95%. Phí thêm 25% chỉ trên phí lò gốc của ba mẻ, không đánh lên nguyên liệu hoặc nhân dây chuyền. Không tính hạn liều combat.",
+    "nativePills": "Đan gốc giữ công thức/phẩm/cách dùng. Chỉ 24 PILL-DL chịu hạn liều mới. Khi một combat_tonic mới còn hiệu lực, không cho dùng CHIEN_DAU cũ và ngược lại; thông báo xung đột trước khi tiêu vật phẩm. Kháng thời gian từ thuốc mới và KHANG_HIEU_UNG cũ lấy nguồn mạnh nhất, không nhân thêm một lớp; dòng phụ kháng thời gian của trang bị là nhóm riêng. Hồi phục cũ vẫn dùng được và chịu tác dụng phụ giảm nhận hồi nếu đang có.",
+    "noPermanentGrowth": "Không có đan mới cộng tu vi, xác suất đột phá, thọ nguyên hay CUNG_CO vĩnh viễn; dùng danh mục hiện có để tránh 8 bản trùng công dụng."
+  },
+  "combatContract": {
+    "time": "Lượt riêng của người chơi là đơn vị thời hạn; 1 hành động tương đương 6 giây ở chế độ thời gian thực. SPD không sinh thêm hành động từ bộ hoặc đan mới.",
+    "primary": "Một hành động do người chơi chọn: đánh thường, ngoại tu, thủ thế, hồi phục hoặc vật phẩm. Chỉ đòn chính được xây tầng nếu từng bộ cho phép; Ma kỹ không tạo tầng bộ mới.",
+    "d0": "D0 = F.damage(ATK chụp lúc ra đòn, DEF mục tiêu cùng thời điểm, 1, tổng xuyên hợp lệ, false, CRIT_DMG). Chỉ dùng các hệ số nguyên tố hiện có một lần khi đòn thực sự mang nguyên tố; không tự thêm hệ số khắc mới.",
+    "procOrigins": [
+      "equipment_proc",
+      "pill_proc"
+    ],
+    "procRestrictions": "Đòn thêm không bạo kích, không hút máu, không tăng tầng/cặp, không kích hoạt phản đòn hoặc đòn thêm khác. Xét mất HP/khiên thực để phân biệt trúng; không tính sát thương vượt HP còn lại cho hồi và tích lực.",
+    "triggerOrder": [
+      "Kiểm tra sống, quyền hành động, điều kiện nhánh và tài nguyên; chốt snapshot.",
+      "Áp phí HP/MP trước; phí HP không phải damage event. Quyền một lần tiêu ngay khi ra chiêu.",
+      "Tính đòn chính và né/kháng với RNG hiện có; không gieo thêm cho mục đích hiển thị CP.",
+      "Giải quyết đúng một nguồn liên kích của Huyễn Ảnh: hệ số bảo đảm lớn nhất hoặc lần gieo tự nhiên, không cả hai.",
+      "Xử lý hồi hút máu sau trần và các đòn proc hữu hạn; không dùng proc để tạo proc.",
+      "Cập nhật tầng/cặp/khiên và thời hạn ở mốc của chủ sở hữu; giảm bộ đếm đúng một lần."
+    ],
+    "persistence": "Chụp bộ và chỉ số cần thiết khi vào trận/bí cảnh, giữ trong checkpoint; cùng checkpoint tải lại không đổi RNG, số liều, cờ đã cứu nhịp hoặc hồi nội tại.",
+    "swaps": "Từ chối đổi trang bị/nhánh trong trận đối với luồng mới. Đổi trang bị hoặc nhánh khi đang chuẩn bị đan hủy phần lợi chờ trận; không hoàn vật phẩm, phí hoặc hồi chung. Ngoài trận đổi nhánh dừng cộng hưởng ngay; khi đổi đồ làm giảm HP/MP tối đa chỉ kẹp xuống mức mới, không hồi thêm.",
+    "cleanup": "Kết thúc trận xóa Văn Mạch, Kiếm Ngân, Dư Dược, cặp Hồi Âm, lực giữ, Ảnh Dư; cờ Tàng Nộ giữ đến đúng kết thúc trận. Không mang tầng giữa các trận, không làm mới bằng đổi mục tiêu; chỉ Kiếm Ngân xóa ngay khi đổi mục tiêu.",
+    "pvp": "Sinh Tử Đài hiện chỉ so CP: không dựng lượt giả để chạy proc bộ 4 hay đan chuẩn bị. Chỉ số phẳng và chỉ số tĩnh nào CP hiện có đã tính tiếp tục đi theo cùng công thức. Không cộng kỳ vọng sát thương mới vào CP trước khi có mô hình kiểm chứng."
+  },
+  "integrationGaps": [
+    {
+      "area": "Catalog và ảnh",
+      "current": "Chỉ biết những mã đang có.",
+      "required": "Đăng ký 56 mã đề xuất, metadata set/branch và ảnh tham chiếu phù hợp; tài liệu JSON không được import thẳng thành runtime."
+    },
+    {
+      "area": "Phẩm/chỉ số",
+      "current": "quality/sub và nhân 2 ** sub cho trang bị đã có.",
+      "required": "Ánh xạ weights thành design HP/ATK/DEF; thêm dòng phụ có điều kiện theo nhánh và cấp phẩm."
+    },
+    {
+      "area": "Bộ trang bị",
+      "current": "Hiệu ứng 2/4 món đang có cho hồ sơ NPC, chưa có hệ tương đương cho đồ người chơi.",
+      "required": "Thêm đếm role duy nhất, cửa sổ tier, kích hoạt 2/4 món và snapshot trạng thái người chơi."
+    },
+    {
+      "area": "Đan nhiều hiệu ứng",
+      "current": "PILL chỉ dispatch theo effect enum chung trong F.dan_effect.",
+      "required": "Dispatcher effectProfileId mới, nhóm đan, tác dụng phụ, liều dùng và các trần; giữ các mã đan cũ đi qua nhánh cũ."
+    },
+    {
+      "area": "Giá đan mới",
+      "current": "PILL cũ tăng giá theo 2 ** sub.",
+      "required": "Dùng bảng tinh thuần 1,00-1,50 và tỷ lệ thu hồi riêng 25% cho PILL-DL trước khi mở mua/bán/chế; tách giá trị mua và bán thay vì gọi hệ số bán cũ 40%."
+    },
+    {
+      "area": "Chế tác",
+      "current": "Rèn luôn thêm mã phẩm cơ sở; luyện thủ công so nguyên liệu với một đan phương.",
+      "required": "Báo giá/rèn đúng phẩm mục tiêu, nhận công thức thay thế, kiểm nguyên liệu và phí trước mutation; không mượn điểm canh lửa client để vượt giới hạn hiện hành."
+    },
+    {
+      "area": "Combat và lưu",
+      "current": "Có đánh chính, liên kích Thể và lưu checkpoint, chưa có những state mới.",
+      "required": "Hook theo nguồn sát thương, chặn đệ quy, lưu cờ/cooldown/đếm liều; snapshot Định Hỏa ở thời điểm nhận mẻ."
+    },
+    {
+      "area": "Đổi nhánh, giao diện",
+      "current": "Bốn ô EQ tự do, Cầm/Nho cùng Đạo Ấn; Ma là trạng thái.",
+      "required": "Giữ cấu trúc; tooltip nêu bộ đang thiếu món/phẩm/tier hoặc sai nhánh, lượng hồi thực và đánh đổi của đan. Không thêm trang UI trong bản thiết kế này."
+    }
+  ],
+  "qaCases": [
+    "Đủ 8 điều kiện nhánh đúng dữ liệu hiện có; Nho branch rỗng, không thêm nhánh Ma hoặc các alias Thể cũ.",
+    "32 trang bị, 24 đan mới, 4 mã đan cũ tham chiếu; mọi ID/tên/mã mới duy nhất.",
+    "Mỗi món có ngân sách trọng số 0,15, mỗi bộ 0,60; kiểm cả năm phẩm.",
+    "Mỗi bộ đúng 4 role khác nhau; mọi setId/affixId/stateId/source/branch/material/herb hợp lệ.",
+    "Bộ 4 yêu cầu cả bốn món từ Trung; bản sao cùng role không kích hoạt nhầm.",
+    "24 công thức chính và 24 phương án thay thế không trùng nhau hoặc trùng đan có sẵn.",
+    "Mỗi nguyên liệu được dùng ít nhất hai công thức tính cả phương án thay thế.",
+    "Giá bán NPC tối đa không đủ mua nguyên liệu rồi chế/bán lặp, kể cả giả định thành công và Tuyệt phẩm 100%.",
+    "Ảnh Dư + Lưu Ảnh + liên kích tự nhiên chỉ có một ảnh thân; đòn thêm không xây tầng.",
+    "Dư Dược không tự sinh từ hồi theo thời gian, hút máu hoặc khiên; không vượt 4%/hành động và 8%/nguồn.",
+    "Tàng Kình không tích từ phí HP, né hoặc khiên hấp thụ hết đòn; phản kích không tự phản lại.",
+    "Tàng Nộ không kích hoạt sau chết và không làm mới khi tải lại, thay mục tiêu hay tháo đồ.",
+    "Cuồng Bạo hút máu tổng vẫn không quá 2% HP tối đa/hành động kể cả tăng healPower.",
+    "Định Hỏa không tăng sản lượng, giữ trần 95%, tiêu lượt hỗ trợ cả khi thất bại, không tính lại mẻ đã xếp.",
+    "Mọi HP/MP phần trăm dựa snapshot hợp lệ, không hồi vượt mức, không hồi sinh sau offline.",
+    "Bộ đếm liều/cooldown và tác dụng phụ giữ qua tải lại/chạy trốn, đổi nhánh không hoàn vật phẩm.",
+    "Chơi thử sau tích hợp tại Luyện Khí/Trúc Cơ tương đương khi được dùng trước một bậc, và các tier 2/4/7/11 phù hợp hành trình.",
+    "So 4 món chuyên nhánh với 2 chuyên + 2 hiện có cùng ngân sách; mục tiêu cả hai có tình huống thắng.",
+    "Đo thắng/thua, số hành động, MP tiêu, HP mất, giá tiêu hao; chưa dùng CP tĩnh để tuyên bố cân bằng cơ chế mới."
+  ],
+  "delivery": {
+    "spec": "2026-12-06-dao-lo-trang-bi-dan-duoc-design.md",
+    "catalog": "2026-12-06-dao-lo-trang-bi-dan-duoc-design.json",
+    "qa": "2026-12-06-dao-lo-trang-bi-dan-duoc-qa.md",
+    "counts": {
+      "branches": 8,
+      "sets": 8,
+      "equipment": 32,
+      "newPills": 24,
+      "existingSharedPills": 4,
+      "newItems": 56
+    }
+  },
+  "precision": "Tỷ lệ lưu dạng 0-1; điểm phần trăm cộng trực tiếp vào xác suất. Giữ số thực nội bộ và chỉ làm tròn hiển thị. CRIT_DMG dùng số lần, không phải tỷ lệ tăng sát thương chung."
+}

@@ -1,0 +1,103 @@
+DANH SÁCH 100 SKILL TU TIÊN
+Thứ tự theo danh sách 10 nhóm skill đã lập trước đó. Lưu ý: đây là danh sách tên, chưa xác minh ánh xạ chính xác từng icon trong atlas.
+
+001. Ngự Kiếm Thuật
+002. Vạn Kiếm Quy Tông
+003. Kiếm Khí Tung Hoành
+004. Nhất Kiếm Trảm Tiên
+005. Phi Kiếm Thuật
+006. Kiếm Vũ Cửu Thiên
+007. Thiên Ngoại Phi Tiên
+008. Kiếm Ý Thông Thiên
+009. Tru Tiên Kiếm Trận
+010. Kiếm Tâm Thông Minh
+011. Hỏa Cầu Thuật
+012. Liệt Diễm Chưởng
+013. Tam Muội Chân Hỏa
+014. Phần Thiên Chi Viêm
+015. Hỏa Long Thuật
+016. Viêm Bạo Thuật
+017. Thiên Hỏa Phần Thân
+018. Phượng Hoàng Niết Bàn
+019. Cửu U Minh Hỏa
+020. Phần Thiên Diệt Địa
+021. Thủy Long Thuật
+022. Hàn Băng Chưởng
+023. Băng Phong Vạn Lý
+024. Huyền Băng Kiếm
+025. Băng Liên Hoa
+026. Hàn Sương Thuật
+027. Cực Hàn Chi Vực
+028. Băng Long Phá
+029. Vạn Lý Băng Phong
+030. Tuyết Vũ Cửu Thiên
+031. Lôi Điện Thuật
+032. Ngũ Lôi Chính Pháp
+033. Tử Tiêu Thần Lôi
+034. Thiên Lôi Oanh Đỉnh
+035. Lôi Long Phá
+036. Cửu Thiên Thần Lôi
+037. Lôi Đình Vạn Quân
+038. Tử Điện Kiếm Quyết
+039. Lôi Thần Hàng Thế
+040. Diệt Thế Thiên Lôi
+041. Ngự Phong Thuật
+042. Phong Nhận Trảm
+043. Cuồng Phong Quyển
+044. Phong Thần Bộ
+045. Phong Long Thuật
+046. Không Gian Na Di
+047. Thuấn Di Thuật
+048. Hư Không Trảm
+049. Không Gian Phong Tỏa
+050. Hư Giới Chi Môn
+051. Tụ Linh Trận
+052. Thất Tinh Kiếm Trận
+053. Bát Quái Trận
+054. Tru Tiên Trận
+055. Cửu Cung Đại Trận
+056. Âm Dương Phong Ấn
+057. Thiên La Địa Võng
+058. Vạn Kiếm Đại Trận
+059. Hộ Sơn Đại Trận
+060. Chu Thiên Tinh Đấu Trận
+061. Hồi Xuân Thuật
+062. Thanh Tâm Quyết
+063. Tụ Khí Thuật
+064. Linh Khí Quán Đỉnh
+065. Kim Cương Hộ Thể
+066. Hộ Thân Linh Thuẫn
+067. Sinh Sinh Bất Tức
+068. Cửu Chuyển Hoàn Hồn
+069. Tiên Linh Hộ Thể
+070. Vạn Mộc Hồi Xuân
+071. Thần Hồn Xuất Khiếu
+072. Nhiếp Hồn Thuật
+073. Diệt Hồn Châm
+074. Thiên Nhãn Thông
+075. Tinh Thần Xung Kích
+076. Huyễn Cảnh Thuật
+077. Mê Hồn Đại Pháp
+078. Nguyên Thần Phân Thân
+079. Thần Niệm Áp Chế
+080. Luân Hồi Chi Nhãn
+081. Thanh Long Xuất Hải
+082. Bạch Hổ Sát
+083. Chu Tước Phần Thiên
+084. Huyền Vũ Hộ Thể
+085. Kim Long Phá Thiên
+086. Vạn Thú Triệu Hoán
+087. Yêu Hồn Phụ Thể
+088. Cửu Vĩ Thiên Hồ
+089. Phượng Vũ Cửu Thiên
+090. Thượng Cổ Hung Thú
+091. Cửu U Ma Công
+092. Huyết Ảnh Độn
+093. Thôn Thiên Ma Công
+094. Huyết Sát Chưởng
+095. Ma Thần Hàng Thế
+096. U Minh Quỷ Trảo
+097. Thôn Phệ Thiên Địa
+098. Cấm Thuật Giải Phóng
+099. Thiên Ma Giải Thể
+100. Diệt Thế Ma Quang

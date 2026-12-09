@@ -1,1 +1,0 @@
-{"quests":47,"main":11,"stages":112,"terminalPaths":513,"scenes":268,"lines":1194,"choices":309,"callbacks":315}

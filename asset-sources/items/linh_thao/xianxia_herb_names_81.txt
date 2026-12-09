@@ -1,0 +1,102 @@
+DANH SÁCH 81 LINH THẢO – ATLAS 9×9
+Thứ tự: trái → phải, trên → dưới (tọa độ bắt đầu từ 1).
+Mỗi hàng tương ứng một bậc độ hiếm tăng dần.
+
+HÀNG 1 – PHÀM PHẨM
+01. R1C1 | Cỏ Thanh Diệp
+02. R1C2 | Lá Tụ Linh
+03. R1C3 | Rễ Địa Tinh
+04. R1C4 | Hoa Bạch Lộ
+05. R1C5 | Cỏ Ngưng Sương
+06. R1C6 | Diệp Mộc Linh
+07. R1C7 | Cỏ Hồi Xuân
+08. R1C8 | Dây Thanh Đằng
+09. R1C9 | Hoa Dã Linh
+
+HÀNG 2 – HẠ PHẨM
+10. R2C1 | Lam Tâm Thảo
+11. R2C2 | Kim Tuyến Hoa
+12. R2C3 | Ngân Diệp Thảo
+13. R2C4 | Tử Vi Thảo
+14. R2C5 | Băng Tinh Diệp
+15. R2C6 | Hồng Ngọc Hoa
+16. R2C7 | Viêm Diệp Thảo
+17. R2C8 | Phong Linh Cỏ
+18. R2C9 | Bạch Nguyệt Hoa
+
+HÀNG 3 – TRUNG PHẨM
+19. R3C1 | Xích Diễm Hoa
+20. R3C2 | Thủy Tâm Liên
+21. R3C3 | Kim Diệp Linh Chi
+22. R3C4 | Tử Huyễn Hoa
+23. R3C5 | Ngọc Liên Tâm
+24. R3C6 | Thanh Vân Thảo
+25. R3C7 | Băng Lam Liên
+26. R3C8 | Kim Quang Thảo
+27. R3C9 | Tử Hà Linh Hoa
+
+HÀNG 4 – THƯỢNG PHẨM
+28. R4C1 | U Minh Tử Diệp
+29. R4C2 | Hoàng Kim Linh Hoa
+30. R4C3 | Lam Tinh Ngọc Thảo
+31. R4C4 | Huyết Diễm Linh Hoa
+32. R4C5 | Bạch Ngọc Tiên Chi
+33. R4C6 | Tử Tinh Liên
+34. R4C7 | Hải Lam Linh Châu
+35. R4C8 | Kim Phượng Thảo
+36. R4C9 | Thiên Thanh Ngọc Diệp
+
+HÀNG 5 – CỰC PHẨM
+37. R5C1 | Tử Nguyệt Tiên Hoa
+38. R5C2 | Kim Liên Bảo Thảo
+39. R5C3 | Băng Phách Linh Hoa
+40. R5C4 | Xích Nhật Thần Diệp
+41. R5C5 | Thất Sắc Linh Chi
+42. R5C6 | Thiên Lam Tiên Thảo
+43. R5C7 | Huyền Kim Hoa
+44. R5C8 | Tinh Vân Linh Thảo
+45. R5C9 | U Hỏa Ngọc Liên
+
+HÀNG 6 – ĐỊA PHẨM
+46. R6C1 | Địa Mạch Kim Chi
+47. R6C2 | Tử Long Linh Hoa
+48. R6C3 | Thanh Mộc Thần Thảo
+49. R6C4 | Huyền Băng Ngọc Liên
+50. R6C5 | Hỏa Phượng Tiên Diệp
+51. R6C6 | Ngũ Hành Linh Hoa
+52. R6C7 | Thái Âm Tinh Thảo
+53. R6C8 | Địa Tâm Huyết Liên
+54. R6C9 | Vạn Niên Kim Diệp
+
+HÀNG 7 – THIÊN PHẨM
+55. R7C1 | Thiên Hà Ngọc Hoa
+56. R7C2 | Thái Dương Thần Thảo
+57. R7C3 | Thái Âm Tiên Liên
+58. R7C4 | Tinh Thần Linh Chi
+59. R7C5 | Cửu Thiên Huyền Hoa
+60. R7C6 | Hỗn Nguyên Linh Diệp
+61. R7C7 | Phượng Hoàng Niết Hoa
+62. R7C8 | Thiên Đạo Kim Liên
+63. R7C9 | Vạn Tượng Tiên Thảo
+
+HÀNG 8 – TIÊN PHẨM
+64. R8C1 | Cửu Chuyển Tiên Chi
+65. R8C2 | Hỗn Độn Tử Liên
+66. R8C3 | Thái Sơ Ngọc Thảo
+67. R8C4 | Vạn Cổ Thanh Hoa
+68. R8C5 | Tinh Giới Thần Diệp
+69. R8C6 | Bất Diệt Kim Liên
+70. R8C7 | Hư Không Tiên Hoa
+71. R8C8 | Đạo Nguyên Linh Thảo
+72. R8C9 | Vô Cực Thiên Diệp
+
+HÀNG 9 – THẦN PHẨM
+73. R9C1 | Hồng Mông Thần Hoa
+74. R9C2 | Hỗn Độn Thần Liên
+75. R9C3 | Vĩnh Hằng Đạo Thảo
+76. R9C4 | Thiên Mệnh Tiên Chi
+77. R9C5 | Thế Giới Thụ Tâm Diệp
+78. R9C6 | Thái Cổ Thần Dược
+79. R9C7 | Vạn Đạo Nguyên Hoa
+80. R9C8 | Cửu U Bất Tử Thảo
+81. R9C9 | Tạo Hóa Thần Liên

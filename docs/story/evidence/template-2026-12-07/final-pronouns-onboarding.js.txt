@@ -1,3 +1,0 @@
-# Rà soát xưng hô hiện đại — client/ui/onboarding.js
-- Sạch: không thấy đại từ hiện đại.
-

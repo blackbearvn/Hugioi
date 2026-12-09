@@ -1,7 +1,0 @@
-# Rà soát xưng hô hiện đại — client/ui/companion.js
-- CẦN SỬA: 0 | XEM LẠI: 1
-
-## XEM LẠI (đọc ngữ cảnh rồi quyết)
-- Dòng 2 `bạn` (ngoài ngoặc (dẫn/ghi chú/hệ thống)): /* Linh Hồ: bạn đồng hành mô phỏng giọng "B…
-    gợi ý: đạo hữu / huynh / ngươi / bằng hữu (nếu là danh từ thì giữ được); lời hệ thống gọi người chơi: dùng --allow bạn nếu đã khai báo
-

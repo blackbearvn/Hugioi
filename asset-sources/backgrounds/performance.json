@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-01",
+  "purpose": "Optimized derivatives of existing game artwork; no generated or replacement scenes. Original tracked video sources are at sourceRevision/sourcePath.",
+  "assets": [
+    {
+      "path": "media/assets/backgrounds/login.mp4",
+      "sourceRevision": "a243786c35314de97498ea41e0bcf70e1e1418c0",
+      "sourcePath": "media/assets/backgrounds/login.mp4",
+      "sourceSha256": "d877ae077b0041bfb367575db227abb6f5b84e3ea3a6966feb71189cd2244368",
+      "outputSha256": "ca88433b58c51af0960527ed8c1faccbba41a16f950b655e645ad3e400288c7c",
+      "sourceBytes": 8818339,
+      "outputBytes": 6638948,
+      "recipe": "ffmpeg -map 0:v:0 -an -vf fps=30 -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -movflags +faststart"
+    },
+    {
+      "path": "media/assets/backgrounds/main_menu.mp4",
+      "sourceRevision": "a243786c35314de97498ea41e0bcf70e1e1418c0",
+      "sourcePath": "media/assets/backgrounds/main_menu.mp4",
+      "sourceSha256": "546005e6fa17e971f17c872d829ced0d077f03ea577d4045f03ceee3aa3716b3",
+      "outputSha256": "a305c0436d5bff1fbe469ed5cc1ece6a144da45b61c4792817f8edefd5448d16",
+      "sourceBytes": 3091834,
+      "outputBytes": 2400607,
+      "recipe": "ffmpeg -map 0:v:0 -an -vf fps=30 -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -movflags +faststart"
+    },
+    {
+      "path": "media/assets/backgrounds/loading.mp4",
+      "sourcePath": "Người dùng cung cấp (24s, 736x414, h264+aac, 4192391 bytes)",
+      "sourceSha256": "d742817d1c6d72d48e4ba374021548de8c86547e1815edb0975e3cb2dbcdbff5",
+      "outputSha256": "f1368c143b55849a31383c869ec7cd12a46060bebfd8b4a1d20a2a9ddacab70f",
+      "sourceBytes": 4192391,
+      "outputBytes": 2304895,
+      "recipe": "ffmpeg -map 0:v:0 -an -vf fps=30 -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -movflags +faststart"
+    },
+    {
+      "path": "media/assets/backgrounds/logo_320.webp",
+      "sourcePath": "media/assets/backgrounds/logo.webp",
+      "sourceSha256": "7178bb8d83fe0d43a82f200768aae538f66e50cb33283bb640cdb2578fcbeddd",
+      "outputSha256": "d23767a0a9d30e0dcd3549a3be31dd99de8e7ead37fea50462131393ff1ea973",
+      "outputBytes": 42524,
+      "recipe": "ffmpeg scale=320:-1:flags=lanczos; WebP lossless"
+    },
+    {
+      "path": "media/assets/backgrounds/logo_640.webp",
+      "sourcePath": "media/assets/backgrounds/logo.webp",
+      "sourceSha256": "7178bb8d83fe0d43a82f200768aae538f66e50cb33283bb640cdb2578fcbeddd",
+      "outputSha256": "5843e59beba9959207042213b2555326b7203232eeba48677596ceef0eb8f92c",
+      "outputBytes": 146744,
+      "recipe": "ffmpeg scale=640:-1:flags=lanczos; WebP lossless"
+    },
+    {
+      "path": "media/assets/backgrounds/login_poster.webp",
+      "sourceRevision": "a243786c35314de97498ea41e0bcf70e1e1418c0",
+      "sourcePath": "media/assets/backgrounds/login.mp4",
+      "sourceSha256": "d877ae077b0041bfb367575db227abb6f5b84e3ea3a6966feb71189cd2244368",
+      "outputSha256": "30cd3b6d0ca9a01edd4d8c7fc2af02624a53e816a9ba3611ae2ef1639d450a04",
+      "outputBytes": 161144,
+      "recipe": "ffmpeg -ss 1 -frames:v 1 -c:v libwebp -quality 85"
+    }
+  ]
+}

@@ -550,17 +550,17 @@
   const dockPanel = (key, title, body, cls = '') => `<section class="battle-dock-panel ${cls}" id="battle-panel-${esc(key)}" data-battle-panel="${esc(key)}" hidden role="region" aria-labelledby="battle-heading-${esc(key)}" tabindex="-1">
     <header><h3 id="battle-heading-${esc(key)}">${esc(title)}</h3><button type="button" data-act="battleDockClose" aria-label="Đóng ${esc(title)}">×</button></header>${body}</section>`;
   function commandDock({ manuals = [], artifacts = [], items = [], act = 'battleAct', attr = 'action', extra = '' }) {
-    const launch = (key, title, art, cls, count = '') => `<button type="button" class="battle-dock-launch ${cls}" data-act="battleDock" data-panel="${esc(key)}" aria-expanded="false" aria-controls="battle-panel-${esc(key)}" aria-label="${esc(title)}${count ? ' · ' + count : ''}"><span class="battle-dock-art" aria-hidden="true">${art}</span><span>${esc(title)}</span></button>`;
+    const launch = (key, title, art, cls, count = '') => `<button type="button" class="battle-dock-launch ${cls}" data-act="battleDock" data-panel="${esc(key)}" aria-expanded="false" aria-controls="battle-panel-${esc(key)}" aria-label="${esc(title)}${count ? ' · ' + count : ''}" title="${esc(title)}"><span class="battle-dock-art" aria-hidden="true">${art}</span><span>${esc(title)}</span></button>`;
     const groups = [...new Set(manuals.map(r => r.code))];
     const books = groups.map(code => {
       const rows = manuals.filter(r => r.code === code), title = rows[0].manualName;
       const skills = rows.map(r => skillCard({ action: 'manual', key: skillHotkey(manuals.indexOf(r)), label: r.name, hint: r.hint, cost: r.cost, cd: r.cd, cdMax: r.max, disabled: r.off, tone: r.tone, act, attr, art: r.art, code: r.code, skillIndex: r.skillIndex, cls: 'battle-manual' })).join('');
       return launch('manual-' + code, title, UI.kit.img(code), 'manual', rows.length + ' chiêu')
-        + dockPanel('manual-' + code, title, '<p class="battle-panel-note">Chọn một chiêu để thi triển · mỗi lượt một hành động.</p><div class="battle-skills">' + skills + '</div>', 'manual-panel');
+        + dockPanel('manual-' + code, title, '<div class="battle-skills">' + skills + '</div>', 'manual-panel');
     }).join('');
     return `<div class="battle-command-dock" aria-label="Điều khiển giao chiến">
       <div class="battle-dock-slot artifacts">${launch('artifacts', 'Pháp bảo', artifacts[0]?.art || icon('artifact'), 'artifact', String(artifacts.length))}${dockPanel('artifacts', 'Pháp bảo', artifacts.length ? '<div class="battle-skills">' + artifactCards(artifacts, manuals.length + 1, { act, attr }) + '</div>' : '<p class="battle-panel-note">Chưa mang pháp bảo có chiêu kích hoạt.</p>', 'artifact-panel')}</div>
-      <div class="battle-dock-slot manuals battle-manuals">${books || launch('manual-empty', 'Công pháp', icon('manual'), 'manual') + dockPanel('manual-empty', 'Công pháp', '<p class="battle-panel-note">Chưa vận công pháp ngoại tu. Vào Nhân vật để xếp công pháp vào ô.</p>')}${extra ? launch('demon', 'Tâm ma', icon('demon'), 'manual') + dockPanel('demon', 'Thần thông Tâm ma', '<div class="battle-skills">' + extra + '</div>') : ''}</div>
+      <div class="battle-dock-center"><div class="battle-dock-slot manuals battle-manuals" role="group" aria-label="Công pháp">${books || launch('manual-empty', 'Công pháp', icon('manual'), 'manual') + dockPanel('manual-empty', 'Công pháp', '<p class="battle-panel-note">Chưa vận công pháp ngoại tu. Vào Nhân vật để xếp công pháp vào ô.</p>')}${extra ? launch('demon', 'Tâm ma', icon('demon'), 'manual') + dockPanel('demon', 'Thần thông Tâm ma', '<div class="battle-skills">' + extra + '</div>') : ''}</div><p class="battle-dock-caption" aria-hidden="true">Công pháp</p></div>
       <div class="battle-dock-slot items">${launch('items', 'Đan dược', items[0]?.art || icon('item'), 'pill', String(items.length))}${dockPanel('items', 'Đan dược', pillList(items, { act, attr }), 'pill-panel')}</div>
     </div>`;
   }

@@ -1,0 +1,29 @@
+LINH THÚ REAL-STYLE ATLAS 5×5
+Kích thước atlas: 640×640 px; mỗi ô: 128×128 px.
+Thứ tự tên: từ trái sang phải, từ trên xuống dưới.
+
+01. Cửu Vĩ Bạch Hồ
+02. Ngọc Thố Tiên
+03. Băng Lam Giao Long
+04. Bạch Hổ Tuyết Sơn
+05. Bất Tử Phượng Hoàng
+06. Huyền Vũ Thần Quy
+07. Thanh Mộc Thực Thiết Thú
+08. Nguyệt Quang Thần Lộc
+09. Xích Viêm Kỳ Lân
+10. Tử U Minh Lang
+11. Bạch Vũ Tiên Hạc
+12. Lam Lân Hải Long
+13. Cửu Vĩ Nguyệt Hồ
+14. Tử Tinh Ma Long
+15. Kim Sí Ưng Vương
+16. Sơn Nhạc Thạch Cự Nhân
+17. Liệt Diễm Sư Vương
+18. Băng Tuyết Linh Thú
+19. U Minh Ma Lang
+20. Hoàng Kim Thần Sư
+21. Thâm Hải Kình Linh
+22. Tử Điệp Huyễn Linh
+23. Thanh Hải Giao Long
+24. Cửu Vĩ Xích Hồ
+25. Băng Giáp Thiên Lang

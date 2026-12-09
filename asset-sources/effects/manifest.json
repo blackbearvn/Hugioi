@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "layout": [
+    4,
+    2
+  ],
+  "alpha_floor": 2,
+  "padding": 6,
+  "groups": {
+    "chien_dau/ke_dich": {
+      "source": "chien_dau/ke_dich.png",
+      "sha256": "df943636f51989f33efa77bbee234178c3ea6bb8e6cd123a131e36947b3ce0af",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "6cd42ef103bee7ebaf5fdd8ba4238e93e35cf4f8a037a911da6ca3f3a5af1c41"
+        },
+        {
+          "name": "2.png",
+          "sha256": "e620d0970de620f98cfc76f72ae14f94d8b1fce62efd26fd15e4e6b56fbad2db"
+        },
+        {
+          "name": "3.png",
+          "sha256": "f7366a6ef8a44056ea90fd18beeb343d3d52206649b33f5197f8d811701a7170"
+        },
+        {
+          "name": "4.png",
+          "sha256": "a59de81ddd022102e3f91e6d441afd352dc515239692baa6f3878f0e8a71b48e"
+        },
+        {
+          "name": "5.png",
+          "sha256": "196af6d3419d6fa4398b12c5fd3449e03c149dc4673a30e19752c21f844caa78"
+        },
+        {
+          "name": "6.png",
+          "sha256": "d24efa331a3e033182cb9f393f2872323435cf8ab8787fe4d94257e79e693677"
+        },
+        {
+          "name": "7.png",
+          "sha256": "5a9038f011975ae01aa564fd301993d1dca25a133a9e96752cf2f95d62f4736e"
+        },
+        {
+          "name": "8.png",
+          "sha256": "9394b8f3182d155a796fe640f690c73cc7816bc434a6805f360336f9d4506522"
+        }
+      ]
+    },
+    "chien_dau/nhan_vat": {
+      "source": "chien_dau/nhan_vat.png",
+      "sha256": "fefb3834c054162d13d9e2425980c15f1b57d5e42f4614ba91784972e3ad07b8",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "e871a1d7e5669928aa94971ca9c7b30b41d72f8e16679c8004294a1209d9a2bf"
+        },
+        {
+          "name": "2.png",
+          "sha256": "217e7378ca7264f38d149ca83c43c21acae3e5bac6a44d19d9d3c710b059fc24"
+        },
+        {
+          "name": "3.png",
+          "sha256": "1da9c6cd46b347d7c9fdadb9964d967e06edbc8ed237ffe8b445f578cf1eac24"
+        },
+        {
+          "name": "4.png",
+          "sha256": "b11463aeaf3922b29f220c6d9ce941b2d3f879d866460772e73bfaddc3bd0482"
+        },
+        {
+          "name": "5.png",
+          "sha256": "920f85494ca34b7fba9a56b61a7651d9f1b46104f333b18aa98ed937431e98d2"
+        },
+        {
+          "name": "6.png",
+          "sha256": "4368d2b97387048a82833fdb7360badcdb7f557608a66b391f50eef1aa84a2e7"
+        },
+        {
+          "name": "7.png",
+          "sha256": "eb40f3d62a333b5ef44bf8205a6ddb57ccbdd1d3e37b3a3356b558f7bd949998"
+        },
+        {
+          "name": "8.png",
+          "sha256": "0be77e4961fb35c46fbabe0137e57ff50c0205d10010ccab6604ab8fe728f246"
+        }
+      ]
+    },
+    "chien_dau/linh_khi": {
+      "source": "chien_dau/linh_khi.png",
+      "sha256": "242fa5416dd5228ec678199b2d895f7b622773d6e8ad33632db6f3ad7635e507",
+      "column_widths": [
+        132,
+        132,
+        132,
+        132
+      ],
+      "row_heights": [
+        150,
+        150
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "83418d78e8f724a90ab04149df3d27d590d2b91c70d0188667c9de87d65cf4f1"
+        },
+        {
+          "name": "2.png",
+          "sha256": "fd576890597086db57088338d1b8f58ec3d87afd026b34c801d998ca4d92fb1e"
+        },
+        {
+          "name": "3.png",
+          "sha256": "150db4dc55cd2fea343f29b009fc1deacd29df69c50b8630a44a71ed618a3b72"
+        },
+        {
+          "name": "4.png",
+          "sha256": "9cec770bfce6d945d831188535db96da5d1a358fbe34b5adb3d241df7d5e820f"
+        },
+        {
+          "name": "5.png",
+          "sha256": "e842280239878d0b0699566acfd1090f35b526223d66255894da4eb2b188a11f"
+        },
+        {
+          "name": "6.png",
+          "sha256": "0c6a8a48e4b840840e3854a5ea0a8a6029894b70f8d84f7918aaa4b4bf1456f3"
+        },
+        {
+          "name": "7.png",
+          "sha256": "18f87a7c5a9612148bc75c246390abe3fb4ab4891fcedee1bdd02340598a3b29"
+        },
+        {
+          "name": "8.png",
+          "sha256": "d321b20c0a87fe84eb91cefeaa5c4617ce75f24ba649cd4d7363023a793896df"
+        }
+      ]
+    },
+    "chien_dau/trung_don": {
+      "source": "chien_dau/trung_don.png",
+      "sha256": "76ee9a0cfbb749326479302f9fe7eef359f46a7629a590f16affd59c79e4f539",
+      "column_widths": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "row_heights": [
+        98,
+        98
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "f36ed6a1c2eb3730e55a3faf64366420508536c4f8f89e1a3b1886d743b0cded"
+        },
+        {
+          "name": "2.png",
+          "sha256": "41c0ba797dc99b2e8b767cb194938235ba8e43c515a78f8d940c170821a1e704"
+        },
+        {
+          "name": "3.png",
+          "sha256": "a732597a8f59b511adf5336f74eb1fcdc83351a048b802ebe7df879a0ca90c0f"
+        },
+        {
+          "name": "4.png",
+          "sha256": "dad373ad7aa4ce3d15228292a69212bb44cdf444b3f211a3bf35fe2c25a15ddd"
+        },
+        {
+          "name": "5.png",
+          "sha256": "4a134c91053b54c88982411705f49f15dbf32b5903de60d1b985956f39bb6c51"
+        },
+        {
+          "name": "6.png",
+          "sha256": "d8b7f15aace5993aa7e0d6a00babbc1a9b0bec7bd5bb51c140e80eeee9e58943"
+        },
+        {
+          "name": "7.png",
+          "sha256": "ff84b38092c84c01ee93edc54e7aa53d1b8112c1d81e557a0ab436f6a5288275"
+        },
+        {
+          "name": "8.png",
+          "sha256": "01818e55612ce263444f698ebcbfcabbb140c8e6403b187a4abee8224923ac3a"
+        }
+      ]
+    },
+    "chien_dau/hoi_phuc/mau_02": {
+      "source": "chien_dau/hoi_phuc/mau_02.png",
+      "sha256": "ef2e87479a3fef1cb284d6a7b5e2a624ceeb2e45f4ebd409d58d79d81642f4be",
+      "column_widths": [
+        110,
+        110,
+        110,
+        110
+      ],
+      "row_heights": [
+        103,
+        103
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "3a8a8400559c465b583b9507b239c4fa737b84dcc2cb97ddb8d6c4f94dc3241a"
+        },
+        {
+          "name": "2.png",
+          "sha256": "9d88ce958aa7cbbac408dba4c7ca5abe4ceab70d3eca74634675430cdb83f27d"
+        },
+        {
+          "name": "3.png",
+          "sha256": "1f4b3b5150e968b8e9ea744d9ad4eb74ad19635c3764bf4284318df6518af568"
+        },
+        {
+          "name": "4.png",
+          "sha256": "eff9b48ebd6473d2585c5cdf312319c8aeb407859b6053f2a633a7d5e6314e43"
+        },
+        {
+          "name": "5.png",
+          "sha256": "a06f1cc0a02213d52480850246b4f8dd5b60c78473dd4dba126f37caddb1a41d"
+        },
+        {
+          "name": "6.png",
+          "sha256": "84607ce8fa9e9bfa01495bd460474205fddb63ec2155a603516ab623ca3b6d02"
+        },
+        {
+          "name": "7.png",
+          "sha256": "cfdac62b4d7bd4832377652440954b9dae10f31a79272b89addd37c32846f10d"
+        },
+        {
+          "name": "8.png",
+          "sha256": "ecbbc103efbc2702a6bc1c87e73e6d010e77d72a00e8200ba7e8807a0f91d764"
+        }
+      ]
+    },
+    "dot_pha/ha_gioi": {
+      "source": "dot_pha/ha_gioi.png",
+      "sha256": "c98906daa3bc28518323e86232b9639572fb2d2250e092e231a30f0a7fde5264",
+      "column_widths": [
+        170,
+        170,
+        170,
+        170
+      ],
+      "row_heights": [
+        160,
+        160
+      ],
+      "clear_rects": [
+        [
+          0,
+          220,
+          13,
+          311
+        ],
+        [
+          240,
+          151,
+          280,
+          160
+        ],
+        [
+          405,
+          151,
+          476,
+          160
+        ],
+        [
+          570,
+          151,
+          656,
+          160
+        ]
+      ],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "ad1d27a5c2cb7c4d7a0a24ad6f63965c74134b3fb86550272c3c504dfd4ac49e"
+        },
+        {
+          "name": "2.png",
+          "sha256": "fb6dc6794e72cab55a2da07aeb3393239064edda07d07a2a55304d321e39fc05"
+        },
+        {
+          "name": "3.png",
+          "sha256": "a70d074a055dde0adababd3fef51255386cdf7cdbcd39951e832e8af472bf7c7"
+        },
+        {
+          "name": "4.png",
+          "sha256": "c7d8f4198b84a9417555bc94888818eb62048e59790eb0f824ab768299fcc7cf"
+        },
+        {
+          "name": "5.png",
+          "sha256": "17ec0e8119a773f7e8ab89b018c191bca1dab5cfed31d2cfac05b02e82beb1f7"
+        },
+        {
+          "name": "6.png",
+          "sha256": "93ebfd4801dd4b61e6644580840d641f3e86bd7d5434bf07f93f32937e56ee0d"
+        },
+        {
+          "name": "7.png",
+          "sha256": "6380fa74d4a2534d0a3bc1257d69cf8709d162fcabe19c7b129d1f1b8ae7fdd5"
+        },
+        {
+          "name": "8.png",
+          "sha256": "507406273c4c41d500179468677321478dd52c2f11df1120fbe21f941151d15d"
+        }
+      ]
+    },
+    "loi_kiep/ha_gioi": {
+      "source": "loi_kiep/ha_gioi.png",
+      "sha256": "66c72773c4b825c8c74b668f9032557819495cc546f41f909f0f3259c73b5413",
+      "column_widths": [
+        184,
+        184,
+        184,
+        184
+      ],
+      "row_heights": [
+        200,
+        200
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "1563a2bb3952cbed6182977e7cf37cea569b21f78dc472ce32c475384b8b5f3f"
+        },
+        {
+          "name": "2.png",
+          "sha256": "193bbb4e4d10f4d457f9bfc9d19e7402e6d317d65087c4259b5f415230d6816e"
+        },
+        {
+          "name": "3.png",
+          "sha256": "647580c5d4c52b968a4f624a01517e957d37d20448e35d21b5e4d3657cf7d432"
+        },
+        {
+          "name": "4.png",
+          "sha256": "3b12bc7c295337e272022b652eebfb5d8da1d3f026e8dd7f6fd3095a27027dca"
+        },
+        {
+          "name": "5.png",
+          "sha256": "abd734cfdbf476a7ba4b16e2216d122e128d32f793f6fed234ac8ac67f66944b"
+        },
+        {
+          "name": "6.png",
+          "sha256": "776e17a56cdb64a1d4f330423e01cfd39f3f49070339d8d75f159dfa960b8cc6"
+        },
+        {
+          "name": "7.png",
+          "sha256": "88d23a80cc92c8aed17fe34cc166fa57914dac8f839170d6571fa0aa3bccbf5d"
+        },
+        {
+          "name": "8.png",
+          "sha256": "3205596c448ec6e880a7f017f9a4701bbddf5861a840a381eae08fc214877380"
+        }
+      ]
+    },
+    "loi_kiep/hon_don": {
+      "source": "loi_kiep/hon_don.png",
+      "sha256": "0af4bc629a428985f504be298eb076ea2455820c0312124e96bb3c23216e2932",
+      "column_widths": [
+        280,
+        281,
+        281,
+        280
+      ],
+      "row_heights": [
+        233,
+        234
+      ],
+      "clear_rects": [
+        [
+          0,
+          0,
+          1122,
+          35
+        ]
+      ],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "b08bb10adb6632c97bb2d5411b2fe24b43e70bff2b61834d192a8997179f1668"
+        },
+        {
+          "name": "2.png",
+          "sha256": "5932eafa691e8f76a466ce7587d4fece203b355b922d255acd56104091511ff6"
+        },
+        {
+          "name": "3.png",
+          "sha256": "fe876d56eab8c1d28e803a5322ac25eb95553b76a28cc8c968963b47aaf377ab"
+        },
+        {
+          "name": "4.png",
+          "sha256": "84e8f7dbce9452b13290a78d4f25240dc68e0462693d57392fb39873e80a7478"
+        },
+        {
+          "name": "5.png",
+          "sha256": "9d0d4bc8370235458077f0f22b82c19d88be2089185fdede1f2a70b59be89d00"
+        },
+        {
+          "name": "6.png",
+          "sha256": "18020e4a9ae751122a4b6e5e43d25b6f65470cd6b88134abcca703374fbc3e74"
+        },
+        {
+          "name": "7.png",
+          "sha256": "5c1305cdb13cc8685ac01c678f8387cc5808ed3ae1b177e3a1a67416ca1fd8df"
+        },
+        {
+          "name": "8.png",
+          "sha256": "d6a4852385b44d9a175062e9fb2a40608b0fbae979657d4edf6ed677afe1990b"
+        }
+      ]
+    },
+    "loi_kiep/linh_gioi": {
+      "source": "loi_kiep/linh_gioi.png",
+      "sha256": "e5a35371894d6a9a039ac632652b006ade23daa7a2050669d15f70dbf2b896d7",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "c4acc65cd37e539283d8180d471ae59ae088d3b9ca5ddb48532261f1b43974a1"
+        },
+        {
+          "name": "2.png",
+          "sha256": "af3332cbd40312c5b782d28f85504c163df24581c0c6616df28e2d6f73b83f6e"
+        },
+        {
+          "name": "3.png",
+          "sha256": "59582a6b854930687d417855d2c03213ab59820c2c376b004a39e212da24805b"
+        },
+        {
+          "name": "4.png",
+          "sha256": "80793a505ddbaa37d3bd6366880c960df034c92d4c4ef7f82708e5de58a3ff18"
+        },
+        {
+          "name": "5.png",
+          "sha256": "d23a141292d558e25295d481b2ed934ba7e659dea4780ed3798681ce2912cff7"
+        },
+        {
+          "name": "6.png",
+          "sha256": "04e0e994b15cf8679d520f39b45772dfd4c01b8336d2892146c584743bffe490"
+        },
+        {
+          "name": "7.png",
+          "sha256": "5ac28fcf322b90e4d39c759b279ac78e321532879b612c6de07e34b20d631d97"
+        },
+        {
+          "name": "8.png",
+          "sha256": "aaa6af052b0bfe9d53dceca0bf1838de809d5bf80083828e6631c445d2c157e8"
+        }
+      ]
+    },
+    "loi_kiep/tien_gioi": {
+      "source": "loi_kiep/tien_gioi.png",
+      "sha256": "6900f47954ae346957e2a7ac8a751ba48fea6342fb64f882728411c4b6537af0",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "68c01c7ba6aea85a032cf8eea6bc5608544acb66e17461a6dd6a22632644474e"
+        },
+        {
+          "name": "2.png",
+          "sha256": "d9632bbf4a341344a12c28be85fced693ecb815324b5ad8d7308eed4eca74219"
+        },
+        {
+          "name": "3.png",
+          "sha256": "eca6b2c3f440556a8b2e30fcf51b2585d38a2bedd1f53d5cfab2b6f85c01a4a3"
+        },
+        {
+          "name": "4.png",
+          "sha256": "1349dbdf21f1302c1116a0e20794198595f29bc699770141f7c83cd310c5623a"
+        },
+        {
+          "name": "5.png",
+          "sha256": "f2c95f458ac8f83e8b5b9851933e5277dc342a921e21746fae140e1eb9eeb31c"
+        },
+        {
+          "name": "6.png",
+          "sha256": "ea3a1c8d087bdb681f64d3e758eabd1108d8db6bb386e48dd0d6abd6ecd8820d"
+        },
+        {
+          "name": "7.png",
+          "sha256": "2a98db73378c5fcaf66bbcaa1aa860c935868dbfcc4038426cc0bdb6ea5dfe7d"
+        },
+        {
+          "name": "8.png",
+          "sha256": "cca7a77da3388b0c8d872d58b5d8a7e25e294aadc5de93aab311781ee9a92529"
+        }
+      ]
+    },
+    "phi_thang/hon_don": {
+      "source": "phi_thang/hon_don.png",
+      "sha256": "fe5b1b227551be34b396d29a7426d04916c4388d4b6ebc68de81eacdc0b9c75c",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "bf34eb92161f570cbd798744b142d620c12024bef766f49064886f70f45a33f1"
+        },
+        {
+          "name": "2.png",
+          "sha256": "30d5e0ef23d0bab747ced9488ff06c4255ce237af45c600e313dd28a8a3ac57d"
+        },
+        {
+          "name": "3.png",
+          "sha256": "ed05b5673722b5928f83c512273b90c5e09f89fbcc82b6e90c78999e9ed99081"
+        },
+        {
+          "name": "4.png",
+          "sha256": "4f7241948d4b9d8eedfb9237675d9e5baf65020ac3276df9e088664380defdc4"
+        },
+        {
+          "name": "5.png",
+          "sha256": "59e17ae20917ecaa152d4b5ba8d3fb45ae881d8c6dfd34539830af06190cc66b"
+        },
+        {
+          "name": "6.png",
+          "sha256": "b40907b03459d30edf4d981dc4a11510e76932f11ca15014e0d6c40b593ed9cb"
+        },
+        {
+          "name": "7.png",
+          "sha256": "95428f2eae434a99f6fac7bd7cf5b70de4bb317d206797eccbd550fb3096f70b"
+        },
+        {
+          "name": "8.png",
+          "sha256": "ef8ffed66df11192ad0ef52ba6cddc4e6663bc84f7232ac65fdec447824dc4ed"
+        }
+      ]
+    },
+    "phi_thang/linh_gioi": {
+      "source": "phi_thang/linh_gioi.png",
+      "sha256": "a257b08ea7af6cfe0d0a799e018e98e7452134452c983a8620e3ad9de7c6b3c1",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "65e15532e0fb147b37662498e9c874efc1725550d735a05fbb1a3615f880a663"
+        },
+        {
+          "name": "2.png",
+          "sha256": "b85775c3949fd2326efe0f439869089f949a30d11afd6a6e8cfa432e1477e336"
+        },
+        {
+          "name": "3.png",
+          "sha256": "e5dc097367ee0c35279892ba9ae0bdf0cda4116d402a5abf4f53005734c4ee21"
+        },
+        {
+          "name": "4.png",
+          "sha256": "274d450ea6a465d311eaa5fe66e7605bbb8247b00a85f45df5dce668700c94d7"
+        },
+        {
+          "name": "5.png",
+          "sha256": "8d2c708ec6dea30a984f1aa542a35432c874b15f3cbaa2a6c1232da5390c243d"
+        },
+        {
+          "name": "6.png",
+          "sha256": "cdb4a317a02d6f63e55b4b83ec6bc333fe6601db9e388310d9788fa33c7c81c0"
+        },
+        {
+          "name": "7.png",
+          "sha256": "cbe13fd8ffb44f91a5be05263e5844fd7a341ecbf1c29d7231b0c107949a3d9d"
+        },
+        {
+          "name": "8.png",
+          "sha256": "ba459ca75544938746af424d9081295937dae4c487d44100976062f890fb76c9"
+        }
+      ]
+    },
+    "phi_thang/tien_gioi": {
+      "source": "phi_thang/tien_gioi.png",
+      "sha256": "1b31c7a1542fc1dbb696a626e40222024e72ee94576b00e1aa9d0ed08bcfb392",
+      "column_widths": [
+        444,
+        443,
+        443,
+        444
+      ],
+      "row_heights": [
+        444,
+        443
+      ],
+      "clear_rects": [],
+      "original_frames": [
+        {
+          "name": "1.png",
+          "sha256": "ac97fdb431a3fecd7a0c4e6b6728a0fa1ec9712dc2dd8cb6e583c2850af8600e"
+        },
+        {
+          "name": "2.png",
+          "sha256": "8c80872e1598ed9e9a5a04b13574eb2a9bb6c4b331c9a77bb637cb35c047afd0"
+        },
+        {
+          "name": "3.png",
+          "sha256": "22beb5f07cf618f2b1e83ac10d4be99ae603678d53c05a1468136b33c6bbd6db"
+        },
+        {
+          "name": "4.png",
+          "sha256": "d9b9f48281a6f7acb54236194279dab84b6d76da7987c73fd4d0ba21d2faffc8"
+        },
+        {
+          "name": "5.png",
+          "sha256": "c7ef0d9e17fac723bb158d35e25a94b357f678d7f648cfd08af225ced35562ac"
+        },
+        {
+          "name": "6.png",
+          "sha256": "fab452b99061d75550dd87218138bd43d6ec13393ee93566343ece788439e9cc"
+        },
+        {
+          "name": "7.png",
+          "sha256": "49aea3077b83e55f048475c522b65d619eeccb164bb8b8b0706c0e9e54e0a33c"
+        },
+        {
+          "name": "8.png",
+          "sha256": "2d4730c81064dfc93489399a6ca26d7461ef3291a9b7e893635c7a5a18e93e96"
+        }
+      ]
+    }
+  }
+}

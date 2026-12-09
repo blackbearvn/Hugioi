@@ -1,0 +1,81 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    472
+  ],
+  "height": {
+    "dung_chien": 460,
+    "thien_dinh": 420
+  },
+  "characters": {
+    "nam": {
+      "dung_chien": {
+        "source": "nam/dung_chien.webp",
+        "original_name": "Nam Tu Cổ Phong Xăm Huyền Bí.webp",
+        "sha256": "814da2ac52b2ffa1e371e890d5be9f8ade7fd1f21bc8423e73bdc488832b95e4",
+        "frames": 1,
+        "durations": [
+          0
+        ]
+      },
+      "thien_dinh": {
+        "source": "nam/thien_dinh.webp",
+        "original_name": "nhan_vat_ngoi_thien.webp",
+        "sha256": "c51f7c491d823141c6e36e5ac8f88a6911c05f899c3d564dcd523225ed896a9d",
+        "frames": 9,
+        "durations": [
+          350,
+          350,
+          350,
+          350,
+          350,
+          350,
+          350,
+          350,
+          350
+        ]
+      },
+      "portrait_box": [
+        608,
+        0,
+        918,
+        310
+      ]
+    },
+    "nu": {
+      "dung_chien": {
+        "source": "nu/dung_chien.webp",
+        "original_name": "Nữ Tiên Hiệp Tóc Đen Trang Sức Lam.webp",
+        "sha256": "796f1bd583618cc212df8a3fe8e6c4313d5d97104c0a54bf6d6d789f04e63292",
+        "frames": 1,
+        "durations": [
+          0
+        ]
+      },
+      "thien_dinh": {
+        "source": "nu/thien_dinh.webp",
+        "original_name": "nu_tien_ngoi_thien.webp",
+        "sha256": "d110dfffa4d3a9056de7782e30f5d912426bea7fe8651ddc50566667d8f9ab81",
+        "frames": 6,
+        "durations": [
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ]
+      },
+      "portrait_box": [
+        290,
+        0,
+        760,
+        470
+      ]
+    }
+  }
+}

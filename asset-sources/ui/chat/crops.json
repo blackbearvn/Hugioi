@@ -1,0 +1,34 @@
+{
+  "source": "frames-source.png",
+  "sourceType": "user-provided artwork",
+  "receivedAt": "2026-12-01",
+  "sourceDimensions": {
+    "width": 1536,
+    "height": 1024
+  },
+  "sourceSha256": "fc13949b343513094d3edaf8d832ee99d1115ab30cd517d13bb8dff9734160fc",
+  "assets": [
+    {
+      "path": "media/assets/ui/chat/panel_navy.webp",
+      "crop": {
+        "x": 515,
+        "y": 860,
+        "width": 472,
+        "height": 104
+      },
+      "sha256": "98a9ae7aebf04ecc2041789e44925c27316b46096fed24d47599cb97d1dcb87d",
+      "encoding": "WebP lossless"
+    },
+    {
+      "path": "media/assets/ui/chat/message_paper.webp",
+      "crop": {
+        "x": 31,
+        "y": 857,
+        "width": 452,
+        "height": 108
+      },
+      "sha256": "ac5a77bfd59cd2b8f7c0a4b2751005c50609152412274651de02776e6af0f9f2",
+      "encoding": "WebP lossless"
+    }
+  ]
+}
