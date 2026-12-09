@@ -7,8 +7,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "vite build --mode readable",
-    "build:min": "vite build && node tools/check-css-bundle.cjs",
+    "build": "vite build && node tools/check-css-bundle.cjs",
+    "build:min": "npm run build",
     "check": "node tools/check-data.mjs --strict && node --test tests/sources.test.cjs tests/assets.test.cjs && npm run typecheck",
     "test": "node --test tests/*.test.cjs",
     "test:postgres": "node tools/run-postgres-tests.cjs",
@@ -23,7 +23,8 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.4",
-    "pg": "8.23.1"
+    "pg": "8.23.1",
+    "postcss": "8.5.33"
   },
   "dependencies": {
     "esbuild": "0.28.2",

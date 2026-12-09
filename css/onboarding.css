@@ -51,9 +51,8 @@ body.intro-open{overflow:hidden}
 #storyIntro.reduced .intro-quote-source{transition:none}
 @media(prefers-reduced-motion:reduce){#storyIntro[data-presentation="quote"] .w{transition:none;transform:none}.intro-quote-source{transition:none}}
 #tutorialLayer{position:fixed;inset:0;z-index:4200;overflow:hidden}
-#tutorialSpot{position:fixed;border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 200vmax #0c0806b8,0 0 24px #e6c16499;pointer-events:none;animation:tutorialPulse 1.8s ease-in-out infinite;transition:top .2s,left .2s,width .2s,height .2s}
-#tutorialCard{position:fixed;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:1px solid #9c8348;border-radius:16px;background:linear-gradient(150deg,#212733,#111319);box-shadow:0 16px 60px #000b}
-#tutorialCard h2{font-size:25px;margin:10px 0;color:#f3e3b6}#tutorialCard p{font-size:14px;line-height:1.75;color:#e6dbc7}
+#tutorialSpot{position:fixed;border:2px solid var(--gold);box-shadow:0 0 0 200vmax #0c0806b8,0 0 24px #e6c16499;pointer-events:none;animation:tutorialPulse 1.8s ease-in-out infinite;transition:top .2s,left .2s,width .2s,height .2s}
+#tutorialCard{position:fixed;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px}#tutorialCard p{font-size:14px;line-height:1.75}
 #tutorialCount{font-size:11px}
 @keyframes tutorialPulse{50%{border-color:#fff1bf;box-shadow:0 0 0 200vmax #0c0806b8,0 0 36px #e6c164cc}}
 @media(max-width:600px){#storyIntro{--intro-edge:22px}.intro-caption{font-size:22px;line-height:1.65}.intro-hint{bottom:calc(20px + env(safe-area-inset-bottom,0px))}#tutorialCard{padding:16px}#tutorialCard h2{font-size:22px}}

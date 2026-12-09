@@ -60,7 +60,6 @@
 .qd-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d2c,#c9a24e,#efd88f)}
 .qd-empty{padding:12px;text-align:center;font-size:12.5px;color:var(--sc-dim,#a5a99f)}
 
-
 /* Màn thấp (cao ≤ 560px): ấn đạo thân gọn; menu vẫn ở góc trên phải nhưng nhỏ hơn; bảng nhiệm vụ nằm dưới ấn đạo thân */
 @media(max-height:560px){
   #game[data-layout="wide"] #stage .stage-hud{left:272px;right:276px}
@@ -79,7 +78,7 @@
   .qd-row{padding:5px 8px}
   .qd-text b{font-size:12.5px}
   .qd-text small{font-size:11px}
-  #game[data-layout="wide"] #status{width:250px;margin:8px 0 0 12px;gap:5px}
+  #game[data-layout="wide"] #status{margin:8px 0 0 12px;gap:5px}
   #game[data-layout="wide"] #status::before{inset:-12px -60px -24px -18px}
   #game[data-layout="wide"] .status-head{gap:9px}
   #game[data-layout="wide"] .status-avatar{width:38px;height:42px}

@@ -12,5 +12,4 @@
 .stat-tiles>div,.lt-facts>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid rgba(154,136,97,.55);background:rgba(15,23,39,.72);border-radius:4px;border-bottom-width:1px}
 .stat-tiles small,.lt-facts dt{font-size:12px;color:#a5a99f;margin:0}
 .stat-tiles b,.lt-facts dd{margin:0;font-size:16px;font-weight:700;color:#f4e8c8;text-align:left}
-@media(max-width:560px){.stat-tiles,.lt-facts{grid-template-columns:1fr}}
-.lt-facts{border-top:0}.lt-facts>div{justify-content:flex-start}
+@media(max-width:560px){.stat-tiles,.lt-facts{grid-template-columns:1fr}}.lt-facts>div{justify-content:flex-start}
