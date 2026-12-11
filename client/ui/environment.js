@@ -13,11 +13,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const season = seasons.includes(s.settings.season) ? s.settings.season : seasons[Math.floor(tick / 900) % 4];
     const phase = Math.floor(tick / 450) % 2 ? 'night' : 'day';
     const world = A.worldOf(s.zone);
-    // Chỉ khi đang chiến đấu mới chuyển sang nền bí cảnh.
-    // Ảnh WebP được ưu tiên; PNG có sẵn là phương án dự phòng an toàn.
+    // Khi đang chiến đấu chuyển sang chiến trường; giữ nền cũ làm dự phòng.
     const isCombat = root.document?.getElementById('game')?.dataset?.stage === 'combat';
     const src = isCombat ? (combatWebpMissing ? A.BG.combatFallback : A.BG.combat)
-      : A.zoneBg(s.zone, season, phase);
+      : !s.retreat?.active ? A.BG.homeScreen : A.zoneBg(s.zone, season, phase);
     return { season, phase, world, src };
   }
 
@@ -62,7 +61,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       requested = '';
       if (next.src === A.BG.combat && !combatWebpMissing) {
         combatWebpMissing = true;
-        update(s); // Nếu WebP lỗi tải, fallback sang ảnh PNG có sẵn.
+        update(s);
       }
     };
     image.src = next.src;

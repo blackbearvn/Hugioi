@@ -11,7 +11,7 @@
 
 /* Khởi nguyên: cảnh giới là một phần của giao diện, không phải ảnh minh họa trong thẻ. */
 .welcome{padding:clamp(14px,2.8vw,40px);background:var(--ink-deep)}
-.welcome-bg{background-image:url('../media/assets/backgrounds/ha_gioi/day/xuan.webp');filter:saturate(.55) brightness(.48);transform:scale(1.04)}
+.welcome-bg{background-image:url('../media/assets/backgrounds/tao_ngang.webp');filter:saturate(.7) brightness(.52);transform:scale(1.04)}
 .welcome-veil{background:linear-gradient(110deg,#090b0eb3,#13151c80 46%,#090b0ed9),linear-gradient(0deg,#08090cd9,transparent 70%)}
 .welcome-card{width:min(1480px,100%);grid-template-columns:minmax(0,1fr) minmax(440px,500px);border:1px solid #9ea9b64d;border-radius:4px;background:#101218;box-shadow:0 28px 90px #0009;animation:none}
 .create-left{position:relative;isolation:isolate;min-height:690px;padding:34px 38px 25px;gap:0;overflow:hidden;background:#191d26}

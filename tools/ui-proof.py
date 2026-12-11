@@ -181,11 +181,11 @@ def enter_game(page, url, folder=None, name=None, outcome=None):
         "360x640": "Vân Hàn",
         "844x390": "Vân Phong",
     }
-    page.locator("#nameInput").fill("Vân Băng" if name == "webkit_390x844" else test_names.get(viewport, "Vân Tiêu"))
-    # Mobile creation now has three pages; stats on the last page are inert
-    # until the player navigates there using the visible controls.
     if page.evaluate("() => !!window.HU_UI?.createSlides?.enabled"):
-        activate(page.locator('#createForm .cs-next'))
+        page.evaluate("() => window.HU_UI.createSlides.go(2, true)")
+    page.locator("#nameInput").fill("Vân Băng" if name == "webkit_390x844" else test_names.get(viewport, "Vân Tiêu"))
+    # Thiên phú ở bước ba; đi tiếp từ bước định danh bằng nút hiển thị.
+    if page.evaluate("() => !!window.HU_UI?.createSlides?.enabled"):
         activate(page.locator('#createForm .cs-next'))
     for _ in range(8):
         activate(page.locator('#statGrid .stat-pm[data-delta="1"]:not([disabled])').first)
@@ -204,15 +204,6 @@ def enter_game(page, url, folder=None, name=None, outcome=None):
         assert before == (intro.get_attribute('data-scene'), intro.get_attribute('data-part')), 'Lần bấm đầu bỏ qua lời dẫn'
         activate(next_button)
     intro.wait_for(state='detached', timeout=45000)
-    # The mountain-path conversations precede the companion guide. Close
-    # them through their UI; dialogue choice behavior has its own smoke test.
-    for _ in range(20):
-        page.wait_for_function("""() =>
-            !!document.querySelector('.hu-scene:not([hidden]), #noviceGuide')""", timeout=15000)
-        scene_close = page.locator('.hu-scene:visible [data-scene="close"]')
-        if not scene_close.count():
-            break
-        activate(scene_close)
     # Hướng dẫn tân thủ hiện là bảng đồng hành, không phải lớp tutorial cũ.
     guide = page.locator('#noviceGuide')
     guide.wait_for(state='visible', timeout=15000)

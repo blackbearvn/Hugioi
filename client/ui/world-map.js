@@ -12,23 +12,17 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   }
   const D=root.HU_WORLD_ATLAS, C=root.HU_ATLAS_CAMERA;
   const {esc}=UI.kit;
-  const LAYERS={1:['Đại châu','Ranh giới các châu'],2:['Thế lực','Tông môn · gia tộc · bí cảnh'],3:['Địa điểm','Sơn môn · thành thị · sơn thủy · bí cảnh']};
-  const KINDS={province:'Đại châu',sect:'Tông môn',clan:'Gia tộc',city:'Thành đô',dungeon:'Bí cảnh',gate:'Sơn môn',hall:'Điện đường',
-    library:'Thư các',market:'Phường thị',forest:'Khu rừng',desert:'Sa mạc',river:'Sông',lake:'Hồ',field:'Linh điền',mine:'Mỏ quặng',ruins:'Di tích',peak:'Sơn phong',town:'Thôn trấn'};
-  const ROUTES=Object.freeze({'quest:board':'Xem việc tại đây','combat':'Mở lịch luyện','world:dungeons':'Thám hiểm bí cảnh','world:shop':'Mở Tàng Bảo Các','world:auction':'Vào khu đấu giá',
-    'sect:hub':'Vào sơn môn','sect:missions':'Mở ủy thác tông môn','sect:library':'Mở Tàng Kinh Các','sect:shop':'Mở kho tông môn',
-    'sect:work':'Mở công trình','sect:factions':'Xem thế lực','craft:dan':'Mở Luyện đan','craft:khi':'Mở Luyện khí','craft:dien':'Mở Linh điền của bạn','character:roots':'Xem căn cơ'});
+  const LAYERS={1:['Đại châu','Ranh giới các châu'],2:['Tàng Bảo Các','Điểm giao dịch từng châu'],3:['Tàng Bảo Các','Điểm giao dịch từng châu']};
+  const KINDS={province:'Đại châu',market:'Tàng Bảo Các'};
+  const ROUTES=Object.freeze({'combat':'Mở lịch luyện','world:shop':'Mở Tàng Bảo Các','world:auction':'Vào khu đấu giá'});
   const PROVINCE_TONES=['cyan','mint','gold','violet','pink'];
-  const KIND_TONES={sect:'cyan',clan:'pink',city:'gold',dungeon:'violet',gate:'coral',hall:'cyan',library:'violet',market:'gold',
-    forest:'mint',desert:'coral',river:'blue',lake:'cyan',field:'mint',mine:'blue',ruins:'pink',peak:'blue',town:'gold'};
-  const ROUTE_ICONS={'sect:shop':'treasure','craft:dan':'alchemy','craft:khi':'forge','character:roots':'spirit_stone'};
-  const SNOW_PEAKS=new Set(['peak-van-kiem','peak-bach-tuyet','peak-van-uyen','peak-kinh-thien','peak-thien-tru','peak-van-tuong','peak-thai-at','peak-tinh-la']);
+  const KIND_TONES={market:'gold'};
   const state={player:'',current:-1,world:'',selected:'',panel:'',panelTrigger:'atlasPlaces',camera:{x:600,y:400,zoom:1},filter:'all',query:'',pending:null};
   const zoneById=new Map(H.ZONES.map(z=>[z.id,z])),dom=new WeakMap();
   let observer=null;
   const kind=p=>KINDS[p.kind]||'Địa danh';
   const tone=p=>p.kind==='province'?PROVINCE_TONES[p.zone%PROVINCE_TONES.length]:KIND_TONES[p.kind]||'cyan';
-  const icon=p=>'<img class="atlas-landmark" src="media/assets/maps/icons/'+(ROUTE_ICONS[p.route]||(SNOW_PEAKS.has(p.id)?'snow_peak':Object.hasOwn(KINDS,p.kind)?p.kind:'hall'))+'.webp" width="64" height="64" alt="" aria-hidden="true" draggable="false" decoding="async" />';
+  const icon=p=>'<img class="atlas-landmark" src="media/assets/maps/icons/'+(Object.hasOwn(KINDS,p.kind)?p.kind:'hall')+'.webp" width="64" height="64" alt="" aria-hidden="true" draggable="false" decoding="async" />';
   const province=p=>D.provinceOf(p.id);
   const zone=p=>zoneById.get(p.zone);
   const realm=p=>p.realm??zone(p).realm;
@@ -36,10 +30,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   const currentProvince=()=>D.get('province-'+UI.s().zone)||D.provinces[0];
   const selected=()=>{const p=D.get(state.selected);return p?.world===state.world?p:currentProvince();};
   const layer=()=>C.level(state.camera.zoom);
-  const dungeonEntries=()=>D.entries(state.world,2).filter(p=>p.kind==='dungeon');
   const status=p=>p.level===1&&p.zone===UI.s().zone?'Địa vực hiện tại':locked(p)?'Địa vực chưa mở':kind(p);
   const owner=()=>[UI.session?.accountId||'',UI.session?.playerId||''].join(':');
-  const context=()=>[owner(),UI.s().zone,UI.s().realm,UI.s().sect?.joined,UI.s().sect?.id].concat(UI.s().chain?[UI.s().stage,JSON.stringify(UI.s().chain)]:[]).join('|');
+  const context=()=>[owner(),UI.s().zone,UI.s().realm,UI.s().sect?.joined,UI.s().sect?.id].join('|');
   const blocked=()=>UI.s().death?'Đạo thân đã tọa hóa.':UI.s().exploration?.active?'Chuyến lịch luyện chưa kết thúc. Trở về trước khi đổi địa điểm.':root.HU_COMMANDS?.activityConflict(UI.s(),'travel')||'';
   const signature=()=>context()+'|'+blocked();
   const remember=host=>{host.dataset.atlasContext=context();host.dataset.atlasSignature=signature();};
@@ -51,11 +44,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     }
   }
   function actionFor(p){
-    if(p.route==='quest:board')return UI.questBoard?{route:p.route,label:'Việc tại đây'+(UI.questBoard.count(p.questLoc)?' ('+UI.questBoard.count(p.questLoc)+')':'')}:null;
     if(!p.route||!Object.hasOwn(ROUTES,p.route)||realm(p)>UI.s().realm)return null;
-    if(['world:shop','world:auction','world:dungeons'].includes(p.route)&&p.zone!==UI.s().zone)return null;
-    if(p.sectId&&(!UI.s().sect?.joined||UI.s().sect.id!==p.sectId))
-      return p.kind==='sect'&&!UI.s().sect?.joined?{route:'sect:missions',label:'Tìm hiểu nhập môn'}:null;
+    if(p.route==='world:shop'&&p.zone!==UI.s().zone)return null;
     if(UI.release?.allowed&&!UI.release.allowed(p.route))return null;
     return {route:p.route,label:ROUTES[p.route]};
   }
@@ -67,12 +57,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       '<p class="atlas-detail-status'+(closed?' is-locked':'')+'">'+esc(status(p))+'</p><p class="atlas-description">'+esc(p.description)+'</p>'+
       '<dl><div><dt>Thuộc châu</dt><dd>'+esc(pr.name)+'</dd></div>'+
       (parent?.level===2?'<div><dt>Địa phận</dt><dd>'+esc(parent.name)+'</dd></div>':'')+
-      (p.dungeonId?'<div><dt>Bí cảnh mở từ</dt><dd>'+esc(H.F.REALMS[realm(p)])+'</dd></div>':'')+
       '<div><dt>Điểm lịch luyện</dt><dd>'+esc(z.name)+'</dd></div><div><dt>Địa vực mở từ</dt><dd>'+esc(H.F.REALMS[z.realm])+'</dd></div></dl>'+
-(action?.route==='quest:board'?'<button type="button" id="atlasRoute" class="atlas-primary atlas-quest-cta" data-atlas-route="'+esc(p.id)+'">'+esc(action.label)+' <span aria-hidden="true">→</span></button>':'')+
       (canDrill?'<button type="button" id="atlasDrill" class="atlas-primary" data-atlas-drill="'+esc(p.id)+'">'+(p.level===1?'Xem thế lực':'Xem địa phận')+' <span aria-hidden="true">↗</span></button>':'')+
-(action&&action.route!=='quest:board'?'<button type="button" id="atlasRoute" class="atlas-shortcut" data-atlas-route="'+esc(p.id)+'">'+esc(action.label)+' <span aria-hidden="true">→</span></button>':'')+
-      (p.sectId&&!action&&(!s.sect?.joined||s.sect.id!==p.sectId)?'<p class="atlas-access-note">Khu nội môn thuộc '+esc(H.SECTS.find(x=>x.id===p.sectId)?.name||'tông môn này')+'.</p>':'')+
+(action?'<button type="button" id="atlasRoute" class="atlas-shortcut" data-atlas-route="'+esc(p.id)+'">'+esc(action.label)+' <span aria-hidden="true">→</span></button>':'')+
       '<div class="atlas-travel-block"><p class="atlas-detail-note">'+esc(travelNote)+'</p><button type="button" id="atlasTravel" class="atlas-travel" data-act="travel" data-index="'+z.id+'"'+(z.realm>s.realm||here||reason?' disabled':'')+'>'+
       esc(here?'Đang ở '+z.name:z.realm>s.realm?'Chưa đủ cảnh giới':'Đến '+z.name)+'</button></div>'+
       (!canDrill&&!action?'<p class="atlas-geographic-note">Địa danh trên địa đồ · lịch luyện theo địa vực '+esc(z.name)+'.</p>':'');
@@ -80,10 +67,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   /* Chạm địa điểm: vào thẳng màn của nó, không mở bảng thông tin. */
   function enter(p,action){
     (UI.safe||((fn)=>fn()))(()=>{
-      if(['world:shop','world:auction','world:dungeons'].includes(action.route))
-        UI.worldLocation=Object.freeze({id:p.id,name:p.name,world:p.world,zone:p.zone,route:action.route,dungeonId:p.dungeonId||'',player:owner()});
+      if(action.route==='world:shop')
+        UI.worldLocation=Object.freeze({id:p.id,name:p.name,world:p.world,zone:p.zone,route:action.route,player:owner()});
       else UI.worldLocation=null;
-      if(action.route==='quest:board'){UI.questBoard.open(p.questLoc);return;}
       UI.store?.catchUp?.();UI.go(action.route);
     });
   }
@@ -92,7 +78,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if(z.realm>s.realm)return 'Đạt '+H.F.REALMS[z.realm]+' để tới '+z.name+'.';
     if(realm(p)>s.realm)return 'Đạt '+H.F.REALMS[realm(p)]+' để vào '+p.name+'.';
     if(z.id!==s.zone)return 'Di chuyển tới '+z.name+' (Lịch luyện) để vào '+p.name+'.';
-    if(p.sectId&&(!s.sect?.joined||s.sect.id!==p.sectId))return 'Khu nội môn thuộc '+(H.SECTS.find(x=>x.id===p.sectId)?.name||'tông môn này')+'.';
     return '';
   }
   function breadcrumbs(){
@@ -102,21 +87,17 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       (parent?.level===2?'<span aria-hidden="true">/</span><button type="button" id="atlasParentCrumb" data-atlas-parent="'+esc(parent.id)+'">'+esc(parent.name)+'</button>':'')+
       '<span class="atlas-breadcrumb-scale">'+LAYERS[layer()][0]+'</span>';
   }
-  const FILTERS=[['all','Tất cả'],['quest','Có việc'],['here','Châu này'],['sect','Thế lực'],['place','Địa điểm'],['dungeon','Bí cảnh']];
+  const FILTERS=[['all','Tất cả'],['here','Châu này'],['place','Địa điểm']];
   const fold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').toLowerCase();
-  const hasQuest=p=>!!UI.questBoard&&(p.questLoc?UI.questBoard.count(p.questLoc)>0:false);
   function listEntries(){
     const here=province(selected()).zone,q=fold(state.query).trim();
     const items=[1,2,3].flatMap(n=>D.entries(state.world,n)).filter(p=>{
-      if(state.filter==='quest'&&!hasQuest(p))return false;
       if(state.filter==='here'&&p.zone!==here)return false;
-      if(state.filter==='sect'&&!['sect','clan'].includes(p.kind))return false;
-      if(state.filter==='dungeon'&&p.kind!=='dungeon')return false;
-      if(state.filter==='place'&&(p.level===1||['sect','clan','dungeon'].includes(p.kind)))return false;
+      if(state.filter==='place'&&p.level===1)return false;
       return !q||fold(p.name+' '+kind(p)).includes(q);
     });
-    // Việc đang chờ lên đầu, rồi châu đang đứng, rồi theo thứ tự châu.
-    return items.sort((a,b)=>hasQuest(b)-hasQuest(a)||(b.zone===here)-(a.zone===here)||a.zone-b.zone||a.level-b.level);
+    // Châu đang đứng lên đầu, rồi theo thứ tự châu.
+    return items.sort((a,b)=>(b.zone===here)-(a.zone===here)||a.zone-b.zone||a.level-b.level);
   }
   function listHTML(entries,p){
     if(!entries.length)return '<p class="atlas-empty">Không có địa danh phù hợp.</p>';
@@ -124,8 +105,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     for(const item of entries){
       const name=province(item).name;
       if(name!==group){group=name;out+='<h5 class="atlas-group">'+esc(name)+'</h5>';}
-      out+='<button type="button" id="atlas-list-'+esc(item.id)+'" class="atlas-place atlas-tone-'+tone(item)+(item.id===p.id?' is-selected':'')+(locked(item)?' is-locked':'')+(hasQuest(item)?' has-quest':'')+'" data-atlas-entry="'+esc(item.id)+'" data-atlas-center="true" aria-pressed="'+(item.id===p.id)+'">'+
-        '<span class="atlas-place-icon">'+icon(item)+'</span><span><b>'+esc(item.name)+'</b><small>'+esc(hasQuest(item)?'Có việc đang chờ · '+kind(item):status(item))+'</small></span><span class="atlas-place-mark" aria-hidden="true">'+(hasQuest(item)?'!':locked(item)?'◇':'↗')+'</span></button>';
+      out+='<button type="button" id="atlas-list-'+esc(item.id)+'" class="atlas-place atlas-tone-'+tone(item)+(item.id===p.id?' is-selected':'')+(locked(item)?' is-locked':'')+'" data-atlas-entry="'+esc(item.id)+'" data-atlas-center="true" aria-pressed="'+(item.id===p.id)+'">'+
+        '<span class="atlas-place-icon">'+icon(item)+'</span><span><b>'+esc(item.name)+'</b><small>'+esc(status(item))+'</small></span><span class="atlas-place-mark" aria-hidden="true">'+(locked(item)?'◇':'↗')+'</span></button>';
     }
     return out;
   }
@@ -143,21 +124,15 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     box.querySelector('.atlas-count').textContent=entries.length+' địa danh';
     for(const chip of box.querySelectorAll('[data-atlas-filter]')){const on=chip.dataset.atlasFilter===state.filter;chip.classList.toggle('is-on',on);chip.setAttribute('aria-pressed',String(on));}
   }
-  /* Dấu việc đang chờ: điểm nhiệm vụ có việc, hoặc châu chứa ít nhất một điểm như vậy. */
-  const questHere=p=>!!UI.questBoard&&(p.questLoc?UI.questBoard.count(p.questLoc)>0:p.level===1&&D.places.some(q=>q.zone===p.zone&&q.questLoc&&UI.questBoard.count(q.questLoc)>0));
   function marker(p){
     const here=p.level===1&&p.zone===UI.s().zone,chosen=p.id===state.selected;
-    return '<button type="button" id="atlas-node-'+esc(p.id)+'" class="atlas-node atlas-kind-'+p.kind+' atlas-tone-'+tone(p)+(here?' is-current':'')+(chosen?' is-selected':'')+(locked(p)?' is-locked':'')+(questHere(p)?' has-quest':'')+'" data-atlas-entry="'+esc(p.id)+'"'+
+    return '<button type="button" id="atlas-node-'+esc(p.id)+'" class="atlas-node atlas-kind-'+p.kind+' atlas-tone-'+tone(p)+(here?' is-current':'')+(chosen?' is-selected':'')+(locked(p)?' is-locked':'')+'" data-atlas-entry="'+esc(p.id)+'"'+
       ' style="left:'+p.x+'px;top:'+p.y+'px" aria-pressed="'+chosen+'"'+(here?' aria-current="location"':'')+' aria-label="'+esc(p.name+'. '+status(p))+'">'+
       '<span class="atlas-node-icon">'+icon(p)+'</span><b>'+esc(p.name)+'</b><small>'+esc(p.level===1?(here?'Địa vực hiện tại':H.F.REALMS[zone(p).realm]):kind(p))+'</small></button>';
   }
-  /* Nút nổi "Việc": số địa điểm đang có việc làm được; chạm để lọc nhanh danh mục theo việc. */
-  const questSpots=()=>D.places.filter(p=>p.world===state.world&&hasQuest(p)).length;
-  const questFab=()=>{const n=questSpots();return n?'<button type="button" id="atlasQuests" class="atlas-quests-fab" data-atlas-questfab aria-label="'+n+' địa điểm có việc đang chờ"><span aria-hidden="true">!</span><span>Việc ('+n+')</span></button>':'';};
   function content(){
     const level=layer(),here=currentProvince(),z=zone(here),name=A.WORLD_NAME[state.world],map=A.MAPS[state.world];
-    const markers=[1,2,3].map(n=>'<div class="atlas-marker-layer" data-atlas-layer="'+n+'"'+(n>level?' hidden':'')+'>'+D.entries(state.world,n).filter(p=>n!==2||p.kind!=='dungeon').map(marker).join('')+'</div>').join('')+
-      '<div class="atlas-marker-layer atlas-dungeon-layer"'+(level===1?' hidden':'')+'>'+dungeonEntries().map(marker).join('')+'</div>';
+    const markers=[1,2,3].map(n=>'<div class="atlas-marker-layer" data-atlas-layer="'+n+'"'+(n>level?' hidden':'')+'>'+D.entries(state.world,n).map(marker).join('')+'</div>').join('');
     return '<header class="atlas-heading"><button type="button" id="atlasBack" class="atlas-back" data-atlas-close aria-label="Đóng bản đồ, trở về tu luyện"><span aria-hidden="true">‹</span></button>'+
       '<div><span class="atlas-kicker">Sơn hà đồ</span><h2>'+esc(name)+'</h2></div></header>'+
       '<div class="atlas-controls"><button type="button" id="atlasHome" class="atlas-home" data-atlas-home aria-label="Định vị địa vực hiện tại: '+esc(z.name)+'"><span aria-hidden="true">⌖</span><span>'+esc(z.name)+'</span></button>'+
@@ -176,7 +151,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       '<nav class="atlas-breadcrumbs" aria-label="Phân cấp địa đồ">'+breadcrumbs()+'</nav><section class="atlas-detail" aria-labelledby="atlasDetailTitle"'+(state.panel!=='detail'?' hidden':'')+'>'+detail()+'</section>'+
       '<section class="atlas-directory" aria-label="Danh mục địa danh"'+(state.panel!=='directory'?' hidden':'')+'>'+directory()+'</section></aside></div><p class="atlas-live sr-only" role="status" aria-live="polite"></p>';
   }
-  /* Mở bản đồ tại một địa điểm (từ danh sách nhiệm vụ): chọn, phóng tối đa và mở chi tiết. */
+  /* Mở bản đồ tại một địa điểm: chọn, phóng tối đa và mở chi tiết. */
   function focus(id){
     const p=D.get(id);if(!p)return false;
     state.pending=id;return true;
@@ -196,7 +171,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function elements(host){
     let view=dom.get(host);
     if(!view){
-      view={raster:host.querySelector('.atlas-map-raster'),viewport:host.querySelector('.atlas-viewport'),stage:host.querySelector('.atlas-stage'),layers:host.querySelectorAll('[data-atlas-layer]'),dungeons:host.querySelector('.atlas-dungeon-layer'),
+      view={raster:host.querySelector('.atlas-map-raster'),viewport:host.querySelector('.atlas-viewport'),stage:host.querySelector('.atlas-stage'),layers:host.querySelectorAll('[data-atlas-layer]'),
         detail:host.querySelector('.atlas-detail'),directory:host.querySelector('.atlas-directory'),breadcrumbs:host.querySelector('.atlas-breadcrumbs'),
         zoomValue:host.querySelector('.atlas-zoom-value'),zoomOut:host.querySelector('[data-atlas-zoom="out"]'),zoomIn:host.querySelector('[data-atlas-zoom="in"]'),
         scaleLabel:host.querySelector('.atlas-scale-label'),pending:false};
@@ -247,7 +222,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if(view.level!==n){
       host.dataset.atlasLevel=String(n);view.level=n;
       for(const el of view.layers)el.hidden=Number(el.dataset.atlasLayer)>n;
-      view.dungeons.hidden=n===1;
       view.scaleLabel.textContent=LAYERS[n][0];
       if(previous!==n)updateInfo(host,false);
     }
@@ -318,10 +292,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       else if(control.hasAttribute('data-atlas-route')){
         const p=D.get(control.dataset.atlasRoute),action=p?.world===state.world?actionFor(p):null;
         if(action)(UI.safe||((fn)=>fn()))(()=>{
-          if(['world:shop','world:auction','world:dungeons'].includes(action.route))
-            UI.worldLocation=Object.freeze({id:p.id,name:p.name,world:p.world,zone:p.zone,route:action.route,dungeonId:p.dungeonId||'',player:owner()});
+          if(action.route==='world:shop')
+            UI.worldLocation=Object.freeze({id:p.id,name:p.name,world:p.world,zone:p.zone,route:action.route,player:owner()});
           else UI.worldLocation=null;
-          if(action.route==='quest:board'){UI.questBoard.open(p.questLoc);return;}
           UI.store?.catchUp?.();UI.go(action.route);
         });
       }else if(control.hasAttribute('data-atlas-zoom')){

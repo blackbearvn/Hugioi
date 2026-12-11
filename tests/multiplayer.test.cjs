@@ -49,7 +49,7 @@ test('song tu cập nhật cả hai revision, chỉ phát thưởng một lần 
   assert.equal((await a.state()).social.partner.sessions, 2);
 });
 
-test('ly duyên áp thời gian chờ cho hai người; không thể dùng lệnh NPC để lấy thưởng', async () => {
+test('ly duyên áp thời gian chờ cho hai người; lệnh mô phỏng cũ bị từ chối', async () => {
   const t = await fixture(), a = await t.create(), b = await t.create();
   await t.bond(a, b);
   await t.act(a, 'partner', 'break', b);
@@ -59,7 +59,7 @@ test('ly duyên áp thời gian chờ cho hai người; không thể dùng lện
     assert.equal(state.social.partnerRebindAt, t.clock.now + 86400000);
     const rec = await t.repo.get(p.id);
     for (const type of ['bindPartner', 'songTu', 'breakPartner', 'duel'])
-      await assert.rejects(t.service.command(p.owner, p.id, { protocolVersion: C.VERSION, requestId: crypto.randomUUID(), expectedRevision: rec.revision, type, payload: ['bindPartner', 'duel'].includes(type) ? { id: 'trieu-nguyet' } : {} }), /Hãy mở Đạo lữ.*Sinh Tử Đài/);
+      await assert.rejects(t.service.command(p.owner, p.id, { protocolVersion: C.VERSION, requestId: crypto.randomUUID(), expectedRevision: rec.revision, type, payload: ['bindPartner', 'duel'].includes(type) ? { id: 'trieu-nguyet' } : {} }), /không hợp lệ|INVALID/);
   }
 });
 
@@ -166,11 +166,10 @@ test('cộng đồng tông môn đọc thành viên thật và cập nhật khi 
 
 module.exports = { fixture };
 
-test('di trú V10 loại buff đạo lữ và danh vọng NPC, giữ bản lưu chính thức khi nạp lại', async () => {
+test('di trú V10 loại buff đạo lữ mô phỏng và reset danh vọng, giữ bản lưu chính thức khi nạp lại', async () => {
   const t = await fixture(), a = await t.create();
   const state = await a.state(); state.version = 10;
   state.social.partner = { id: 'trieu-nguyet', since: t.clock.now, songTuAt: 0, sessions: 99 };
-  state.social.friends['trieu-nguyet'] = { affinity: 100, metAt: t.clock.now };
   state.social.pvp = { rating: 4999, wins: 9999, losses: 0, streak: 9999, best: 4999, lastAt: 0 };
   const migrated = H.normalize(state, t.clock.now);
   assert.equal(migrated.social.partner, null);

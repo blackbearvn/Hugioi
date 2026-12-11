@@ -85,9 +85,6 @@ const ZONES=[
  ['Chân Tiên Điện',9],['Kim Tiên Hải',10],['Thái Ất Cung',11],['Đại La Thiên',12],['Hồng Mông Đạo Vực',13]
 ].map(([name,realm],i)=>({id:i,name,realm,tier:realm<5?0:realm<9?1:2,desc:F.REALMS[realm]+' · '+F.realm_map(realm)}));
 const ENEMY_NAMES=['Hắc Phong Yêu Vương','Thượng Giao','Hỏa Nhãn Kim Sư','U Minh Quỷ Vương','Thiên Yêu Hoàng','Hỗn Độn Thú','Cửu U Huyết Ma','Huyết Hải Tu La','Thiên Kiếp Hóa Thân','Cửu U Minh Long','Kim Sí Đại Bàng','Không Gian Thử','Vô Thượng Kiếm Ma','Hỗn Độn Ma Thần'];
-const QUESTS=[]; // Nhiệm vụ phụ đã gỡ để trùng tu lại.
-// Các mục tiêu dùng tiến độ do máy chủ ghi nhận, có thể hoàn thành trước khi nhận bước.
-const NOVICE_QUESTS=[]; // Tân thủ đã gỡ để trùng tu lại; noviceQuestInfo trả quest=null.
 /* Mở khóa tính năng theo cảnh giới (chỉ số r của F.REALMS). Nguồn duy nhất cho engine và giao diện. */
 const FEATURES={
  forge:{realm:2,label:'Rèn pháp bảo và vẽ phù'},
@@ -106,6 +103,6 @@ function enemyArt(zone,kind='thường'){const w=zone<5?'ha':zone<9?'linh':'tien
 if(zone>=13&&kind==='boss kiếp')return 'final_boss_4';if(kind==='boss kiếp')return E.FINALS[w];if(kind==='boss')return E.BOSSES[w][i%E.BOSSES[w].length];
 return kind==='tinh anh'?list[(i+1)%list.length]:list[i%list.length];}
 const enemyArtName=(zone,kind)=>ENEMY_ART_NAMES[enemyArt(zone,kind)]||ENEMY_NAMES[zone];
-const API={ITEMS,BY_ID,item,keyFor,pill,ZONES,ENEMY_NAMES,ENEMY_ART_NAMES,enemyArt,enemyArtName,QUESTS,NOVICE_QUESTS,DESIGN,FEATURES,BY_TIER,BY_EFFECT,BY_TAG,pills,ITEM_GROUPS,ITEM_CATEGORIES,itemClassification,selectItems,ITEM_SYSTEM2:SYS2,ITEM_SYSTEM2_RULES:ITEM_RULES,COMBAT_ATTRIBUTES};
+const API={ITEMS,BY_ID,item,keyFor,pill,ZONES,ENEMY_NAMES,ENEMY_ART_NAMES,enemyArt,enemyArtName,DESIGN,FEATURES,BY_TIER,BY_EFFECT,BY_TAG,pills,ITEM_GROUPS,ITEM_CATEGORIES,itemClassification,selectItems,ITEM_SYSTEM2:SYS2,ITEM_SYSTEM2_RULES:ITEM_RULES,COMBAT_ATTRIBUTES};
 root.HU_CATALOG=API;export default API;
 export { API as 'module.exports' };

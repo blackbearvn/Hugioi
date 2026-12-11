@@ -7,7 +7,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function install(API) {
     const H = API, F = H.F;
     const uniq = xs => [...new Set(xs)];
-    const empty = () => ({ seconds: 0, exp: 0, stone: 0, batches: 0, dungeon: null, encounters: [], sect: null, sectReady: false, died: false });
+    const empty = () => ({ seconds: 0, exp: 0, stone: 0, batches: 0, dungeon: null, encounters: [], died: false });
     const finishRetreat = (s, reason, now) => {
       const active = s.retreat.active;
       if (!active) return s.retreat.report;
@@ -25,7 +25,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         if (![1800, 7200, 28800].includes(payload.duration)) throw Error('Thời lượng bế quan không hợp lệ.');
         if (s.retreat?.active) throw Error('Đạo hữu đang bế quan.');
         if (s.retreat?.report) throw Error('Hãy xem ghi chép lần bế quan trước khi nhập quan lần nữa.');
-        if (s.progress.meditate < 60) throw Error('Hãy tu luyện trực tuyến đủ 60 giây trước khi bế quan.');
         if (s.completed) throw Error('Đạo quả kiếp này đã viên mãn.');
         if (this.isDead()) throw Error('Đạo thân đã tọa hóa.');
         if (s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.sect?.mission || s.craftQueue.length)
@@ -92,10 +91,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
             s.exploration.active.start = shift(s.exploration.active.start);
             s.exploration.active.end = shift(s.exploration.active.end);
           }
-          if (s.sect.mission) {
-            s.sect.mission.start = shift(s.sect.mission.start);
-            s.sect.mission.end = shift(s.sect.mission.end);
-          }
           if (s.dungeon.active) {
             s.dungeon.active.start = shift(s.dungeon.active.start);
             s.dungeon.active.end = shift(s.dungeon.active.end);
@@ -148,7 +143,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
             for (const buff of s.buffs) if (buff.type === 'rate') buff.end += pauseMs;
             for (const job of s.craftQueue) job.end += pauseMs;
             for (const plot of s.garden) { plot.plantedAt += pauseMs; plot.end += pauseMs; }
-            if (s.sect.mission) { s.sect.mission.start += pauseMs; s.sect.mission.end += pauseMs; }
             if (s.dungeon.active) { s.dungeon.active.start += pauseMs; s.dungeon.active.end += pauseMs; }
           }
           if (now < exploring.end) {
@@ -202,8 +196,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         const workEnd = Math.max(start,
           s.craftQueue.length ? s.craftQueue[s.craftQueue.length - 1].end : start,
           s.dungeon.active?.end || start);
-        const trainingStart = s.dungeon.run ? now : Math.min(now, workEnd);
-        if (trainingStart < now) {
+        const trainingStart = s.dungeon.run ? now : Math.max(start, Math.min(now, workEnd));
+        const meditating = !!s.retreat?.active;
+        if (meditating && trainingStart < now) {
           for (let i = 0; i < 400 && this.autoStage(); i++); // bản lưu cũ có tu vi đầy
         }
 
@@ -225,9 +220,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         const end = start + seconds * 1000, before = s.stone, beforeExp = s.totalRunExp;
         this.tickDefinedCombat(end, offline);
         const meditationStart = Math.min(end, Math.max(start, trainingStart));
-        const meditationSeconds = Math.max(0, (end - meditationStart) / 1000);
+        const meditationSeconds = meditating ? Math.max(0, (end - meditationStart) / 1000) : 0;
         if (meditationSeconds > 0) this.gainExp(this.integrateRate(meditationStart, end, eff) * (s.retreat?.active?.mode === 'study' ? .25 : 1));
-        s.progress.meditate += meditationSeconds;
+        s.progress.meditate += Math.max(0, (end - meditationStart) / 1000);
         s.tick += seconds;
         s.age += pace * seconds;
         if (died) { s.age = maxLife; this.markDeath('lifespan', now); }
@@ -258,7 +253,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         const dungeon = this.finishDungeon(now);
         // Kỳ ngộ chỉ phát sinh khi gieo cơ duyên trong Lịch luyện; không còn xuất hiện từ tu vi thụ động.
         const encounters = [];
-        const sect = this.finishSect(now, offline);
         const batches = this.finishJobs(now, offline);
         s.buffs = s.buffs.filter(b => b.end > now);
         s.lastUpdate = now;
@@ -267,7 +261,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         return {
           explorationFinished: exploring && !s.exploration?.active ? exploring : null,
           seconds, exp: s.totalRunExp - beforeExp, stone: s.stone - before, batches,
-          dungeon, encounters, sect, sectReady: !!s.sect.mission && s.sect.mission.end <= now, died
+          dungeon, encounters, died
         };
       }
     }));

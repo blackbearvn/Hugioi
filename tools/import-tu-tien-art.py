@@ -26,45 +26,6 @@ BEAST_CONFIG = ARCHIVE / 'beast_crops.json'
 SKILL_ATLAS = MEDIA / 'ui/skills/skill_atlas.webp'
 SKILL_META = ROOT / 'client/assets/skill-atlas.js'
 
-# ID chân dung hiện có được giữ nguyên để hội thoại, quan hệ và nhiệm vụ
-# cùng dùng ảnh mới. Ô tính từ 1, trái sang phải, trên xuống dưới (11 cột).
-PORTRAITS = {
-    'ha_gioi/tran_minh': 94, 'ha_gioi/to_nhuoc_van': 49,
-    'ha_gioi/diep_hong_y': 48, 'ha_gioi/bach_tu_yen': 55,
-    'ha_gioi/ta_thien_co': 29, 'ha_gioi/vu_tieu_thanh': 47,
-    'ha_gioi/lam_thiet_sinh': 41, 'ha_gioi/tong_huu_tai': 30,
-    'ha_gioi/hua_mac': 8, 'ha_gioi/tang_phong_lao_nhan': 4,
-    'ha_gioi/co_nghiem': 13, 'ha_gioi/trieu_han_phong': 10,
-    'ha_gioi/to_van_han': 52,
-    'ha_gioi/hoang_phong_tu': 33, 'ha_gioi/luc_duoc_tran': 12,
-    'ha_gioi/bach_vo_thuong': 11, 'ha_gioi/ta_phu_sinh': 31,
-    'ha_gioi/huyen_tich': 32, 'ha_gioi/mac_truong_canh': 7,
-    'ha_gioi/hach_lien_nhu': 60, 'ha_gioi/hach_lien_cot': 95,
-    'ha_gioi/tham_thanh_xuyen': 28, 'ha_gioi/tham_mac': 99,
-    'ha_gioi/lam_nguyet_nhi': 62, 'ha_gioi/trieu_thiet_son': 40,
-    'ha_gioi/diep_thanh_linh': 66, 'ha_gioi/huyet_le_tu': 22,
-    'ha_gioi/ly_thanh_phong': 14, 'ha_gioi/lam_trach_uyen': 15,
-    'ha_gioi/huyet_su': 25, 'ha_gioi/tan_phong': 96,
-    'ha_gioi/ho_ve_lam_gia': 2,
-    'linh_gioi/ninh_lac_thuy': 46, 'linh_gioi/lieu_van_dao': 81,
-    'linh_gioi/tham_hoai_son': 93, 'tien_gioi/do_thanh_hoa': 58,
-    'linh_gioi/co_vo_ngon': 97, 'linh_gioi/luc_thanh_chi': 53,
-}
-
-# Các ảnh thay thế lấy từ ô chưa dùng của cùng bộ nguồn. Trần Mặc Tiêu
-# trước đây trỏ nhầm ảnh nữ; tám ảnh còn lại bị cắt đầu/dính ô bên cạnh.
-# Giữ nguyên URL để hội thoại, hồ sơ quan hệ và ảnh đại diện cùng đổi.
-PORTRAIT_REPLACEMENTS = {
-    'ha_gioi/tran_mac_tieu': 100,
-    'linh_gioi/ky_huyen_sach': 103,
-    'linh_gioi/khuyet_danh_khach': 39,
-    'linh_gioi/mac_tinh_ha': 17,
-    'tien_gioi/tu_menh_tien_quan': 6,
-    'tien_gioi/pho_bao_lam': 42,
-    'tien_gioi/manh_ba_vo_dien': 110,
-    'tien_gioi/nguoi_gac_dai_quy_huong': 118,
-    'tien_gioi/mac_trieu_sinh': 98,
-}
 
 
 def save(image, target):
@@ -83,74 +44,6 @@ def cell(image, index, columns, rows):
            round((x + 1) * image.width / columns), round((y + 1) * image.height / rows))
     tile = image.crop(box)
     return tile if tile.size == (128, 128) else tile.resize((128, 128), Image.Resampling.LANCZOS)
-
-
-def isolate_portrait(image, alpha_floor=8):
-    """Giữ chủ thể chính; loại mảnh rời của thú/chân dung ô bên cạnh.
-
-    Không dịch tâm hay đổi tỷ lệ. Mặt nạ nở 1px để giữ viền alpha mềm
-    quanh thành phần chính; icon phép thuật không áp bước này vì có hạt rời.
-    """
-    alpha = image.getchannel('A')
-    pixels = alpha.tobytes()
-    width, height = image.size
-    seen, largest = bytearray(len(pixels)), []
-    for start, opacity in enumerate(pixels):
-        if opacity <= alpha_floor or seen[start]:
-            continue
-        pending, component = [start], []
-        seen[start] = 1
-        while pending:
-            current = pending.pop()
-            component.append(current)
-            x, y = current % width, current // width
-            for yy in range(max(0, y - 1), min(height, y + 2)):
-                for xx in range(max(0, x - 1), min(width, x + 2)):
-                    at = yy * width + xx
-                    if not seen[at] and pixels[at] > alpha_floor:
-                        seen[at] = 1
-                        pending.append(at)
-        if len(component) > len(largest):
-            largest = component
-    if not largest:
-        raise ValueError('Ô chân dung rỗng.')
-    mask = bytearray(len(pixels))
-    for at in largest:
-        mask[at] = 255
-    support = Image.frombytes('L', image.size, bytes(mask)).filter(ImageFilter.MaxFilter(3))
-    result = image.copy()
-    result.putalpha(ImageChops.multiply(alpha, support))
-    return result
-
-
-def build_portraits(check=False):
-    portraits = Image.open(ARCHIVE / SOURCES[0]).convert('RGBA')
-    if portraits.size != (1408, 1536):
-        raise ValueError('Atlas chân dung phải có kích thước 1408×1536px.')
-    mapping = {**PORTRAITS, **PORTRAIT_REPLACEMENTS}
-    changed = 0
-    for name, index in mapping.items():
-        replacement = name in PORTRAIT_REPLACEMENTS
-        image = isolate_portrait(cell(portraits, index, 11, 12), alpha_floor=32 if replacement else 8)
-        if replacement:
-            # Loại mảnh rời trước, thu trọn hình trong khung có viền 4px.
-            # Căn chân dung theo đáy để không làm đầu sát mép trên của HUD.
-            subject = ImageOps.contain(image.crop(image.getchannel('A').getbbox()),
-                                       (120, 120), Image.Resampling.LANCZOS)
-            image = Image.new('RGBA', (128, 128))
-            image.alpha_composite(subject, ((128 - subject.width) // 2, 124 - subject.height))
-        target = MEDIA / 'characters/npcs' / f'{name}.webp'
-        matches = False
-        if target.is_file():
-            with Image.open(target) as stored:
-                matches = stored.size == image.size and stored.convert('RGBA').tobytes() == image.tobytes()
-        if not matches:
-            if check:
-                raise RuntimeError(f'Chân dung {name} chưa khớp ô nguồn {index}.')
-            save(image, target)
-            changed += 1
-    print(f'Chân dung: {len(mapping)} ảnh, {len(PORTRAIT_REPLACEMENTS)} ảnh thay thế có viền 4px; '
-          + ('đã kiểm tra.' if check else f'đã cập nhật {changed} ảnh.'))
 
 
 def beast_subjects(image, config):
@@ -356,21 +249,18 @@ def main():
     only = parser.add_mutually_exclusive_group()
     only.add_argument('--skills-only', action='store_true', help='Chỉ dựng lại atlas kỹ năng')
     only.add_argument('--beasts-only', action='store_true', help='Chỉ cắt lại ảnh linh thú')
-    only.add_argument('--portraits-only', action='store_true', help='Chỉ dựng lại chân dung NPC')
     parser.add_argument('--check', action='store_true', help='Kiểm tra ảnh đã khớp nguồn, không ghi tệp')
     args = parser.parse_args()
     if args.check:
-        if not (args.beasts_only or args.portraits_only):
+        if not args.beasts_only:
             build_skill_atlas(check=True)
-        if not (args.skills_only or args.portraits_only):
+        if not args.skills_only:
             build_beasts(check=True)
-        if not (args.skills_only or args.beasts_only):
-            build_portraits(check=True)
         return
     source = args.source.resolve()
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     original_skills = source / '100 Glowing Fantasy Skill Icons.png'
-    names = ((SOURCES[0],) if args.portraits_only else (SOURCES[1], SOURCES[5]) if args.skills_only
+    names = ((SOURCES[1], SOURCES[5]) if args.skills_only
              else (SOURCES[2], SOURCES[3]) if args.beasts_only else SOURCES)
     for name in names:
         if name == SOURCES[1] and not (source / name).is_file() and original_skills.is_file():
@@ -380,9 +270,6 @@ def main():
             raise FileNotFoundError(source / name)
         if source != ARCHIVE:
             shutil.copy2(source / name, ARCHIVE / name)
-    if args.portraits_only:
-        build_portraits()
-        return
     if args.beasts_only:
         build_beasts()
         return
@@ -390,7 +277,6 @@ def main():
     if args.skills_only:
         return
     build_beasts()
-    build_portraits()
 
 
 if __name__ == '__main__':

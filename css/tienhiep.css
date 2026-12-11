@@ -32,7 +32,7 @@
   border-radius:16px;
 }
 .card{
-  background:var(--paper-grain),linear-gradient(160deg,#151921,#101218);
+  background:var(--paper-grain),linear-gradient(160deg,#14171f,#0f1219);
   border-color:#394359;
   box-shadow:0 4px 18px #0004,inset 0 1px 0 #ffffff08;
 }
@@ -350,12 +350,12 @@ body:has(#game.page-open) .chat-bubble .chat-bubble-icon{width:20px;height:20px}
 /* ===== BẢNG MÀU DẠ NGUYỆT: đen mực pha lam, chữ trắng ngà lam, vàng cổ, nút chính đỏ son ===== */
 /* Lấy từ tranh đêm trăng: nền ít bão hòa, vàng làm điểm nhấn, đỏ son chỉ dùng cho ấn và nút chính. */
 :root{
-  --bg:#070b14;--panel:#0f1727;--inset:#050810;
-  --line:#26354f;--line2:#34476a;
-  --text:#e4ebf5;--muted:#a9b9d0;--dim:#93a5bf;
-  --gold:#e6bd5c;--jade:#9db6dc;--cyan:#9cc4ff;--danger:#ff8f7a;
-  --seal:#d4512f;--seal-deep:#8f2a1a;--paper:#f1f4fa;
-  --brass:#c9a45a;--brass-dim:#7a6234;--brass-soft:#c9a45a30;
+  --bg:#04060c;--panel:#0a0f1a;--inset:#03050a;
+  --line:#2b3c5c;--line2:#3a5075;
+  --text:#e9eef7;--muted:#b6c7df;--dim:#a2b4cd;
+  --gold:#e8c268;--jade:#8fe0b8;--cyan:#a8ccff;--danger:#ff9d8a;
+  --seal:#c6452a;--seal-deep:#8f2a1a;--paper:#f2f5fb;
+  --brass:#c9a45a;--brass-dim:#8a6f3c;--brass-soft:#c9a45a30;
   --paper-grain:linear-gradient(#ffffff02,#ffffff02);
 }
 body{background:radial-gradient(ellipse 60% 50% at 82% -4%,#2a3f6a55,transparent 70%),radial-gradient(ellipse 60% 50% at 6% 104%,#1a2a4a55,transparent 70%),var(--bg)}
@@ -363,17 +363,17 @@ body{background:radial-gradient(ellipse 60% 50% at 82% -4%,#2a3f6a55,transparent
 *{scrollbar-color:#5e5750 transparent}
 #game #status,#game #logPanel,#game #menu{
   border-color:#414c64;
-  background:var(--corners),var(--paper-grain),linear-gradient(165deg,#1b1e26,#151820);
+  background:var(--corners),var(--paper-grain),linear-gradient(165deg,#14171f,#0f1219);
   box-shadow:0 4px 16px #0005,inset 0 1px 0 #ffffff07;
 }
-#game #logPanel{background:var(--corners),var(--paper-grain),linear-gradient(165deg,#1b1e26,#151820)}
+#game #logPanel{background:var(--corners),var(--paper-grain),linear-gradient(165deg,#14171f,#0f1219)}
 #game #stage{border-color:#48536f;box-shadow:0 7px 20px #0007,inset 0 0 28px #0005}
 .card,.win:not(.page){
-  background:var(--paper-grain),linear-gradient(160deg,#1c2028,#181b22);
+  background:var(--paper-grain),linear-gradient(160deg,#14171f,#0f1219);
   border-color:#444f67;box-shadow:0 3px 12px #0003;
 }
-.win.page{background:linear-gradient(160deg,#1a1d25,#14161b)}
-.win.page>header{background:linear-gradient(180deg,#1f232d,#181c23);border-bottom-color:#46516b}
+.win.page{background:linear-gradient(160deg,#12141b,#0e1015)}
+.win.page>header{background:linear-gradient(180deg,#171b24,#12141a);border-bottom-color:#46516b}
 .page-nav button{background:#1f232d;border-color:#45506a;color:#c8cacf}
 .page-nav button.on{background:#242935;border-color:#a89578;color:var(--gold)}
 #game #logPanel .log-head{border-bottom-color:#424d65}
@@ -408,14 +408,14 @@ body:has(#game.page-open) .chat-bubble.open .chat-bubble-btn{
   display:grid;visibility:visible;opacity:1;pointer-events:auto;
   border-color:#c1aa84;box-shadow:0 3px 12px #0008,0 0 0 1px #bdad9155;
 }
-.chat-bubble-panel{z-index:1;border-color:#505d7b;background:#1b1e26;box-shadow:0 9px 26px #0008}
-.chat-bubble-panel::after{background:#1b1e26;border-color:#505d7b}
-.chat-feed{background:#14171e;border-color:#46516b}
-.chat-message{background:#1f232d;border-color:#455069}
-.chat-message.mine{background:#242934;border-color:#556385}
+.chat-bubble-panel{z-index:1;border-color:#505d7b;background:#14171f;box-shadow:0 9px 26px #0008}
+.chat-bubble-panel::after{background:#14171f;border-color:#505d7b}
+.chat-feed{background:#10131a;border-color:#46516b}
+.chat-message{background:#171b24;border-color:#455069}
+.chat-message.mine{background:#1c212d;border-color:#556385}
 .chat-message p{color:#e0d9cf}
-.chat-form input{background:#16191f;border-color:#525f7e;color:#e5dfd5}
-.toast-item{background:linear-gradient(135deg,#1f232df4,#181b22f2);border-color:#495671}
+.chat-form input{background:#12151c;border-color:#525f7e;color:#e5dfd5}
+.toast-item{background:linear-gradient(135deg,#171b24f4,#12151cf2);border-color:#495671}
 .win.page .win-body{color:var(--text)}
 @media (prefers-reduced-motion:reduce){
   .chat-bubble.has-new .chat-bubble-btn{animation:none}

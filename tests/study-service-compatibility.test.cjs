@@ -33,9 +33,9 @@ test('save V12: bootstrap → daily/mail/auction/social/sect-work không mất s
   session.apply((await players.bootstrap(owner)).snapshot);
   assert.deepEqual(session.game.s.study, H.STUDY.defaults());
   for (const [name, read, accept] of [
-    ['daily', () => daily.daily(owner), r => session.acceptDaily(r)],
-    ['mail', () => daily.mail(owner), r => session.acceptDaily(r)],
-    ['auction', () => auction.list(owner), r => session.acceptDaily(r)],
+    ['daily', () => daily.daily(owner), r => session.acceptAccount(r)],
+    ['mail', () => daily.mail(owner), r => session.acceptAccount(r)],
+    ['auction', () => auction.list(owner), r => session.acceptAccount(r)],
     ['social', () => social.read(owner, 'arena'), r => session.acceptSocial('arena', r)],
     ['sect-work', () => sect.read(owner), r => session.acceptSocial('sect-work', r)]
   ]) {
@@ -48,7 +48,7 @@ test('save V12: bootstrap → daily/mail/auction/social/sect-work không mất s
   assert.equal((await repo.get(made.playerId)).state.study, undefined, 'reads do not silently write a migration');
 });
 
-test('duel với V12 thiếu study vẫn hoàn tất thuần thục và lưu mặc định', async () => {
+test('duel với V12 thiếu study vẫn lưu mặc định', async () => {
   const t = await fixture(), a = await t.create(), b = await t.create();
   await a.patch(s => {
     delete s.study;
@@ -57,7 +57,7 @@ test('duel với V12 thiếu study vẫn hoàn tất thuần thục và lưu m�
   await b.patch(s => { delete s.study; });
   t.clock.now += 1000;
   const response = await t.act(a, 'arena', 'duel', b);
-  assert.equal(response.state.learned['BT-014'], 1);
+  assert.equal(response.state.learned['BT-014'], .99999999, 'không bế quan thì thuần thục không tự tăng');
   assert.deepEqual(response.state.study, H.STUDY.defaults());
   assert.deepEqual((await a.state()).study, H.STUDY.defaults());
 });

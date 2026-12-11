@@ -91,19 +91,28 @@ test('màn tạo có bốn nhánh Thể tu, tự chọn nhánh đầu tiên và 
   assert.doesNotMatch(html, /Thể thuần|data-branch=""|data-body-element/);
   assert.equal(f.ui.creation().branch, BODY_KEYS[0]);
   assert.equal(f.node('startNew').disabled, false);
-  assert.ok(f.node('pathHint').textContent.includes(H.BODY_BRANCHES[BODY_KEYS[0]].name));
+  assert.equal(f.node('creationPathName').textContent, 'Thể tu');
+  assert.equal(f.node('creationBranchName').textContent, H.BODY_BRANCHES[BODY_KEYS[0]].name);
   assert.match(html, new RegExp('data-branch="' + BODY_KEYS[0] + '"[^>]*aria-checked="true"'));
   for (const image of f.artNodes) {
     assert.equal(image.src, '/art/nam/' + BODY_KEYS[0] + '.webp');
     assert.equal(image.hidden, false);
     assert.doesNotMatch(image.src, /thien_dinh/);
   }
+  const introStyles = {
+    kim_than: /nhục thân.*kim thân/,
+    ba_the: /Khí huyết.*long tượng/,
+    huyen_anh: /huyễn ảnh.*hư thực/,
+    cuong_bao_chien_the: /máu lửa.*chiến ý/
+  };
   for (const key of BODY_KEYS) {
     assert.ok(html.includes(H.BODY_BRANCHES[key].name));
     assert.ok(!html.includes(H.BODY_BRANCHES[key].desc), 'tooltip không còn liệt kê chỉ số');
     await f.click('branchPicker', { branch: key });
     const intro = f.node('pathHint').textContent;
-    assert.ok(intro.includes(H.BODY_BRANCHES[key].name));
+    assert.equal(f.node('creationBranchName').getAttribute('aria-label'), H.BODY_BRANCHES[key].name);
+    assert.match(intro, introStyles[key]);
+    assert.doesNotMatch(intro, /^Thể tu · /);
     assert.doesNotMatch(intro, /\d|%|Công pháp khởi đầu/);
     assert.ok(intro.length < 170, 'giới thiệu nhánh đủ ngắn cho màn tạo nhân vật');
   }

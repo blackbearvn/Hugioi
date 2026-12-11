@@ -48,7 +48,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   const hasSave = () => ownsSession() && !!UI.session.playerId && store.load()?.created === true;
 
   function syncCreationNavigation() {
-    $('backToMenu').disabled = entering || shopping || !!rolling;
     $('switchAccount').disabled = entering || shopping || !!rolling;
   }
 
@@ -233,6 +232,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const intros = CREATION_BRANCH_INTROS[path];
     return intros && Object.hasOwn(intros, branch) ? intros[branch] : pathSummaryFor(path);
   };
+  const creationBranchLabel = (key, name) => key === 'cuong_bao_chien_the' ? 'Cuồng bạo' : name;
 
   /* Hai đạo lộ gốc dùng chung bộ chọn nhánh và định nghĩa với engine. */
   function renderPaths() {
@@ -240,11 +240,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (!grid) return;
     grid.innerHTML = Object.entries(H.PATHS).filter(([, p]) => p.open).map(([key, p]) => {
       const on = creation.path === key;
-      const summary = key === creation.path ? pathSummaryFor(key)
-        : (key === 'the' ? 'Khí huyết và nhục thân.' : 'Tu vi và linh căn.');
       return '<button type="button" class="path-card' + (on ? ' on' : '') + (p.open ? '' : ' locked') + '" role="radio" aria-checked="' + on + '"' +
-        (p.open ? '' : ' aria-disabled="true"') + ' data-path="' + key + '"><b>' + esc(p.name) + '</b><span class="path-role">' + esc(p.role) + '</span>' +
-        '<small>' + esc(p.open ? summary : 'Chưa mở') + '</small></button>';
+        ' tabindex="' + (on ? '0' : '-1') + '"' + (p.open ? '' : ' aria-disabled="true"') + ' data-path="' + key + '"><b>' + esc(p.name) + '</b></button>';
     }).join('');
     const cur = Object.hasOwn(H.PATHS, creation.path) ? H.PATHS[creation.path] : null;
     const branches = H.branchesFor(creation.path);
@@ -266,12 +263,19 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         '<span class="branch-picker-label">Nhánh ' + esc(cur?.name || 'tu') + '</span>' +
         choices.map(([key, def], index) =>
           '<button type="button" class="branch-choice" data-branch="' + esc(key) + '" role="radio" aria-checked="' +
-          (key === (creation.branch || '')) + '" tabindex="' + (key === (creation.branch || '') || (!creation.branch && index === 0) ? 0 : -1) + '" title="' + esc(branchIntroFor(creation.path, key)) + '">' + esc(def.name) +
-          (creation.path === 'the' ? '<small>' + esc(def.style || def.role) + '</small>' : '') + '</button>').join('') + '</div>';
+          (key === (creation.branch || '')) + '" tabindex="' + (key === (creation.branch || '') || (!creation.branch && index === 0) ? 0 : -1) + '" aria-label="' + esc(def.name) + '" title="' + esc(def.name + ' · ' + branchIntroFor(creation.path, key)) + '">' + esc(creationBranchLabel(key, def.name)) +
+          '</button>').join('') + '</div>';
     }
-    const branchName = ' · ' + (branch?.name || baseName);
+    if ($('creationPathName')) $('creationPathName').textContent = cur?.name || '';
+    const branchHeading = $('creationBranchName');
+    if (branchHeading) {
+      branchHeading.textContent = creationBranchLabel(creation.branch, branch?.name || baseName);
+      branchHeading.setAttribute('aria-label', branch?.name || baseName);
+    }
+    $('welcome').setAttribute('data-path', creation.path);
+    $('welcome').setAttribute('data-branch', A.artBranch(creation.path, creation.branch));
     const hint = $('pathHint');
-    if (hint) hint.textContent = cur ? cur.name + branchName + ': ' + branchIntroFor(creation.path, creation.branch) : '';
+    if (hint) hint.textContent = cur ? branchIntroFor(creation.path, creation.branch) : '';
     renderCreationArt();
   }
 
@@ -314,19 +318,26 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     renderPaths();
     renderStats();
     syncName();
-    renderCreationArt();
   }
 
-  /* Màn tạo nhân vật chỉ dùng tranh nhánh theo giới tính, không dùng ảnh thiền dự phòng.
-   * Tranh nhánh là tệp rời; gán trực tiếp để tác vụ giải mã ảnh cũ không ghi đè lựa chọn mới. */
+  /* Chỉ một tranh toàn thân dùng chung cả ba bước; hai chân dung giới tính nhỏ
+   * được tái sử dụng theo đạo lộ, không tải thêm tranh toàn thân khi đổi giới tính. */
   function renderCreationArt() {
-    const src = A.classArt('logo', creation.gender, A.artBranch(creation.path, creation.branch));
+    const src = A.classArt('body', creation.gender, A.artBranch(creation.path, creation.branch));
     for (const img of document.querySelectorAll('.cs-art-img')) {
       img.hidden = !src;
       if (!src) { delete img.dataset.artSrc; img.removeAttribute('src'); continue; }
       if (img.dataset.artSrc === src) continue;
       img.dataset.artSrc = src;
       img.src = src;
+    }
+    for (const button of $$('[data-gender]')) {
+      const image = button.querySelector?.('.creation-gender-img');
+      if (!image) continue;
+      const portrait = A.heroPortrait(button.dataset.gender, 0, creation.path);
+      if (image.dataset.artSrc === portrait) continue;
+      image.dataset.artSrc = portrait;
+      image.src = portrait;
     }
   }
 
@@ -434,7 +445,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function start({ holdForOpening = false } = {}) {
     closeCreationShop();
     const s = UI.s();
-    if (holdForOpening) document.body.classList.add('opening-entry');
     $('mainMenu').hidden = true;
     $('welcome').hidden = true;
     $('game').hidden = false;
@@ -461,9 +471,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       try { root.history?.replaceState(null, '', '#' + target); } catch { /* file:// */ }
     }
     store.write();
-    UI.session.loadDaily().catch(error => console.warn('Không tải được nhiệm vụ ngày:', error.message));
+    UI.session.loadCheckin().catch(error => console.warn('Không tải được điểm danh:', error.message));
     UI.tutorial?.resume();
-    UI.opening?.resume();
   }
 
   function bindCreation() {
@@ -512,7 +521,12 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       if ($('welcome').hidden || !canCreate() || !H.READY || entering || shopping || rolling || store.ready) return;
       if (store.locked) { UI.toast('Hư Giới đang mở ở thẻ khác. Hãy đóng thẻ đó rồi tải lại trang.'); return; }
       const name = H.cleanName($('nameInput').value);
-      if (!name) { syncName(); return; }
+      if (!name) {
+        syncName();
+        UI.createSlides?.go(2, true);
+        $('nameInput').focus({ preventScroll: true });
+        return;
+      }
       if (creation.points !== 0) {
         renderStats();
         syncName();
@@ -521,11 +535,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       }
       const branches = H.branchesFor(creation.path), branch = creation.branch;
       if (creation.path === 'the' && !Object.hasOwn(branches, branch)) {
+        UI.createSlides?.go(1, true);
         UI.toast('Hãy chọn một trong bốn nhánh Thể tu trước khi nhập thế.', { type: 'danger' });
         return;
       }
       if (typeof creation.path !== 'string' || !Object.hasOwn(H.PATHS, creation.path) || !H.PATHS[creation.path].open ||
           typeof branch !== 'string' || (branch && !Object.hasOwn(branches, branch))) {
+        UI.createSlides?.go(1, true);
         UI.toast('Đạo lộ hoặc nhánh tu không hợp lệ. Hãy chọn lại trước khi nhập thế.', { type: 'danger' });
         return;
       }
@@ -560,25 +576,20 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         await introDone;
         if (store.locked) throw Error('Hư Giới đang mở ở thẻ khác. Hãy đóng thẻ đó rồi tải lại trang.');
         if (!canCreate()) throw Error('Không thể tạo đạo thân cho phiên hiện tại.');
-        UI.opening?.expect();
         await UI.session.create(profile);
         start({ holdForOpening: true });
         await UI.intro.close();
         $('stage')?.focus({ preventScroll: true });
-        let openingStarted = false;
-        try { openingStarted = !!UI.opening?.begin() && !!UI.opening?.active; }
-        finally { document.body.classList.remove('opening-entry'); }
-        if (!openingStarted) UI.tutorial.start();
+        UI.tutorial.start();
       } catch (error) {
-        document.body.classList.remove('opening-entry');
         await UI.intro.close();
         UI.toast('Chưa thể bước lên tiên lộ: ' + error.message, { type: 'danger', title: 'Lập đạo thân' });
-        if (!$('welcome').hidden) $('nameInput').focus({ preventScroll: true });
       } finally {
         entering = false;
         button.textContent = label;
         $('createForm').removeAttribute('aria-busy');
         syncName();
+        if (!$('welcome').hidden) button.focus({ preventScroll: true });
       }
     });
 
@@ -622,6 +633,19 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       creation.path = key;
       renderPaths();
       syncName();
+      $('pathGrid').querySelector('[data-path="' + key + '"]')?.focus({ preventScroll: true });
+    });
+    $('pathGrid').addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      const button = e.target.closest('[data-path]');
+      if (!button || button.disabled) return;
+      const choices = [...$('pathGrid').querySelectorAll('[data-path]')].filter(choice => !choice.disabled);
+      const index = choices.indexOf(button);
+      if (index < 0) return;
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? choices.length - 1
+        : (index + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + choices.length) % choices.length;
+      e.preventDefault();
+      choices[next].click();
     });
     $('branchPicker').addEventListener('click', e => {
       const b = e.target.closest('[data-branch]');
@@ -746,7 +770,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     document.body.classList.remove('in-game');
     $('welcome').hidden = false;
     root.HU_ROUTE?.go('create');
-    $('nameInput').focus({ preventScroll: true });
+    if (UI.createSlides?.enabled) {
+      document.querySelector?.('[data-path][aria-checked="true"]')?.focus?.({ preventScroll: true });
+    } else $('nameInput').focus({ preventScroll: true });
   }
 
   function showMenu() {
@@ -805,7 +831,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const backFromCreation = () => {
       if (!$('welcome').hidden && ownsSession() && !entering && !shopping && !rolling) showMenu();
     };
-    $('backToMenu').addEventListener('click', backFromCreation);
     $('switchAccount').addEventListener('click', backFromCreation);
     $('accountExit').addEventListener('click', exitToMenu);
     $('menuExit').addEventListener('click', () => root.HU_AUTH.logout());
@@ -853,7 +878,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (canCreate()) Object.assign(creation, UI.session.ticket.preview);
     $('accountLabel').textContent = account.email || 'Tài khoản';
     $('accountExit').textContent = 'Về menu chính';
-    $('backToMenu').hidden = false;
     showMenu();
   }
   async function leaveAccount() {

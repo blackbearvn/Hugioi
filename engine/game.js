@@ -35,11 +35,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   import rule_time from './rules/time.js';
   import rule_creation from './rules/creation.js';
   import rule_cultivation from './rules/cultivation.js';
-  import rule_quests from './rules/quest-chain.js';
-  import rule_relations from './rules/relations.js';
   import rule_beasts from './rules/beasts.js';
-  const RULE_FILES = ['enemies', 'item-adapters', 'item-system', 'item-skills', 'progression', 'inventory', 'crafting', 'combat', 'world', 'adventures', 'social', 'time', 'creation', 'cultivation', 'quest-chain', 'relations', 'beasts', 'study'];
-  const RULES = [rule_enemies, rule_adapters, rule_items, rule_skills, rule_progression, rule_inventory, rule_crafting, rule_combat, rule_world, rule_adventures, rule_social, rule_time, rule_creation, rule_cultivation, rule_quests, rule_relations, rule_beasts, rule_study];
+  const RULE_FILES = ['enemies', 'item-adapters', 'item-system', 'item-skills', 'progression', 'inventory', 'crafting', 'combat', 'world', 'adventures', 'social', 'time', 'creation', 'cultivation', 'beasts', 'study'];
+  const RULES = [rule_enemies, rule_adapters, rule_items, rule_skills, rule_progression, rule_inventory, rule_crafting, rule_combat, rule_world, rule_adventures, rule_social, rule_time, rule_creation, rule_cultivation, rule_beasts, rule_study];
 
   /* Phương thức bắt buộc ngoài các lệnh: do rules/time.js và rules/progression.js cung cấp. */
   const REQUIRED_METHODS = Object.freeze(['advance', 'isDead', 'checkMeta']);

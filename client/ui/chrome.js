@@ -101,8 +101,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     badge('craft', String(s.craftQueue.length + s.garden.length), s.craftQueue.length + s.garden.length > 0);
     badge('combat', '⚔', s.auto);
     badge('retreat', '!', !!s.retreat?.report);
-    const daily = UI.session.daily;
-    const questBadge = (daily?.claimable || 0) + (UI.session.mailClaimable || 0) + (daily?.checkin?.canCheckIn ? 1 : 0);
+    const checkin = UI.session.checkin;
+    const questBadge = (UI.session.mailClaimable || 0) + (checkin?.canCheckIn ? 1 : 0);
     badge('quests', String(questBadge), questBadge > 0);
     /* Chấm đỏ báo việc cần làm ngay: đột phá, nhận thưởng, thu hoạch, sách chưa lĩnh ngộ… */
     const nowMs = Date.now();
@@ -114,7 +114,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       quests: questBadge > 0,
       chat: (UI.chatUnread?.() || 0) > 0,
       more: (UI.friendRequests?.() || 0) > 0,
-      sect: !!s.sect.mission && nowMs >= s.sect.mission.end,
       character: Object.keys(s.bag).some(k => { const x = H.item(k); return x?.kind === 'BT' && !s.learned[k]; })
     };
     $$('#menu [data-window]').forEach(b => b.classList.toggle('has-red', !!reds[b.dataset.window]));

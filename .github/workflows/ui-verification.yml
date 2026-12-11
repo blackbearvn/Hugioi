@@ -8,27 +8,16 @@ on:
       - 'css/**'
       - 'index.html'
       - 'tools/ui-proof.py'
-      - 'tools/dialogue-mobile-smoke.py'
-      - 'tools/relations-mobile-smoke.py'
       - 'tools/beasts-mobile-smoke.py'
       - 'tools/import-tu-tien-art.py'
       - 'tools/local-play.py'
       - 'data/story.js'
-      - 'data/opening-story.js'
       - 'data/origin-story.js'
-      - 'data/quest-chain.js'
-      - 'data/relations.js'
-      - 'data/npc-equipment.js'
       - 'data/beasts.js'
       - 'data/manuals.js'
-      - 'asset-sources/story/**'
       - 'asset-sources/tu_tien_atlas/**'
       - 'media/assets/characters/linh_thu/**'
-      - 'media/assets/characters/npcs/**'
       - 'media/assets/ui/skills/**'
-      - 'tools/build-quest-chain.cjs'
-      - 'tools/story-audit.cjs'
-      - 'tools/lib/quest-graph.cjs'
       - 'tools/online-ci-server.cjs'
       - 'server/**'
       - 'tools/ci-server/**'
@@ -64,8 +53,6 @@ jobs:
         run: npm run check
       - name: Chạy toàn bộ test
         run: npm test
-      - name: Duyệt truyện 500 lượt, kiểm tra mọi nhánh và bản lưu
-        run: npm run check:story
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -96,10 +83,6 @@ jobs:
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8000/index.html
           curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8001/index.html
           python tools/ui-proof.py --before http://127.0.0.1:8000 --after http://127.0.0.1:8001 --output ui-proof
-      - name: Kiểm tra lựa chọn hội thoại trên Chromium và WebKit
-        run: python tools/dialogue-mobile-smoke.py --browser chromium --browser webkit --output dialogue-mobile-proof
-      - name: Chơi thử Quan hệ trên điện thoại và máy tính, kiểm tra bản lưu
-        run: python tools/relations-mobile-smoke.py --browser chromium --browser webkit --output relations-mobile-proof
       - name: Chơi thử linh thú, ảnh sách và kỹ năng trên ba kích thước màn hình
         run: python tools/beasts-mobile-smoke.py --output beasts-mobile-proof
       - name: Lưu ảnh và báo cáo (kể cả khi có lỗi)
@@ -109,7 +92,5 @@ jobs:
           name: hu-gioi-ui-before-after
           path: |
             ui-proof/
-            dialogue-mobile-proof/
-            relations-mobile-proof/
             beasts-mobile-proof/
           retention-days: 7

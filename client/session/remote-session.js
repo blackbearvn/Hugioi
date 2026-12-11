@@ -75,14 +75,14 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       this.syncInFlight = null;
       this.resumeTimer = null;
       this.serverOffset = 0; this.predictable = false; this.forcedRevision = -1;
-      this.daily = null;
+      this.checkin = null;
       this.mail = null;
       this.mailClaimable = 0;
       this.mailUnread = 0;
-      this.dailyLoadedAt = 0;
+      this.checkinLoadedAt = 0;
       this.mailLoadedAt = 0;
-      this.dailyResetAt = 0;
-      this.dailyPending = null;
+      this.resetAt = 0;
+      this.checkinPending = null;
       this.mailPending = null;
       this.auction = null;
       this.auctionLoadedAt = 0;
@@ -193,14 +193,14 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       this.nextSyncInMs = Number.POSITIVE_INFINITY;
       this.paused = false;
       this.deathNotified = false;
-      this.daily = null;
+      this.checkin = null;
       this.mail = null;
       this.mailClaimable = 0;
       this.mailUnread = 0;
-      this.dailyLoadedAt = 0;
+      this.checkinLoadedAt = 0;
       this.mailLoadedAt = 0;
-      this.dailyResetAt = 0;
-      this.dailyPending = null;
+      this.resetAt = 0;
+      this.checkinPending = null;
       this.mailPending = null;
       this.auction = null;
       this.auctionLoadedAt = 0;
@@ -397,21 +397,21 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         return response.result;
       });
     }
-    /* Nhiệm vụ ngày/điểm danh/hộp thư là dữ liệu cấp tài khoản, tải riêng để
+    /* Điểm danh/hộp thư là dữ liệu cấp tài khoản, tải riêng để
        không phình snapshot gameplay. Claim vẫn đi qua hàng đợi chung và receipt. */
-    loadDaily(force = false) {
+    loadCheckin(force = false) {
       if (!this.accountId) return Promise.resolve(null);
-      if (this.dailyPending) return this.dailyPending;
-      if (!force && this.daily && this.clock() - this.dailyLoadedAt < 30000) return Promise.resolve(this.daily);
+      if (this.checkinPending) return this.checkinPending;
+      if (!force && this.checkin && this.clock() - this.checkinLoadedAt < 30000) return Promise.resolve(this.checkin);
       const accountId = this.accountId;
       const task = this.run(async () => {
         const result = await this.request('/daily');
         if (this.accountId !== accountId) return null;
-        this.acceptDaily(result);
-        this.dailyLoadedAt = this.clock();
-        return this.daily;
-      }).finally(() => { if (this.dailyPending === task) this.dailyPending = null; });
-      this.dailyPending = task;
+        this.acceptAccount(result);
+        this.checkinLoadedAt = this.clock();
+        return this.checkin;
+      }).finally(() => { if (this.checkinPending === task) this.checkinPending = null; });
+      this.checkinPending = task;
       return task;
     }
     loadMail(force = false) {
@@ -422,24 +422,24 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       const task = this.run(async () => {
         const result = await this.request('/mail');
         if (this.accountId !== accountId) return null;
-        this.acceptDaily(result);
+        this.acceptAccount(result);
         this.mailLoadedAt = this.clock();
         return this.mail;
       }).finally(() => { if (this.mailPending === task) this.mailPending = null; });
       this.mailPending = task;
       return task;
     }
-    acceptDaily(result) {
+    acceptAccount(result) {
       if (result.state) this.apply(result);
-      if (Object.hasOwn(result, 'daily')) this.daily = result.daily;
-      if (Number.isFinite(Number(result.resetAt))) this.dailyResetAt = Number(result.resetAt);
+      if (Object.hasOwn(result, 'checkin')) this.checkin = result.checkin;
+      if (Number.isFinite(Number(result.resetAt))) this.resetAt = Number(result.resetAt);
       if (result.mail) {
         if (Array.isArray(result.mail.items)) this.mail = result.mail;
         this.mailClaimable = Number(result.mail.claimable) || 0;
         this.mailUnread = Number(result.mail.unread) || 0;
       }
-      this.dailyLoadedAt = this.clock();
-      this.emit({ type: 'daily', daily: this.daily, mail: result.mail || null });
+      this.checkinLoadedAt = this.clock();
+      this.emit({ type: 'account', checkin: this.checkin, mail: result.mail || null });
     }
     resetSocial() {
       this.socialGeneration = (this.socialGeneration || 0) + 1;
@@ -557,23 +557,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         return result.result;
       });
     }
-    claimDailyQuest(questId) {
-      return this.run(async () => {
-        if (!this.ready) throw Error('Bạn cần mở lại tab Hư Giới để tiếp tục tu luyện.');
-        const accountId = this.accountId, requestId = secureRequestId();
-        const result = await this.requestWithRetry('/daily/claim', 'POST', { requestId, questId });
-        if (this.accountId !== accountId) return null;
-        this.acceptDaily(result);
-        return result.result;
-      });
-    }
     checkIn() {
       return this.run(async () => {
         if (!this.ready) throw Error('Bạn cần mở lại tab Hư Giới để tiếp tục tu luyện.');
         const accountId = this.accountId, requestId = secureRequestId();
         const result = await this.requestWithRetry('/daily/checkin', 'POST', { requestId });
         if (this.accountId !== accountId) return null;
-        this.acceptDaily(result);
+        this.acceptAccount(result);
         return result.result;
       });
     }
@@ -583,7 +573,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         const accountId = this.accountId, requestId = secureRequestId();
         const result = await this.requestWithRetry('/mail/claim', 'POST', { requestId, mailId });
         if (this.accountId !== accountId) return null;
-        this.acceptDaily(result);
+        this.acceptAccount(result);
         return result.result;
       });
     }

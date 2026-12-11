@@ -123,29 +123,12 @@ test('tiến độ và lựa chọn ẩn tách theo tài khoản, nhân vật v�
   assert.equal(f.node('noviceGuide').dataset.step, 'cultivation');
 });
 
-test('hoàn tất tham quan chuyển sang nhiệm vụ; xem lại vẫn dùng được sau khi hết nhiệm vụ', () => {
+test('hoàn tất tham quan thì đóng hướng dẫn; gọi lại từ đầu vẫn xem được', () => {
   const f = fixture(); f.ui.tutorial.start(); f.visit('settings'); f.click('noviceGuideAdvance');
-  assert.equal(f.ui.tutorial.touring, false);
-  assert.match(f.node('noviceGuideText').textContent, /Nhập định đủ 60 giây/);
-  f.ui.tutorial.close(); f.ui.tutorial.resume();
-  assert.equal(f.ui.tutorial.touring, false);
-  f.info({ quest: null }); f.ui.tutorial.update();
   assert.equal(f.ui.tutorial.active, false);
+  assert.equal(f.ui.tutorial.resume(), false, 'đã hoàn thành thì không tự mở lại');
   assert.equal(f.ui.tutorial.tour(), true);
   assert.equal(f.node('noviceGuide').dataset.step, 'cultivation');
-  f.visit('settings'); f.click('noviceGuideAdvance');
-  assert.equal(f.ui.tutorial.active, false);
-  assert.equal(f.ui.current, 'idle', 'hết nhiệm vụ thì trở về tu luyện');
-  assert.equal(f.ui.tutorial.resume(), false);
-});
-
-test('nhận thưởng sau tham quan luôn mở tab hành trình dù trước đó đã xem Hộp thư', () => {
-  const f = fixture(); f.ui.tutorial.start();
-  const quest = f.ui.g().noviceQuestInfo().quest;
-  f.info({ quest, index: 0, ready: true });
-  f.visit('mail'); f.visit('settings'); f.click('noviceGuideAdvance');
-  assert.equal(f.calls.go.at(-1), 'quests:story');
-  assert.equal(f.ui.tabState.quests, 'story');
 });
 
 test('bong bóng chỉ có tên, ảnh đại diện, lời dẫn và nút ẩn; gọi lại tiếp tục đúng nơi', () => {
@@ -159,10 +142,9 @@ test('bong bóng chỉ có tên, ảnh đại diện, lời dẫn và nút ẩn;
   assert.equal(reload.node('noviceGuideAuto'), undefined);
 });
 
-test('hội thoại, hộp thoại, độ kiếp và luyện chế tạm ẩn hướng dẫn và chặn chuyển điểm', () => {
+test('hộp thoại, độ kiếp và luyện chế tạm ẩn hướng dẫn và chặn chuyển điểm', () => {
   const f = fixture(); f.ui.tutorial.start();
-  for (const block of ['dialogue', 'modal', 'tribulation', 'craft', 'tab']) {
-    if (block === 'dialogue') f.document.body.classList.add('hu-dialogue-open');
+  for (const block of ['modal', 'tribulation', 'craft', 'tab']) {
     if (block === 'modal') f.node('modalLayer').hidden = false;
     if (block === 'tribulation') f.ui.tribulation = { active: true };
     if (block === 'craft') f.ui.craftPage = { navigationLocked: () => true };
@@ -173,7 +155,7 @@ test('hội thoại, hộp thoại, độ kiếp và luyện chế tạm ẩn h�
     f.click('noviceGuideAdvance');
     assert.equal(f.calls.go.length, count, block);
     assert.equal(f.ui.tutorial.tour(), false, block);
-    f.document.body.classList.remove('hu-dialogue-open'); f.node('modalLayer').hidden = true;
+    f.node('modalLayer').hidden = true;
     f.ui.tribulation = {}; f.ui.craftPage = {}; f.document.hidden = false;
     f.ui.tutorial.update();
     assert.equal(f.node('noviceGuide').hidden, false);

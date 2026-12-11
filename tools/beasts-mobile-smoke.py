@@ -33,16 +33,6 @@ def ready(page):
     guide = page.locator('#noviceGuideHide:visible')
     if guide.count():
         guide.click()
-    for _ in range(20):
-        if not page.locator('.hu-scene:visible').count():
-            break
-        page.keyboard.press('Escape')
-        page.wait_for_timeout(100)
-    page.wait_for_function('() => !HU_UI.store.locked')
-    # Đóng mở đầu có thể vừa khởi chạy hướng dẫn Linh Hồ lần nữa.
-    guide = page.locator('#noviceGuideHide:visible')
-    if guide.count():
-        guide.click()
 
 
 def tap(locator, touch):
@@ -105,7 +95,7 @@ def run(browser, width, height, folder, collection_only=False):
             skill_commands.append(body)
     page.on('request', command_request)
     page.on('response', lambda response: failed_assets.append(response.url) if response.status >= 400 and
-            any(part in response.url for part in ['/linh_thu/', '/ui/skills/', '/characters/npcs/', '/items/cong_phap/']) else None)
+            any(part in response.url for part in ['/linh_thu/', '/ui/skills/', '/items/cong_phap/']) else None)
     local.proof.mock_ci_config(page, URL)
     local.proof.mock_supabase(page, 'beasts_' + label + '_' + str(time.time_ns()))
     local.proof.mock_ci_chat(page, URL)

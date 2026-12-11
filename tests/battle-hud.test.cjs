@@ -12,16 +12,79 @@ function fixture() {
   vm.runInNewContext(require('./helpers/client-source.js').clientSource('client/ui/battle-stage.js'),env);
   return { g, stage:UI.stage };
 }
-test('dock nhóm công pháp thành sách, giữ đúng chiêu, hồi chiêu và phím số trong bảng mở', () => {
+test('dock mở chung bảng công pháp, giữ đúng chiêu, hồi chiêu và phím số', () => {
   const {stage}=fixture();
   const rows=[0,1,2].map((n)=>({code:n<2?'BT-006':'BT-007',skillIndex:n<2?n:0,manualName:n<2?'Kiếm pháp':'Hộ thể',name:'Chiêu '+n,art:'',hint:'Uy lực',cost:'12 linh lực',cd:n===1?2:0,max:3,off:false}));
   const html=stage.commandDock({manuals:rows,artifacts:[{code:'PB-01',name:'Pháp ấn',meta:'Hộ thuẫn',cd:0,art:''}],items:[],act:'dungeonAct',attr:'move'});
-  assert.equal((html.match(/class="battle-dock-launch manual/g)||[]).length,2);
+  assert.equal((html.match(/class="battle-dock-launch manual/g)||[]).length,1);
+  assert.equal((html.match(/class="battle-technique-group"/g)||[]).length,2);
   assert.equal((html.match(/data-move="manual"/g)||[]).length,3);
   assert.match(html,/data-code="BT-006" data-skill-index="1" aria-keyshortcuts="2" disabled/);
   assert.match(html,/data-move="artifact" data-code="PB-01" aria-keyshortcuts="4"/);
-  assert.match(html,/data-battle-panel="manual-BT-006"[^>]*hidden/);
+  assert.match(html,/data-panel="manuals" data-battle-key="Q"[^>]*aria-controls="battle-panel-manuals"/);
+  assert.match(html,/data-battle-panel="manuals"[^>]*hidden/);
+  assert.match(html,/data-manual="BT-006"/);
+  assert.match(html,/data-manual="BT-007"/);
   assert.match(html,/data-panel="items"[^>]*aria-expanded="false"/);
+});
+test('lệnh đánh thường giữ trạng thái thể lực, rút lui gửi đúng lệnh của từng chế độ', () => {
+  const {stage}=fixture();
+  const dungeon=stage.commandDock({act:'dungeonAct',attr:'move',attackDisabled:true});
+  const attack=dungeon.match(/<button\b[^>]*data-battle-key="A"[^>]*>/)?.[0];
+  const retreat=dungeon.match(/<button\b[^>]*data-battle-key="D"[^>]*>/)?.[0];
+  assert.match(attack,/data-act="dungeonAct" data-move="attack"/);
+  assert.match(attack,/ disabled>/);
+  assert.match(retreat,/data-act="dungeonRetreat"/);
+  assert.doesNotMatch(retreat,/data-move=/);
+  const explore=stage.commandDock({}).match(/<button\b[^>]*data-battle-key="D"[^>]*>/)?.[0];
+  assert.match(explore,/data-act="battleAct" data-action="flee"/);
+});
+test('gom công pháp không đổi thứ tự phím số của từng chiêu', () => {
+  const {stage}=fixture();
+  const rows=[{code:'BT-006',skillIndex:0},{code:'BT-007',skillIndex:0},{code:'BT-006',skillIndex:1}]
+    .map(r=>({...r,manualName:r.code,name:'Chiêu',hint:'Uy lực',cost:'12 linh lực',cd:0,max:3,off:false}));
+  const html=stage.manualDeck(rows);
+  assert.match(html,/data-code="BT-006" data-skill-index="0" aria-keyshortcuts="1"/);
+  assert.match(html,/data-code="BT-007" data-skill-index="0" aria-keyshortcuts="2"/);
+  assert.match(html,/data-code="BT-006" data-skill-index="1" aria-keyshortcuts="3"/);
+});
+
+function pageFixture() {
+  const listeners={}, actions={}, clicks=[];
+  const buttons=Object.fromEntries(['Q','W','E','A','S','D'].map(key=>[key,{disabled:false,click(){clicks.push(key)}}]));
+  const body={innerHTML:'',contains:()=>false,querySelectorAll:()=>[],querySelector:selector=>buttons[selector.match(/data-battle-key="([A-Z])"/)?.[1]]};
+  const nodes={battlePageBody:body,battlePage:{hidden:true,contains:()=>true},game:{},bpTitle:{},bpSub:{},modalLayer:{hidden:true}};
+  const state={created:true,exploration:{active:{start:1,battle:{}}}};
+  const UI={s:()=>state,kit:{$:id=>nodes[id]},action:(name,fn)=>{actions[name]=fn},go(){},
+    exploreBattle:{meta:()=>({}),html:()=>''},screens:{combat:{signature:()=>'',update(){}}}};
+  const document={activeElement:null,body:{classList:{add(){},remove(){}}},addEventListener:(name,fn)=>{(listeners[name]||=[]).push(fn)}};
+  const env={HU_UI:UI,document};env.window=env;
+  vm.runInNewContext(require('./helpers/client-source.js').clientSource('client/ui/battle-page.js'),env);
+  UI.battlePage.sync(true);
+  const press=(key,extra={})=>{
+    const e={key,target:{closest:()=>null},preventDefault(){this.defaultPrevented=true},stopImmediatePropagation(){this.stopped=true},...extra};
+    for(const listener of listeners.keydown){listener(e);if(e.stopped)break;}
+    return e;
+  };
+  return {UI,nodes,buttons,clicks,press};
+}
+test('phím lệnh giao chiến kích hoạt cùng nút đang hiển thị', () => {
+  const {press,clicks}=pageFixture();
+  for(const key of ['q','w','e','a','s','d']) {
+    const e=press(key);
+    assert.equal(e.defaultPrevented,true);
+    assert.equal(e.stopped,true);
+  }
+  assert.deepEqual(clicks,['Q','W','E','A','S','D']);
+});
+test('phím lệnh bỏ qua nhập liệu, cửa sổ phủ, phím giữ và lệnh bị khóa', () => {
+  const {UI,nodes,buttons,press,clicks}=pageFixture();
+  for(const extra of [{repeat:true},{isComposing:true},{ctrlKey:true},{altKey:true},{metaKey:true},{defaultPrevented:true},{target:{closest:()=>({})}}]) press('a',extra);
+  buttons.A.disabled=true;press('a');buttons.A.disabled=false;
+  nodes.modalLayer.hidden=false;press('a');nodes.modalLayer.hidden=true;
+  press('z');
+  UI.battlePage.leave(false);press('a');
+  assert.deepEqual(clicks,[]);
 });
 test('gỡ hồ sơ và dải trạng thái khỏi sân khấu, quái vẫn chọn kỹ năng', () => {
   const {g,stage}=fixture(), enemy={profileId:'boss_1',name:'Hàn Băng Cự Lang',atk:120,def:60};

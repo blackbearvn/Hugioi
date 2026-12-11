@@ -25,8 +25,11 @@ def enter(page, name):
         page.wait_for_function("()=>{const v=id=>{const e=document.getElementById(id);return e&&!e.hidden&&e.offsetParent!==null};return v('mainMenu')||v('welcome')||v('game')}", timeout=30000)
         if page.locator('#mainMenu').is_visible(): page.locator('#menuStart').click()
         page.locator('#welcome').wait_for(state='visible', timeout=20000)
+    # Màn tạo bắt đầu ở bước chọn đạo lộ trên cả máy tính và điện thoại.
+    if page.evaluate("()=>!!window.HU_UI?.createSlides?.enabled"):
+        page.evaluate("()=>HU_UI.createSlides.go(2,true)")
     page.locator('#nameInput').fill(name)
-    # Điện thoại: màn tạo là các trang trượt, sang trang thiên phú trước khi phân bổ điểm.
+    # Sang trang thiên phú trước khi phân bổ điểm.
     if page.evaluate("()=>!!(window.HU_UI&&HU_UI.createSlides&&HU_UI.createSlides.enabled)"):
         page.evaluate("()=>HU_UI.createSlides.go(3,true)"); page.wait_for_timeout(800)
     for _ in range(8): page.locator('#statGrid .stat-pm[data-delta="1"]:not([disabled])').first.click()
@@ -43,12 +46,8 @@ def skip_intro(pg):
     if g.count():
         try: g.click(timeout=3000)
         except Exception: pass
-    # Luồng mở đầu (đường lên tông môn → sư huynh → Linh Hồ) là hội thoại toàn màn hình: Esc để bỏ qua.
-    for _ in range(60):
-        if not pg.locator('.hu-scene:visible').count(): break
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(250)
     if not pg.locator('#menu button:not(.menu-toggle)').first.is_visible() and pg.locator('#menu .menu-toggle').count():
-        pg.locator('#menu .menu-toggle').click(); pg.wait_for_timeout(400)  # Esc có thể đã thu gọn menu
+        pg.locator('#menu .menu-toggle').click(); pg.wait_for_timeout(400)  # menu có thể đang thu gọn
     pg.locator('#menu button').first.wait_for(state='visible', timeout=25000)
 import json
 def session(w,h,name,cb):

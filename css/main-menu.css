@@ -55,7 +55,7 @@
 #menuSettingsBack { min-height: 44px; padding: 8px 20px; color: var(--mm-paper); font: 400 22px var(--display); cursor: pointer; }
 #menuSettingsBack:hover { border-color: var(--mm-bronze); color: #f3dca2; }
 #mainMenu #menuTitle:focus, #mainMenu #menuTitle:focus-visible { outline: none; }
-#mainMenu :focus-visible, #backToMenu:focus-visible { outline: 2px solid #ffe3a3; outline-offset: 3px; }
+#mainMenu :focus-visible { outline: 2px solid #ffe3a3; outline-offset: 3px; }
 
 @media (max-width: 600px) {
   #mainMenu { justify-items: center; align-items: end; padding: 24px 20px calc(28px + env(safe-area-inset-bottom));

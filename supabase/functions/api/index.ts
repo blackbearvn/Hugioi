@@ -246,7 +246,6 @@ export async function handleApi(req: Request): Promise<Response> {
       case 'commands': result = await service.command(ownerId, route.id, body); break;
       case 'pause': result = await service.pause(ownerId, route.id); break;
       case 'daily': result = await dailyService.daily(ownerId); break;
-      case 'dailyClaim': result = await dailyService.claimQuest(ownerId, body); break;
       case 'dailyCheckin': result = await dailyService.checkIn(ownerId, body); break;
       case 'mail': result = await dailyService.mail(ownerId); break;
       case 'mailClaim': result = await dailyService.claimMail(ownerId, body); break;

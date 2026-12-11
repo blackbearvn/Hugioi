@@ -1,30 +1,21 @@
-/* Miền luật: world — nhiệm vụ, kỳ ngộ thủ công, tông môn và thế mạnh linh căn. */
+/* Miền luật: world — kỳ ngộ thủ công, tông môn và thế mạnh linh căn. */
 const root = typeof window !== 'undefined' ? window : globalThis;
 
   const domain = 'world';
   const commands = Object.freeze([
-    'claimQuest', 'claimFragments', 'manualEncounter', 'measureRoots', 'switchBranch', 'sectTrial', 'joinSect', 'leaveSect', 'donateSect',
-    'setBlessing', 'setSectRepeat', 'startSectMission', 'claimSectMission', 'abortSectMission',
-    'buySect', 'storyMark'
+    'claimFragments', 'manualEncounter', 'measureRoots', 'switchBranch', 'sectTrial', 'joinSect', 'leaveSect', 'donateSect',
+    'setBlessing', 'buySect'
   ]);
 
   function install(API) {
     const H = API, F = H.F, {
-      ITEMS, QUESTS, item,
+      ITEMS, item,
       ELEMENT_NAMES, BEATS,
-      SECTS, SECT_RANKS, SECT_MISSIONS, SECT_SHOP
+      SECTS, SECT_RANKS, SECT_SHOP
     } = H;
     const at = (game, now) => Number.isFinite(now) ? now : game.s.lastUpdate;
     const pick = (xs, rng) => xs[Math.min(xs.length - 1, Math.floor(rng() * xs.length))];
     const sectDefault = H.sectDefault;
-    /* Một lệnh tự sự thuộc đúng miền world, không trao bất kỳ tài nguyên nào. */
-    const storyById = Object.fromEntries([
-      ...Object.entries(H.STORY.NPCS).flatMap(([npcId, tiers]) =>
-        Object.entries(tiers).map(([tier, entry]) => [entry.id, {
-          ...entry, npcId, minAffinity: { stranger: 0, familiar: 20, confidant: 55 }[tier]
-        }]))
-    ]);
-
     Object.assign(H.Game.prototype, /** @type {ThisType<GameHost>} */ ({
       featureOpen(id) {
         const f = H.FEATURES[id];
@@ -34,58 +25,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         const f = H.FEATURES[id];
         if (!f) throw Error('Tính năng không tồn tại.');
         if (this.s.realm < f.realm) throw Error(f.label + ' mở ở cảnh giới ' + F.REALMS[f.realm] + '.');
-      },
-      storyMark(payload) {
-        const entry = Object.hasOwn(storyById, payload.id) ? storyById[payload.id] : null;
-        if (!entry) throw Error('Không tìm thấy trang Thiên Thư này.');
-        if (entry.unlock && this.s.realm < entry.unlock.realm)
-          throw Error('Cảnh giới chưa đủ để đọc chương này.');
-        if (entry.npcId && (this.s.npcAffinities[entry.npcId] || 0) < entry.minAffinity)
-          throw Error('Thiện cảm chưa đủ để nghe câu chuyện này.');
-        if (payload.option !== undefined) {
-          if (!entry.choices?.some(choice => choice.id === payload.option))
-            throw Error('Lời đáp không hợp lệ.');
-          if (this.s.story.flags[payload.id] && this.s.story.flags[payload.id] !== payload.option)
-            throw Error('Lời đã ghi vào Thiên Thư không thể đổi.');
-          this.s.story.flags[payload.id] = payload.option;
-        }
-        this.s.story.read[payload.id] = true;
-        return { id: payload.id, option: this.s.story.flags[payload.id] || null };
-      },
-      claimQuest(payload) {
-        const s = this.s, novice = H.NOVICE_QUESTS.find(q => q.id === payload.id);
-        if (novice) {
-          const info = this.noviceQuestInfo();
-          if (!info.quest || info.quest.id !== novice.id || !info.ready) throw Error('Chưa thể nhận thưởng nhiệm vụ tân thủ.');
-          s.stone += novice.stone;
-          this.add(novice.item, novice.qty);
-          s.claimed.push(novice.id);
-          this.log('Hoàn thành nhiệm vụ tân thủ: ' + novice.name + '.');
-          return [novice.id, novice.name, 1, novice.stone, novice.item, novice.qty];
-        }
-        const q = QUESTS.find(q => q[0] === payload.id);
-        if (!q || s.claimed.includes(q[0]) || s.progress[q[0]] < q[2]) throw Error('Chưa thể nhận thưởng.');
-        s.stone += q[3];
-        this.add(q[4], q[5]);
-        s.claimed.push(q[0]);
-        return q;
-      },
-      noviceQuestInfo() {
-        const s = this.s, index = H.NOVICE_QUESTS.findIndex(q => !s.claimed.includes(q.id));
-        if (index < 0) return { quest: null, index: H.NOVICE_QUESTS.length, ready: false };
-        const def = H.NOVICE_QUESTS[index];
-        const q = s.path === 'the' && def.bodyText ? { ...def, ...def.bodyText } : def;
-        const done = {
-          novice_meditate: s.progress.meditate >= 60,
-          novice_sect: s.sect.joined,
-          novice_mission: s.sect.missionsDone >= 1,
-          novice_explore: !!s.exploration.last,
-          novice_alchemy: s.progress.alchemy >= 1,
-          novice_stage: s.realm > 0 || s.stage >= 3,
-          novice_peak: s.realm > 0 || s.stage >= F.STAGES[0],
-          novice_foundation: s.realm >= 1
-        };
-        return { quest: q, index, ready: !!done[q.id] };
       },
       borrowSectBook(payload) {
         const s = this.s, book = H.SECT_BOOKS.find(b => b.id === payload.id);
@@ -244,8 +183,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         if (Object.hasOwn(payload, 'bodyElement')) throw Error('Thể tu không còn chọn dạng nguyên tố riêng.');
         if (s.branch === branch) throw Error('Đang ở đúng nhánh này.');
         if (s.realm < 1) throw Error('Phải đạt ' + (body ? H.F.BODY.REALMS[1].name : 'Trúc Cơ') + ' mới đủ căn cơ đổi nhánh.');
-        if (s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.retreat?.active || s.sect?.mission || s.craftQueue?.length)
-          throw Error('Đang có hoạt động: hãy hoàn tất lịch luyện, bí cảnh, bế quan, ủy thác hoặc luyện đan trước khi đổi nhánh.');
+        if (s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.retreat?.active || s.craftQueue?.length)
+          throw Error('Đang có hoạt động: hãy hoàn tất lịch luyện, bí cảnh, bế quan hoặc luyện đan trước khi đổi nhánh.');
         if (now < this.branchSwitchReadyAt()) throw Error('Nhánh vừa đổi; hãy chờ thêm ' + Math.ceil((this.branchSwitchReadyAt() - now) / 3600000) + ' giờ.');
         const cost = this.branchSwitchCost();
         this.spend(cost);
@@ -297,11 +236,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         if (!disciple) throw Error(d.name + ' không nhận linh căn này; hãy thử tông môn khác hoặc tiếp tục làm Tán tu.');
         this.s.sect = { ...sectDefault(), joined: true, id, discipleClass: disciple.id };
         this.karmaFlag('gia_nhap_tong_mon', id, 'Gia nhập ' + d.name + ' với tư cách ' + disciple.name);
-        this.log('Gia nhập ' + d.name + ' · ' + disciple.name + ' · được hưởng ' + F.currency(this.s.realm).name.toLocaleLowerCase('vi-VN') + ' định kỳ và nhận ủy thác tông môn.');
+        this.log('Gia nhập ' + d.name + ' · ' + disciple.name + ' · được hưởng ' + F.currency(this.s.realm).name.toLocaleLowerCase('vi-VN') + ' định kỳ.');
         return { ...d, disciple };
       },
       leaveSect() {
-        if (this.s.sect.mission) throw Error('Hãy hoàn tất hoặc hủy nhiệm vụ trước.');
         const id = this.s.sect.id;
         this.s.sect = sectDefault();
         this.karmaFlag('roi_bo_tong_mon', id, 'Rời tông môn ' + (SECTS.find(x => x.id === id)?.name || id));
@@ -318,77 +256,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         if (!this.s.sect.joined) throw Error('Chưa nhập tông.');
         this.s.sect.blessing = payload.enabled;
         return payload.enabled;
-      },
-      setSectRepeat(payload) {
-        if (!this.s.sect.joined) throw Error('Chưa nhập tông.');
-        this.s.sect.repeat = payload.enabled;
-        return payload.enabled;
-      },
-      sectMissions(all = false) {
-        return SECT_MISSIONS.filter(m => (!m.sect || m.sect === this.s.sect.id) && (all || (m.minRealm <= this.s.realm && m.tier <= this.sectRank().tier)));
-      },
-      featuredMission(now = this.s.lastUpdate) {
-        const list = this.sectMissions().filter(m => !m.legacy);
-        const offset = Math.max(0, SECTS.findIndex(x => x.id === this.s.sect.id)) * 7;
-        return list[(Math.floor(now / 864e5) + offset) % list.length] || null;
-      },
-      missionChance(def) {
-        if (def.legacy) return 1;
-        const st = F.stats(this.s.realm, this.s.stage - 1), baseline = F.combat_power(st.HP, st.ATK, st.DEF);
-        return Math.max(.1, Math.min(.98, .68 + .14 * this.stats().CP / baseline - .035 * (def.tier - 1) + (this.s.talent[def.stat] || 0) * .012));
-      },
-      _startSectMission(id, now) {
-        const s = this.s, def = this.sectMissions().find(m => m.id === id);
-        if (!s.sect.joined) throw Error('Chưa nhập tông.');
-        if (s.sect.mission || s.dungeon.active || s.dungeon.run) throw Error('Hãy hoàn tất chuyến bí cảnh hoặc nhiệm vụ đang nhận.');
-        if (!def) throw Error('Nhiệm vụ chưa mở.');
-        if (s.hp < this.stats().HP * .4) throw Error('Cần ít nhất 40% sinh lực.');
-        s.sect.mission = {
-          id, start: now, end: now + def.seconds * 1000, realm: s.realm, stage: s.stage,
-          featured: this.featuredMission(now)?.id === id, chance: this.missionChance(def)
-        };
-        this.log('Nhận nhiệm vụ tông môn: ' + def.name + '.');
-        return s.sect.mission;
-      },
-      startSectMission(payload, now) { return this._startSectMission(payload.id, at(this, now)); },
-      abortSectMission() {
-        this.s.sect.mission = null;
-        this.s.sect.repeat = false;
-        this.log('Hủy nhiệm vụ tông môn, không nhận thưởng.');
-      },
-      _claimSectMission(now) {
-        const s = this.s, m = s.sect.mission;
-        if (!m) throw Error('Chưa nhận nhiệm vụ tông môn.');
-        if (now < m.end) throw Error('Nhiệm vụ chưa hoàn thành.');
-        const def = SECT_MISSIONS.find(d => d.id === m.id), previous = this.sectRank().index;
-        const success = def.legacy || this.rng() < m.chance;
-        const excellent = success && !def.legacy && this.rng() < .08 + s.talent.phucDuyen * .01;
-        const mult = (m.featured ? 1.5 : 1) * (excellent ? 2 : 1);
-        const contribution = success ? Math.round(def.contribution * mult) : 0;
-        const stone = success && !def.legacy ? F.income_rate(m.realm) * def.seconds * .25 * mult : 0;
-        const exp = success && !def.legacy ? this.gainExp(F.base_rate(m.realm) * def.seconds * .18 * mult) : 0;
-        if (success) { this.addContribution(contribution); s.adventurePoints = Math.min(1e9, (s.adventurePoints || 0) + contribution); s.stone += stone; s.sect.missionsDone++; }
-        else { s.hp = Math.max(1, s.hp - this.stats().HP * .1); s.sect.repeat = false; }
-        s.sect.mission = null;
-        const text = def.name + (success ? (excellent ? ' · xuất sắc' : ' · hoàn thành') + ' · cống hiến +' + contribution + ', điểm lịch luyện +' + contribution + ', ' + F.format_linh_thach(stone, s.realm) + ', tu vi +' + F.fmt(exp) : ' · thất bại, mất 10% sinh lực tối đa.') + (m.featured ? ' · ủy thác nổi bật ×1,5.' : '.');
-        const result = { id: def.id, at: now, success, contribution, stone, exp, text };
-        s.sect.last = result;
-        this.log('Tông môn · ' + text);
-        if (this.sectRank().index > previous) this.log('Được sắc phong chức vị tông môn: ' + this.sectRank().name + '.');
-        return { ...result, def };
-      },
-      claimSectMission(payload, now) { return this._claimSectMission(at(this, now)); },
-      finishSect(now, offline) {
-        const x = this.s.sect;
-        if (!x.repeat || !x.mission || x.mission.end > now) return null;
-        const result = this._claimSectMission(now);
-        if (!offline && result.success && this.s.hp >= this.stats().HP * .4) {
-          if (this.s.craftQueue.length || this.s.dungeon.active || this.s.dungeon.run || this.s.exploration?.active) {
-            x.repeat = false;
-            this.log('Tạm dừng tự nhận ủy thác vì đạo thân đang làm việc khác.');
-          } else this._startSectMission(result.id, now);
-        }
-        return result;
       },
       sectShopOffer(id) {
         const d = SECT_SHOP.find(x => x.id === id);

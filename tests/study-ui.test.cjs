@@ -12,7 +12,7 @@ function fixture() {
     HU_REMOTE_STORE: { createStore: () => ({ dispatch() {}, preference() {} }) } };
   env.window = env;
   for (const file of ['client/ui/core.js', 'client/ui/screens/idle.js']) vm.runInNewContext(clientSource(file), env);
-  const ui = env.HU_UI; ui.toast = () => {}; ui.refresh = () => {}; ui.current = 'retreat';
+  const ui = env.HU_UI; ui.toast = () => {}; ui.go = () => {}; ui.refresh = () => {}; ui.current = 'retreat';
   return { g, key, ui };
 }
 test('Bế quan cho chọn sách dự phòng, hiện đánh đổi/ETA và nguồn hỗ trợ dù tu vi đầy', () => {

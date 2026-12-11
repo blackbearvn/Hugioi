@@ -91,16 +91,6 @@ test('ma khí lộ ra: Thanh Vân trục xuất, Huyết Sát thưởng cống h
   assert.ok(g.s.karma.flags.huyet_sat_hoan_nghenh);
 });
 
-test('ma khí đã lộ khiến NPC chính đạo từ chối giao dịch', async () => {
-  const { g } = await fresh();
-  g.s.demon = { active: true, origin: 'heart_demon', path: g.s.path, known: true, at: g.s.lastUpdate };
-  g.s.stone = 1e12;
-  assert.throws(() => g.npcOffer({ id: 'NPC002' }), /ma khí/i);
-  const gift = H.DESIGN.npc.NPC002.likes;
-  g.add(gift);
-  assert.throws(() => g.npcGift({ id: 'NPC002', code: gift }), /ma khí/i);
-});
-
 test('Ma kỹ mỗi đạo lộ dùng đúng chiêu của đạo lộ đó', async () => {
   for (const path of ['the', 'phap', 'kiem']) {
     const { g, now } = await fresh();

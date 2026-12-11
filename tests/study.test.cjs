@@ -109,7 +109,7 @@ test('Điều kiện sách, cao nhân, cảnh giới và hoạt động được
   assert.throws(() => g.studyMentor({ id: tooLow.id, code: key, action: 'lecture' }, NOW), /cao nhân|cảnh giới|phạm vi/);
   assert.throws(() => g.buyStudyItem({ code: 'GFT-STUDY-006' }, NOW), /cảnh giới/i);
   const bag = structuredClone(g.s.bag), stone = g.s.stone;
-  g.s.sect.mission = { id: 'busy' };
+  g.s.exploration.active = { id: 'busy' };
   assert.throws(() => g.buyStudyItem({ code: 'PILL-STUDY-001' }, NOW), /hoạt động|ủy thác/);
   assert.deepEqual(g.s.bag, bag); assert.equal(g.s.stone, stone);
 });

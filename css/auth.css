@@ -4,10 +4,10 @@
    Không dùng thẻ kính, không khung chín vùng cho biểu mẫu này. */
 
 .auth-gate {
-  --auth-ink:#05080d;
+  --auth-ink:#04060b;
   --auth-paper:#f1e7d1;
   --auth-muted:#cbc3b1;
-  --auth-dim:#9ca096;
+  --auth-dim:#a8ab9e;
   --auth-bronze:#c9a24e;
   --auth-bronze-hi:#e9ca83;
   --auth-rule:rgba(201,162,78,.28);
@@ -265,7 +265,7 @@ body.device-reduced-motion .auth-type-caret { display:none; }
 }
 .auth-form input:not([type="checkbox"]):not([type="radio"]):hover { border-color:rgba(201,162,78,.48); }
 .auth-form input:not([type="checkbox"]):not([type="radio"]):focus { outline:none; border-color:var(--auth-bronze-hi); background:rgba(4,7,11,.96); box-shadow:0 0 0 3px rgba(201,162,78,.15),inset 0 1px 0 rgba(255,255,255,.05); }
-.auth-form input::placeholder { color:#969b92; opacity:1; }
+.auth-form input::placeholder { color:#a6ab9d; opacity:1; }
 .auth-form input:-webkit-autofill,
 .auth-form input:-webkit-autofill:hover,
 .auth-form input:-webkit-autofill:focus {

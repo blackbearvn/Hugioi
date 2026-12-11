@@ -5,7 +5,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   const H = root.HU_GAME, F = H.F, A = root.HU_ASSETS;
 
   const { $, esc, clamp, num, money, moneyNumber, moneyHTML, coinLabel, pct, duration, row, btn, img, codeAttr, bar, card, empty, live } = UI.kit;
-  const { QUESTS } = UI.data;
 
   function pillsBy(effect) {
     const s = UI.s();
@@ -16,7 +15,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
 
   function nearGoals() {
     const s = UI.s(), g = UI.g(), need = g.need(), goals = [];
-    const novice = g.noviceQuestInfo();
     if (s.completed) goals.push({ icon: '☯', text: 'Đã chứng đạo. Đạo quả kiếp này đã viên mãn.', go: 'meta:destiny', cta: 'Thiên mệnh' });
     else if (s.qi >= need) {
       const odds = g.breakthroughOdds();
@@ -25,26 +23,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     else goals.push({ icon: '☯', text: `Còn khoảng ${duration(F.time_to_goal(need, s.qi, g.rate()))} tu luyện để ${g.isPeakStage() ? 'đủ căn cơ vượt đại cảnh giới' : 'tự vượt sang tầng kế tiếp'}.`, go: 'character:skills', cta: 'Công pháp' });
     const life = g.lifeInfo();
     if (!s.completed && (life.left <= 40 || life.seconds <= 1800)) goals.unshift({ icon: '⌛', text: `Thọ nguyên còn ${num(Math.floor(life.left))} năm, khoảng ${duration(life.seconds)} nữa sẽ tọa hóa${Number.isFinite(life.safeSeconds) ? ` (vắng mặt quá ${duration(life.safeSeconds)} cũng tọa hóa)` : ''}.`, go: 'character:bag', cta: 'Hành trang' });
-    const claimable = QUESTS.filter(q => !s.claimed.includes(q[0]) && s.progress[q[0]] >= q[2]).length;
-    if (novice.quest) goals.unshift({ icon: '✦', text: novice.ready ? `Đã hoàn thành: ${esc(novice.quest.name)}. Hãy nhận thưởng.` : `Tân thủ ${novice.index + 1}/${H.NOVICE_QUESTS.length}: ${esc(novice.quest.goal)}.`, go: novice.ready ? 'quests' : novice.quest.go, cta: novice.ready ? 'Nhận thưởng' : 'Thực hiện' });
-    if (claimable) goals.push({ icon: '✦', text: `${claimable} nhiệm vụ đã đủ điều kiện nhận thưởng.`, go: 'world:quests', cta: 'Nhận' });
     const job = s.craftQueue[0];
     if (job) goals.push({ icon: '⚗', text: `Mẻ đan ${esc(H.item(job.code).name)} sẽ hoàn thành sau ${live(job.end)}.`, go: 'craft:dan', cta: 'Nghề phụ' });
     const plot = [...s.garden].sort((a, b) => a.end - b.end)[0];
     if (plot) goals.push({ icon: '❀', text: `Linh điền: ${esc(H.item(plot.herb).name)} chín sau ${live(plot.end)}.`, go: 'craft:dien', cta: 'Linh điền' });
     if (!Object.keys(s.learned).length && Object.keys(s.bag).some(k => H.item(k)?.kind === 'BT')) goals.push({ icon: '✧', text: 'Có công pháp trong túi chưa lĩnh ngộ.', go: 'character:bag', cta: 'Hành trang' });
-    if (!s.sect.joined) goals.push({ icon: '⌂', text: 'Gia nhập tông môn để tích lũy ' + F.currency(s.realm).name.toLocaleLowerCase('vi-VN') + ' và nhận ủy thác.', go: 'world:sect', cta: 'Tông môn' });
+    if (!s.sect.joined) goals.push({ icon: '⌂', text: 'Gia nhập tông môn để tích lũy ' + F.currency(s.realm).name.toLocaleLowerCase('vi-VN') + ' định kỳ.', go: 'world:sect', cta: 'Tông môn' });
     return goals.slice(0, 3);
-  }
-
-  function qiCard() {
-    const body = UI.s().path === 'the';
-    return card(body ? 'Khí huyết tích lũy' : 'Tu vi tích lũy', `
-      <div class="big-number" id="idleQi">0 / 0</div>
-      ${bar(0, 'qi', 'idleQiBar')}
-      ${row('Còn lại', '<span id="idleEta">—</span>')}
-      ${row('Xác suất đột phá', '<span id="idleChance">—</span>')}
-      ${row(body ? 'Rèn thân' : 'Thiên kiếp', `<span id="idlePity">${body ? 'Đại bại có nguy cơ tọa hóa' : 'Hộ kiếp không đủ sẽ tọa hóa'}</span>`)}`, { eyebrow: 'Đạo cảnh', cls: 'qi-card' });
   }
 
   function boostCard() {
@@ -57,21 +42,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const coin = F.currency(s.realm);
     const coins = F.ABSORB_COUNTS.map(count => btn('Hấp thu ' + moneyHTML(coin.value * count), 'absorb', `data-index="${coin.index}" data-count="${count}"`, s.stone < coin.value * count || s.qi >= g.need(), 'btn-outline')).join('');
     return card('Bồi dưỡng đạo cơ', upgrade + (pills || '<p class="info-note">Chưa có đan bồi dưỡng căn cơ trong túi. Mua ở Thế giới → Tàng Bảo Các hoặc tự luyện ở Nghề phụ.</p>') + `<div class="action-group coin-row">${coins}</div>`, { eyebrow: 'Đan dược, tụ linh' });
-  }
-
-  function manualsCard() {
-    const s = UI.s(), room = H.MANUALS.slots(s.realm);
-    const slots = (sc, mark) => {
-      const mine = s.activeManuals.filter(k => H.MANUALS.school(H.item(k)) === sc);
-      return Array.from({ length: room[sc] }, (_, i) => {
-        const key = mine[i];
-        if (!key) return `<button class="manual-slot empty" data-go="character:skills"><span>＋</span><small>${mark} · ô trống</small></button>`;
-        const x = H.item(key), cast = sc === 'ngoai' ? btn('Thi triển', 'castManual', codeAttr(key), false, 'btn-outline') : '';
-        return `<div class="manual-slot">${img(key)}<div><b>${UI.kit.itemName(x)}</b><small>${mark} · thuần thục ${pct(s.learned[key])}</small>${bar(s.learned[key] * 100)}</div>${cast}</div>`;
-      }).join('');
-    };
-    return card('Công pháp đang vận', `<div class="manual-slots">${slots('ngoai', 'Ngoại tu')}${slots('noi', 'Nội tu')}</div><p class="info-note">Ngoại tu dùng để xuất chiêu, có thể tự thi triển khi bật tự động dùng chiêu. Nội tu trợ lực khi vận hành. Tu luyện giúp tăng thuần thục.</p>`,
-      { eyebrow: 'Truyền thừa', aside: '<button class="text-btn" data-go="character:skills">Quản lý ›</button>' });
   }
 
   function goalsCard() {
@@ -110,25 +80,31 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       '<p class="info-note">Giảng giải đúng cuốn và phẩm đã chọn: +30% trong 120 phút tham ngộ, kết thúc khi sách đạt 100%. Truyền dạy cần sách 100%, +1 Ngộ Tính hậu thiên một lần mỗi kiếp.</p><div class="study-actions">' +
       btn('Giảng đạo · ' + moneyHTML(m.cost), 'studyMentor', 'data-id="' + esc(m.id) + '" data-code="' + esc(code) + '" data-action="lecture"', !!blocked || !!s.study.lecture || info.mastery >= 1 || s.stone < m.cost, 'btn-outline') +
       btn(m.transmitted ? 'Đã nhận truyền dạy' : 'Truyền dạy · ' + moneyHTML(m.transmissionCost), 'studyMentor', 'data-id="' + esc(m.id) + '" data-code="' + esc(code) + '" data-action="transmission"', !!blocked || m.transmitted || info.mastery < 1 || insight.acquired >= 10 || s.stone < m.transmissionCost, 'btn-outline') + '</div></div>').join('') : '';
-    return selection + row('Ngộ Tính bẩm sinh', num(insight.innate) + '/8') + row('Ngộ Tính hậu thiên', num(insight.acquired) + '/10 · kiếp hiện tại') +
+    const mastery = code ? '<div class="study-mastery"><span>Thuần thục <b>' + pct(info.mastery) + '</b></span>' +
+      '<div class="meter-bar" role="progressbar" aria-label="Thuần thục công pháp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(info.mastery * 100) + '"><i style="width:' + clamp(info.mastery * 100, 0, 100) + '%"></i></div></div>' : '';
+    return '<div class="study-selected">' + (code ? img(code, 'study-book-art') : '') + '<div>' + selection + mastery + '</div></div>' +
+      (code ? '<dl class="study-facts"><div><dt>Dự kiến viên mãn</dt><dd>' + (info.mastery >= 1 ? 'Đã đạt 100%' : duration(info.seconds)) + '</dd></div>' +
+        '<div><dt>Hỗ trợ cuốn này</dt><dd>+' + pct(info.temporary) + '</dd></div></dl>' : '') +
+      '<p class="study-tradeoff">Học ×2 · Tu vi/khí huyết còn 25% · Tự xuất quan khi đạt 100%</p>' + studySupports() +
+      '<details class="study-details" data-study-details="insight"' + (UI.view.studyInsightOpen ? ' open' : '') + '><summary>Ngộ tính và tốc độ học</summary>' +
+      row('Ngộ Tính bẩm sinh', num(insight.innate) + '/8') + row('Ngộ Tính hậu thiên', num(insight.acquired) + '/10 · kiếp hiện tại') +
       row('Thiên Mệnh Các', '+' + pct(insight.pavilion) + ' tốc độ học') + row('Thưởng học lâu dài', '+' + pct(insight.permanent) + ' · tối đa 100%') +
-      (code ? row('Thuần thục', pct(info.mastery)) + row('Dự kiến viên mãn', info.mastery >= 1 ? 'Đã đạt 100%' : duration(info.seconds)) +
-        row('Hỗ trợ cuốn này', '+' + pct(info.temporary) + ' · tối đa 50%') +
-        (info.catchup > 1 ? row('Học sách thấp bậc', '×' + num(info.catchup)) : '') : '') + studySupports() +
-      '<p class="info-note">Tập trung một cuốn, kể cả sách chưa vận hành: tốc độ nền ×2; tu vi/khí huyết còn 25%, thọ nguyên vẫn trôi. Sách khác tạm ngừng tăng thuần thục. Tự xuất quan khi đạt 100%. Thời gian dự kiến đã tính lúc hỗ trợ hết hiệu lực.</p>' +
+      (info.catchup > 1 ? row('Học sách thấp bậc', '×' + num(info.catchup)) : '') +
+      '<p class="info-note">Chỉ cuốn đang chọn tăng thuần thục, kể cả khi chưa vận hành. Hỗ trợ tạm thời tối đa 50%. Dự kiến viên mãn đã tính lúc hỗ trợ hết hiệu lực.</p></details>' +
       '<details class="study-details" data-study-details="sources"' + (UI.view.studySourcesOpen ? ' open' : '') + '><summary>Kỳ trân và đan hỗ trợ</summary>' + sources + '<button class="text-btn" data-go="craft:dan">Tự luyện Thanh Tâm Ngộ Pháp Đan ›</button></details>' +
       '<details class="study-details" data-study-details="mentors"' + (UI.view.studyMentorsOpen ? ' open' : '') + '><summary>Thỉnh giáo cao nhân</summary>' + (mentors || '<p class="info-note">Chưa có cao nhân phù hợp với công pháp đã chọn.</p>') + '</details>';
   }
 
   function retreatCard() {
     const s = UI.s(), g = UI.g(), retreat = s.retreat || {}, active = retreat.active, report = retreat.report;
-    const note = '<p class="info-note">Chỉ tính khi thẻ game đang hiển thị và có kết nối. Bế quan không tự vượt đại cảnh giới; thọ nguyên vẫn trôi trong lúc tu hành.</p>';
+    const note = '<p class="retreat-caution">Thọ nguyên vẫn trôi · Cần giữ thẻ game hiển thị và có kết nối</p>' +
+      '<details class="retreat-help"><summary>Quy tắc bế quan</summary><p class="info-note">Bế quan không tự vượt đại cảnh giới. Xuất quan để chuẩn bị độ kiếp khi căn cơ viên mãn.</p></details>';
     if (active) return card(active.mode === 'study' ? 'Bế quan tham ngộ' : 'Bế quan tu luyện',
       row('Thời gian còn lại', live(active.end)) + row('Đã tu luyện', duration(active.seconds)) +
       (active.mode === 'study' ? row('Công pháp', esc(H.item(active.code)?.name)) + row('Thuần thục', pct(active.masteryStart) + ' → ' + pct(s.learned[active.code])) + bar(s.learned[active.code] * 100) +
         row('Dự kiến viên mãn', duration(g.studyInfo(active.code).seconds)) + studySupports() + '<p class="info-note">Tu vi/khí huyết còn 25%. Tự xuất quan khi công pháp đạt 100%.</p>' : '') +
       row('Căn cơ tích lũy', num(active.exp)) + note +
-      btn('Kết thúc bế quan', 'retreatStop', '', false, 'btn-outline'), { eyebrow: 'Phiên đang diễn ra' });
+      btn('Kết thúc bế quan', 'retreatStop', '', false, 'btn-outline'), { eyebrow: 'Phiên đang diễn ra', cls: 'retreat-console is-active' });
     if (report) {
       const reasons = { finished: 'Đã hết thời gian', ready: 'Căn cơ viên mãn · cần chuẩn bị vượt cảnh',
         manual: 'Đã kết thúc theo yêu cầu', death: 'Đạo thân tọa hóa', life: 'Dừng vì thọ nguyên còn dưới 5 phút', mastered: 'Công pháp đã thuần thục 100%' };
@@ -141,36 +117,50 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         row('Vật phẩm', loot || 'Không có') + (events ? '<ul class="retreat-events">' + events + '</ul>' : '') +
         (report.reason === 'ready' ? '<button class="btn btn-outline" data-go="tribulation">Chuẩn bị độ kiếp</button>' : '') +
         btn('Đã xem ghi chép', 'retreatAcknowledge', '', false, 'btn-gold') + note,
-      { eyebrow: 'Kết quả bế quan' });
+      { eyebrow: 'Kết quả bế quan', cls: 'retreat-console retreat-report' });
     }
     const study = UI.view.retreatMode === 'study';
-    const preparation = study ? studyPreparation() : '<p>Chọn thời lượng nhập định. Khi xuất quan, hãy xem ghi chép tu hành.</p>';
-    const blocked = s.progress.meditate < 60 ? 'Tu luyện trực tuyến đủ 60 giây để mở bế quan.'
-      : s.completed ? 'Đạo quả kiếp này đã viên mãn.'
+    const preparation = study ? studyPreparation() : '<div class="retreat-intent"><span class="retreat-intent-icon" aria-hidden="true">' + UI.kit.icon('☯') +
+      '</span><div><h4>Tụ linh dưỡng khí</h4><p>Tích lũy ' + (s.path === 'the' ? 'khí huyết' : 'tu vi') + ', tự vượt tiểu cảnh giới.</p></div></div>';
+    const blocked = s.completed ? 'Đạo quả kiếp này đã viên mãn.'
         : !study && g.isPeakStage() && s.qi >= g.need() ? 'Căn cơ đã viên mãn; hãy chuẩn bị vượt cảnh.'
           : g.lifeInfo().seconds <= 300 ? 'Thọ nguyên còn dưới 5 phút; hãy xử lý trước khi bế quan.'
             : s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.sect?.mission || s.craftQueue.length
               ? 'Hãy hoàn tất hoạt động đang làm trước khi bế quan.' : study ? g.studyInfo(UI.view.studyCode).reason : '';
     const perSec = g.rate() * (study ? .25 : 1);
     const choices = [[1800, '30 phút'], [7200, '2 giờ'], [28800, '8 giờ']].map(([seconds, label]) =>
-      btn('<strong>' + label + '</strong>' + (study ? '' : '<small>≈ ' + num(perSec * seconds) + (s.path === 'the' ? ' khí huyết' : ' tu vi') + '</small>'),
+      btn('<span class="retreat-duration-mark" aria-hidden="true">' + UI.kit.icon('☯') + '</span><strong>' + label + '</strong>' + (study ? '<small>Tham ngộ</small>' : '<small>≈ ' + num(perSec * seconds) + (s.path === 'the' ? ' khí huyết' : ' tu vi') + '</small>'),
         'retreatStart', `data-duration="${seconds}"`, !!blocked, 'btn-outline retreat-tile')).join('');
     return card('Nhập định', '<div class="study-mode" role="group" aria-label="Mục đích bế quan">' +
       btn('Tu luyện', 'retreatMode', 'data-mode="cultivation" aria-pressed="' + !study + '"', false, 'btn-outline') +
       btn('Tham ngộ', 'retreatMode', 'data-mode="study" aria-pressed="' + study + '"', false, 'btn-outline') + '</div>' + preparation +
       (blocked ? '<p class="info-note retreat-blocked" role="status">' + esc(blocked) + '</p>' : '') +
-      '<div class="action-group">' + choices + '</div>' + note, { eyebrow: 'Tĩnh tâm nhập định' });
+      '<div class="retreat-duration-head"><h4>Thời lượng nhập quan</h4><span>Chọn để bắt đầu</span></div><div class="action-group retreat-durations">' + choices + '</div>' + note, { eyebrow: 'Tĩnh tâm nhập định', cls: 'retreat-console' });
   }
 
-  function panel() {
-    const s = UI.s(), a = s.dungeon.active, m = s.sect.mission;
-    const tasks = card('Hành trình tiên lộ',
-      (s.dungeon.run ? row(H.DUNGEONS.find(d => d.id === s.dungeon.run.id).name, 'Tầng ' + s.dungeon.run.floor + ' · đang chiến đấu') + '<button class="btn btn-gold" data-go="world:dungeons">Tiếp tục chiến đấu</button>' : a ? row(H.DUNGEONS.find(d => d.id === a.id).name, live(a.end)) : '<p>Bí cảnh đã sẵn sàng để thám hiểm.</p>') +
-      (m ? row(H.SECT_MISSIONS.find(d => d.id === m.id).name, live(m.end)) : '') +
-      row('Kỳ ngộ đã gặp', num(s.encounter.total)) +
-      `<div class="action-group"><button class="btn btn-outline" data-go="sect:dungeons">Bí cảnh</button><button class="btn btn-outline" data-go="sect:exploration">Lịch luyện</button><button class="btn btn-outline" data-go="sect:missions">Tông môn</button></div>`, { eyebrow: 'Duyên sự đang tiến hành' });
-    return `<div class="screen-grid idle-grid">${qiCard()}${retreatCard()}${tasks}${boostCard()}${manualsCard()}${goalsCard()}</div>`;
+  function retreatPage() {
+    const s = UI.s(), g = UI.g(), active = s.retreat?.active;
+    const art = esc(UI.kit.abs(A.BG.retreat));
+    const hero = esc(UI.kit.abs(A.heroSrc(s.gender, s.zone, 'dung_yen', 0, s.path)));
+    return '<div class="retreat-layout"><section class="retreat-scene" style="--retreat-art:url(\'' + art + '\')" aria-label="Tĩnh thất bế quan">' +
+      '<header><span class="eyebrow gold">Tĩnh thất</span><h2>Bế quan</h2><p>' + esc(H.realmLabelOf(s.realm, s.stage, s.path)) + '</p></header>' +
+      '<img class="retreat-avatar" src="' + hero + '" alt="' + esc(s.name || 'Tu sĩ') + ' đang nhập định" width="400" height="400" decoding="async">' +
+      '<div class="retreat-scene-caption"><span class="retreat-state">' + (active ? 'Đang ' + (active.mode === 'study' ? 'tham ngộ' : 'tu luyện') : 'Tĩnh tâm · Chuẩn bị nhập quan') +
+      '</span><h3>' + esc(s.name || 'Đạo hữu') + '</h3><div class="retreat-scene-qi"><span>' + (s.path === 'the' ? 'Khí huyết' : 'Tu vi') +
+      '</span><b id="retreatQi">' + num(s.qi) + ' / ' + num(g.need()) + '</b></div>' + bar(s.qi / g.need() * 100, 'qi', 'retreatQiBar') +
+      '<small>Căn cơ ' + (g.isPeakStage() ? 'vượt đại cảnh giới' : 'tầng kế tiếp') + '</small></div></section>' +
+      retreatCard() + '</div>' + (s.retreat?.report ? '<div class="retreat-next">' + goalsCard() + '</div>' : !active ? '<div class="retreat-next">' + boostCard() + goalsCard() + '</div>' : '');
   }
+
+  function updateRetreat() {
+    const qi = $('retreatQi');
+    if (!qi) return;
+    const s = UI.s(), need = UI.g().need();
+    qi.textContent = num(s.qi) + ' / ' + num(need);
+    $('retreatQiBar').style.width = clamp(s.qi / need * 100, 0, 100) + '%';
+  }
+
+  function panel() { return ''; }
 
   function update() {
     const s = UI.s(), g = UI.g();
@@ -188,18 +178,16 @@ const root = typeof window !== 'undefined' ? window : globalThis;
 
   const signature = () => {
     const s = UI.s();
-    return [s.craftQueue.length, s.garden.length, s.claimed.length, s.sect.joined, s.sect.missionsDone, s.exploration.last?.end, s.realm, s.stage, UI.g().noviceQuestInfo().ready, s.activeManuals.length, s.qi >= UI.g().need(), s.dungeon.active?.end, s.dungeon.run?.floor, s.sect.mission?.end, s.encounter.total, s.progress.meditate >= 60, UI.g().lifeInfo().seconds <= 300, s.retreat?.active?.end, s.retreat?.active?.seconds, s.retreat?.report?.endedAt, Object.entries(s.learned).map(([k, v]) => k + ":" + Math.floor(v * 1000)).join(","), JSON.stringify(s.study)].join('|');
+    return [s.craftQueue.length, s.garden.length, s.claimed.length, s.sect.joined, s.exploration.last?.end, s.realm, s.stage, s.activeManuals.length, s.qi >= UI.g().need(), s.dungeon.active?.end, s.dungeon.run?.floor, s.encounter.total, s.progress.meditate >= 60, UI.g().lifeInfo().seconds <= 300, s.retreat?.active?.end, s.retreat?.active?.seconds, s.retreat?.report?.endedAt, Object.entries(s.learned).map(([k, v]) => k + ":" + Math.floor(v * 1000)).join(","), JSON.stringify(s.study)].join('|');
   };
 
   UI.register({
-    id: 'idle', label: 'Tu luyện', icon: 'bieu_tuong_01', eyebrow: 'Tu hành',
+    id: 'idle', label: 'Trang chủ', icon: 'bieu_tuong_01', eyebrow: 'Trang chủ',
     render: panel, panel, update, signature
   });
   UI.register({
     id: 'retreat', label: 'Bế quan', icon: '☯', eyebrow: 'Tĩnh tu',
-    render: () => '<header class="screen-title"><span class="eyebrow gold">Tĩnh tu</span><h2>Bế quan</h2></header><div class="screen-grid">' +
-      retreatCard() + (UI.s().retreat?.report ? goalsCard() : '') + '</div>',
-    signature
+    render: retreatPage, update: updateRetreat, signature
   });
 
 
@@ -223,6 +211,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (UI.view.retreatMode === 'study') Object.assign(payload, { mode: 'study', code: UI.view.studyCode });
     await UI.command('startRetreat', payload);
     UI.toast('Đã bắt đầu bế quan ' + (payload.mode === 'study' ? 'tham ngộ.' : 'tu luyện.'), { type: 'success', title: 'Bế quan' });
+    UI.go('idle');
   });
   UI.action('retreatMode', (el, d) => { UI.view.retreatMode = d.mode === 'study' ? 'study' : 'cultivation'; UI.refresh(); return UI.KEEP; });
   UI.action('retreatStudy', (el, d) => {
@@ -244,11 +233,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   });
   document.addEventListener('toggle', event => {
     const group = event.target.dataset?.studyDetails;
-    if (group) UI.view[group === 'sources' ? 'studySourcesOpen' : 'studyMentorsOpen'] = event.target.open;
+    const key = { sources: 'studySourcesOpen', mentors: 'studyMentorsOpen', insight: 'studyInsightOpen' }[group];
+    if (key) UI.view[key] = event.target.open;
   }, true);
   UI.action('retreatStop', async () => {
     await UI.command('stopRetreat');
     UI.toast('Đã xuất quan; hãy xem ghi chép tu hành.', { type: 'info', title: 'Bế quan' });
+    UI.go('retreat');
   });
   UI.action('retreatAcknowledge', async () => { await UI.command('acknowledgeRetreat'); });
 export {};

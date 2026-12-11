@@ -18,8 +18,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   const frameBudget = { scene: '', settle: 0, last: null, start: 0, frames: 0, slow: 0, windows: 0 };
   const resetBudget = () => { frameBudget.scene = ''; frameBudget.last = null; frameBudget.start = frameBudget.frames = frameBudget.slow = frameBudget.windows = 0; };
   function samplingScene() {
-    if (UI.intro?.active || UI.opening?.active || UI.battlePage?.isOpen() ||
-        $('modalLayer')?.hidden === false || document.body.classList.contains('hu-dialogue-open')) return '';
+    if (UI.intro?.active || UI.battlePage?.isOpen() ||
+        $('modalLayer')?.hidden === false) return '';
     if (UI.current === 'idle') return 'idle';
     return UI.current === 'world' && UI.tabOf?.('world') === 'map' && UI.worldMap?.isSettled()
       ? 'world:map' : '';

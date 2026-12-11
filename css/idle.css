@@ -156,25 +156,21 @@
 .win.page[data-window="ranking"] .screen-body,.win.page[data-window="ranking"] .screen-title{text-shadow:0 1px 6px #000c}
 .win.page[data-window="ranking"]{background:linear-gradient(180deg,#07090cb3 0%,#0c0e1366 45%,#07090cc0 100%),var(--page-bg,linear-gradient(#0c0e13,#0c0e13)) center/cover no-repeat fixed}
 
-/* ===== BẢNG NHIỆM VỤ TRÊN MÀN CHƠI CHÍNH ===== */
-.quest-tracker{position:absolute;z-index:5;left:0;bottom:70px;display:flex;align-items:stretch;width:min(76vw,310px);max-height:34%;
-  background:linear-gradient(90deg,#0a0d12e8,#0a0d12bf);border:1px solid #8f753566;border-left:0;border-radius:0 6px 6px 0;box-shadow:0 6px 22px #000a;overflow:hidden}
-.quest-tracker[hidden]{display:none}
-.qt-tabs{flex:none;display:flex;flex-direction:column;width:28px;background:#16120acc;border-right:1px solid #8f753566}
-.qt-tab{flex:1;min-height:84px;white-space:nowrap;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);padding:8px 0;border:0;border-bottom:1px solid #8f753544;background:transparent;color:#a89c7c;font:700 12px/1 var(--font);letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.qt-tab.on{background:linear-gradient(90deg,#c9a24e33,#c9a24e11);color:#f6de92;box-shadow:inset -2px 0 0 #c9a24e}
-.qt-tab i{font-style:normal;writing-mode:horizontal-tb;transform:rotate(90deg);min-width:16px;height:16px;border-radius:8px;background:#e5b13f;color:#241a05;font:800 10px/16px var(--font);text-align:center}
-.qt-fold{flex:none;height:30px;border:0;background:#0006;color:#d9c48a;font:800 16px/1 var(--font);cursor:pointer}
-.qt-list{flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow:auto}
-.qt-list li+li{border-top:1px solid #ffffff1c}
-.qt-row{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;color:#f1ead8;text-align:left;font:inherit;cursor:pointer}
-.qt-row:hover{background:#ffffff0d}
-.qt-main{flex:1;min-width:0;display:grid;gap:2px}
-.qt-main b{font:700 13.5px/1.3 var(--font);color:#8fe3a0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.qt-main small{font:500 12px/1.3 var(--font);color:#e7e0cc;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.qt-row em{flex:none;font:700 12.5px/1 var(--font);font-style:normal;color:#cfc7ae;font-variant-numeric:tabular-nums}
-.qt-row.hot em{color:#f6de92}
-.qt-empty{padding:12px;color:#a89c7c;font-size:13px}
-.quest-tracker.folded{width:28px}.quest-tracker.folded .qt-list{display:none}.quest-tracker.folded .qt-tab:not(.on){display:none}
-#game[data-layout="wide"] .quest-tracker,#game[data-layout="landscape"] .quest-tracker{bottom:18px;max-height:46%;width:min(34vw,320px)}
-@media(prefers-reduced-motion:reduce){.quest-tracker{transition:none}}
+
+/* Cảnh bế quan/tham ngộ: ẩn 2 cụm góc trên, nút xuất quan ở góc trái,
+   thanh tu vi ngay trên đầu nhân vật. Chỉ hiện khi #game.retreat-scene. */
+#retreatExit{display:none}
+#game.retreat-scene #retreatExit{
+  position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));z-index:70;
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #c9a24e88;border-radius:6px;
+  background:#0a0f1ae6;color:#f3dca2;font:700 14px/1 var(--font);cursor:pointer;box-shadow:0 6px 22px #0009}
+#game.retreat-scene #retreatExit:hover,#game.retreat-scene #retreatExit:focus-visible{background:#1a2438;color:#ffe9b8}
+#game.retreat-scene #status,#game.retreat-scene #menu,#game.retreat-scene #idleChips{display:none!important}
+#retreatBar{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 12px);z-index:6;
+  display:flex;flex-direction:column;align-items:center;gap:5px;width:min(280px,64vw);pointer-events:none;
+  color:#f3e7c8;font:600 12px/1.2 var(--font);text-shadow:0 1px 6px #000c}
+#retreatBar[hidden]{display:none}
+#retreatBar .retreat-bar-track{width:100%;height:10px;border:1px solid #00000088;border-radius:6px;background:#00000073;overflow:hidden}
+#retreatBar .retreat-bar-track i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#8a6d2c,#e8c268);transition:width .3s linear}
+#game[data-stage="idle"]:not(.retreat-scene) .stage-rate{display:none}

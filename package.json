@@ -14,7 +14,6 @@
     "test:postgres": "node tools/run-postgres-tests.cjs",
     "balance": "node tools/simulate-balance.mjs",
     "check:schema": "node tools/check-schema.mjs",
-    "check:story": "node tools/story-audit.cjs --runs 500",
     "build:edge": "node tools/build-edge.cjs",
     "edge:budget": "node tools/simulate-edge-calls.cjs",
     "dev": "vite --host 127.0.0.1",

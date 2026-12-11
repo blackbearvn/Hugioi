@@ -9,18 +9,14 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   import A from '../../data/adventures.js';
   import DESIGN from '../../data/design.js';
   import MANUALS from '../../data/manuals.js';
-  import social from '../../data/social.js';
-  import STORY from '../../data/story.js';
-  import quests from '../rules/quest-chain.js';
   import CULTIVATION from '../../data/path-cultivation.js';
-  import RELATIONS from '../../data/relations.js';
   import BEASTS from '../../data/beasts.js';
   import STUDY from '../../data/study.js';
   import ENEMIES from '../../data/enemies.js';
   import ITEM_STATE from './item-system.js';
   const { RACES, LEGACY_RACES, TALENT_INFO, TALENT_MAX, META_UPGRADES, META_ACHIEVEMENTS, rootType } = C;
   const { item, pill } = D;
-  const { ELEMENT_NAMES, DUNGEONS, SECTS, SECT_MISSIONS, ENCOUNTERS } = A;
+  const { ELEMENT_NAMES, DUNGEONS, SECTS, ENCOUNTERS } = A;
   const VERSION = 12, SUPPORTED_VERSIONS = Object.freeze([4, 5, 6, 7, 8, 9, 10, 11, 12]), MAX = 1e100;
   const finite = (v, fallback = 0, max = MAX) => Number.isFinite(Number(v)) ? Math.max(0, Math.min(max, Number(v))) : fallback;
   const integer = (v, fallback = 0, max = 1e9) => Math.floor(finite(v, fallback, max));
@@ -29,13 +25,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   const cleanStatus = x => object(x) && ['đóng băng', 'choáng', 'độc', 'chảy máu'].includes(x.type)
       ? { type: x.type, turns: Math.max(0, integer(x.turns, 0, 99)), stacks: Math.max(1, integer(x.stacks, 1, 9)),
         pct: finite(x.pct, 0, 1), damage: finite(x.damage, 0, MAX) } : null;
-
-  const storyDefault = () => ({ read: {}, flags: {} });
-  const chainDefault = () => quests.normalize(null);
-  const storyEntries = [
-    ...Object.values(STORY.NPCS).flatMap(tiers => Object.values(tiers))
-  ];
-  const storyById = Object.fromEntries(storyEntries.map(entry => [entry.id, entry]));
 
   const initialBag = () => ({
     [pill(2)]: 4, [pill(1)]: 3, [pill(7)]: 1,
@@ -67,7 +56,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
 
   const sectDefault = () => ({
     joined: false, id: '', discipleClass: '', contribution: 0, earned: 0, blessing: false,
-    claimedDay: '', mission: null, missionsDone: 0, repeat: false, last: null
   });
   const adventureDefaults = () => ({
     sect: sectDefault(),
@@ -101,11 +89,11 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       offlineCap: 0, offlineEff: 0, age: 18, extraLife: 0, alchemySkill: 0, craftBoost: 0,
       craftQueue: [], garden: [], gardenSoils: ['đất thường', 'linh điền', 'hỏa địa', 'hàn đàm', ...Array(8).fill('đất thường')], // 12 ô; bốn ô đầu giữ loại đất cũ, tám ô mới là đất thường
       offlineKills: 0, yaoValue: 0, progress: { kill: 0, meditate: 0, travel: 1, breaks: 0, alchemy: 0 },
-      claimed: [], locations: [0], npcAffinities: {}, npcQuests: {}, adventurePoints: 0, borrowedBook: '',
+      claimed: [], locations: [0], adventurePoints: 0, borrowedBook: '',
       auction: { offers: {}, cycle: Math.floor(now / 3600000), pausedMs: 0 },
-      social: { friends: {}, pvp: { mode: 'players', rating: 1000, wins: 0, losses: 0, streak: 0, best: 1000, lastAt: 0 }, lastDiscuss: 0, partner: null, partnerRebindAt: 0 },
+      social: { pvp: { mode: 'players', rating: 1000, wins: 0, losses: 0, streak: 0, best: 1000, lastAt: 0 }, partner: null, partnerRebindAt: 0 },
       alchemySupport: { offer: null, boost: null, readyAt: 0 },
-      meta: metaDefault(), story: storyDefault(), chain: chainDefault(), relations: RELATIONS.normalize(null, now), designCombat: designCombatDefault(),
+      meta: metaDefault(), designCombat: designCombatDefault(),
       settings: {
         reducedMotion: false, motionMode: 'auto', season: 'auto', seasonEffects: true,
         cultivationEffects: true, combatEffects: true, music: true, musicVolume: 40, musicTrack: 'auto'
@@ -127,26 +115,9 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       ...sectDefault(), joined, id,
       discipleClass: joined ? (Object.hasOwn(A.SECT_DISCIPLES, old.discipleClass) ? old.discipleClass : A.sectDiscipleForRoot(x.rootType, id)?.id || '') : '',
       contribution: finite(old.contribution),
-      earned: Math.max(finite(old.earned), finite(old.contribution), raw.version < 7 ? integer(old.missionsDone) * 35 : 0),
-      blessing: joined && !!old.blessing,
-      claimedDay: String(old.claimedDay || '').slice(0, 10),
-      missionsDone: integer(old.missionsDone),
-      repeat: joined && !!old.repeat
+      earned: Math.max(finite(old.earned), finite(old.contribution)),
+      blessing: joined && !!old.blessing
     };
-    const g = new Game(x);
-    const m = old.mission, def = SECT_MISSIONS.find(s => s.id === m?.id);
-    if (joined && object(m) && def && g.sectMissions().includes(def) && Number.isFinite(Number(m.end))) {
-      const end = finite(m.end, timerNow, timerNow + def.seconds * 1000);
-      x.sect.mission = {
-        id: def.id,
-        start: Math.min(end, finite(m.start, Math.max(0, end - def.seconds * 1000), timerNow)),
-        end,
-        realm: integer(m.realm, x.realm, x.realm),
-        stage: Math.max(1, integer(m.stage, x.stage, F.STAGES[x.realm])),
-        featured: !!m.featured,
-        chance: def.legacy ? 1 : Math.max(.1, finite(m.chance, .8, .98))
-      };
-    }
 
     const cleanResult = (v, defs) => {
       if (!object(v) || !defs.some(d => d.id === v.id)) return null;
@@ -156,8 +127,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         success: !!v.success, floors: integer(v.floors, 0, 10), first: !!v.first
       };
     };
-    x.sect.last = cleanResult(old.last, SECT_MISSIONS);
-
     x.dungeon = { active: null, run: null, records: {}, last: cleanResult(raw.dungeon?.last, DUNGEONS) };
     for (const d of DUNGEONS) {
       const r = raw.dungeon?.records?.[d.id];
@@ -168,7 +137,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       };
     }
     const a = raw.dungeon?.active, dungeon = DUNGEONS.find(d => d.id === a?.id);
-    if (object(a) && dungeon && x.realm >= dungeon.realm && object(a.stats) && !x.sect.mission && Number.isFinite(Number(a.end))) {
+    if (object(a) && dungeon && x.realm >= dungeon.realm && object(a.stats) && Number.isFinite(Number(a.end))) {
       const end = finite(a.end, timerNow, timerNow + dungeon.seconds * 1000), stats = {};
       for (const k of ['HP', 'ATK', 'DEF', 'CRIT', 'DODGE']) stats[k] = finite(a.stats[k], 0, k === 'CRIT' ? .75 : k === 'DODGE' ? .6 : 1e50);
       // Modern runs keep their entry snapshot, including after changing equipment.
@@ -202,7 +171,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
 
     /* Chuyến bí cảnh tương tác (đánh từng lượt): giữ nguyên qua lưu/tải, loại bỏ nếu dữ liệu không hợp lệ. */
     const rn = raw.dungeon?.run, runDef = DUNGEONS.find(d => d.id === rn?.id);
-    if (object(rn) && runDef && x.realm >= runDef.realm && !x.dungeon.active && !x.sect.mission) {
+    if (object(rn) && runDef && x.realm >= runDef.realm && !x.dungeon.active) {
       const enemyMax = finite(rn.enemyMax, 0, 1e60), staMax = Math.max(1, finite(rn.staMax, 100, 1e4));
       if (enemyMax > 0) {
         const floor = Math.max(1, integer(rn.floor, 1, runDef.floors));
@@ -511,16 +480,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       ? uniq([0, ...raw.locations.filter(n => Number.isInteger(n) && n >= 0 && n <= x.realm)])
       : [0];
 
-    x.social = { friends: {}, pvp: { mode: 'players', rating: 1000, wins: 0, losses: 0, streak: 0, best: 1000, lastAt: 0 }, lastDiscuss: 0, partner: null, partnerRebindAt: 0 };
-    const rawFriends = raw.social?.friends;
-    if (object(rawFriends)) for (const [id, v] of Object.entries(rawFriends).slice(0, 64)) {
-      if (!/^[a-z0-9_-]{1,24}$/i.test(id) || !object(v)) continue;
-      x.social.friends[id] = {
-        affinity: finite(v.affinity, 0, 100), metAt: finite(v.metAt, 0, now),
-        giftAt: finite(v.giftAt, 0, now), discussAt: finite(v.discussAt, 0, now + 7 * 864e5),
-        claimed: Array.isArray(v.claimed) ? [...new Set(v.claimed.filter(n => [25, 50, 75, 100].includes(n)))] : []
-      };
-    }
+    x.social = { pvp: { mode: 'players', rating: 1000, wins: 0, losses: 0, streak: 0, best: 1000, lastAt: 0 }, partner: null, partnerRebindAt: 0 };
     const rawPvp = object(raw.social?.pvp) && raw.social.pvp.mode === 'players' ? raw.social.pvp : {};
     x.social.pvp = {
       mode: 'players',
@@ -528,7 +488,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       losses: integer(rawPvp.losses, 0, 1e9), streak: integer(rawPvp.streak, 0, 1e9),
       best: finite(rawPvp.best, 1000, 5000), lastAt: finite(rawPvp.lastAt, 0, now)
     };
-    x.social.lastDiscuss = finite(raw.social?.lastDiscuss, 0, now);
     x.social.partnerRebindAt = finite(raw.social?.partnerRebindAt, 0, now + 7 * 864e5);
     const rp = raw.social?.partner;
     const playerId = v => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -552,22 +511,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         realm: integer(rp.realm, 0, 13), path: Object.hasOwn(C.PATHS, rp.path) ? rp.path : '',
         affinity: finite(rp.affinity, 0, 100), since: finite(rp.since, 0, now),
         songTuAt: finite(rp.songTuAt, 0, now + 864e5), sessions: integer(rp.sessions, 0, 1e6) };
-    if (object(raw.npcAffinities)) for (const [id, value] of Object.entries(raw.npcAffinities))
-      if (Object.hasOwn(DESIGN.npc, id)) x.npcAffinities[id] = finite(value, 0, 100);
-    if (object(raw.npcQuests)) for (const [id, v] of Object.entries(raw.npcQuests)) {
-      const steps = Object.hasOwn(DESIGN.npc, id) && social.NPC_QUESTS[DESIGN.npc[id]['vai trò']];
-      if (!steps || !object(v)) continue;
-      const step = integer(v.step, 0, steps.length);
-      const base = v.base !== null && Number.isFinite(Number(v.base)) ? finite(v.base, 0, 1e15) : null;
-      x.npcQuests[id] = { step, base: step < steps.length && base !== null && base <= x.progress.kill ? base : null };
-    }
-
-    /* Chỉ khôi phục ID và lựa chọn được định nghĩa trong dữ liệu: bản lưu không thể đưa cờ tùy ý vào game. */
-    x.story = storyDefault();
-    if (object(raw.story?.read)) for (const [id, seen] of Object.entries(raw.story.read))
-      if (Object.hasOwn(storyById, id) && seen === true) x.story.read[id] = true;
-    if (object(raw.story?.flags)) for (const [id, option] of Object.entries(raw.story.flags))
-      if (storyById[id]?.choices?.some(choice => choice.id === option)) x.story.flags[id] = option;
 
     x.study = STUDY.normalize(raw.study);
     if (x.study.lecture) {
@@ -577,8 +520,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         m.path !== x.path || path !== x.path || book.tier < m.minTier || book.tier > m.maxTier || m.realm <= book.tier ||
         book.system2?.branchId && !D.ITEM_SYSTEM2_RULES.matchesBranch(x, book.system2.branchId)) x.study.lecture = null;
     }
-    x.chain = quests.normalize(raw.chain);
-    x.relations = RELATIONS.normalize(raw.relations, now);
 
     x.pavilion = /** @type {any} */ (Object.fromEntries(Object.keys(C.PAVILION.stats).map(k => [k, integer(raw.pavilion?.[k], 0, 20)])));
     x.meta = normalizeMeta(raw.meta, now);

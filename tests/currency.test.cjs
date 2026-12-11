@@ -24,7 +24,7 @@ function gameAt(realm) {
 
 function uiFor(game) {
   const ui = {}, assets = {
-    BG: { forge: '', talisman: '', tribulation: '', home: '' }, farm: () => '',
+    BG: { forge: '', talisman: '', tribulation: '', home: '', retreat: '' }, farm: () => '', heroSrc: () => '/hero.webp',
     itemImg: () => ({ src: '/item.webp' }), moneyIcon: tier => '/money/' + tier + '.webp'
   };
   const env = {
@@ -167,7 +167,7 @@ for (const { realm, name, icon, value, index } of WORLDS) {
     assert.ok(html.includes('title="125.000 ' + lower + '"'));
     assert.ok(html.includes('aria-label="125.000 ' + lower + '"'));
     assert.equal(html.replace(/<[^>]*>/g, ''), '125.000');
-    const idle = ui.screens.idle.render();
+    const idle = ui.screens.retreat.render();
     for (const screen of [idle]) {
       assert.equal((screen.match(/data-act="absorb"/g) || []).length, 4);
       for (const count of [1, 100, 1e4, 1e8])

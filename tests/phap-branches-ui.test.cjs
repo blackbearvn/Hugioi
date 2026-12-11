@@ -41,7 +41,9 @@ test('màn tạo hiện bốn nhánh Pháp với lời giới thiệu ngắn, kh
     creation.branch = branch;
     f.ui.renderCreation();
     const hint = f.node('pathHint').textContent;
-    assert.ok(hint.includes('Pháp tu · ' + name));
+    assert.equal(f.node('creationPathName').textContent, 'Pháp tu');
+    assert.equal(f.node('creationBranchName').textContent, name);
+    assert.doesNotMatch(hint, /^Pháp tu · /);
     assert.match(hint, style);
     assert.doesNotMatch(hint, /\d|%|Công pháp khởi đầu/);
     assert.ok(hint.length < 170);

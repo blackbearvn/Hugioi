@@ -34,8 +34,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
      CỬA SỔ NỔI
      ====================================================================== */
   /* Thứ tự menu: Nhân vật → Tu luyện → Bế quan → Tông môn → Nghề phụ → Lịch luyện → Thế giới → Thêm. Truyền âm mở bằng bong bóng chat, Bảng xếp hạng nằm trong Giao du. */
-  const WINDOW_ORDER = ['character', 'idle', 'retreat', 'sect', 'craft', 'combat', 'world'];
-  const WINDOW_SIZE = { idle: 470, retreat: 620, combat: 590, craft: 740, character: 760, world: 850, quests: 700, chat: 620, ranking: 740, settings: 630, meta: 760, more: 720, relations: 1000 };
+  const WINDOW_ORDER = ['character', 'retreat', 'sect', 'craft', 'combat', 'world'];
+  const WINDOW_SIZE = { idle: 470, retreat: 620, combat: 590, craft: 740, character: 760, world: 850, quests: 700, chat: 620, ranking: 740, settings: 630, meta: 760, more: 720 };
   const BADGED = ['combat', 'craft', 'retreat'];
 
   const wins = {

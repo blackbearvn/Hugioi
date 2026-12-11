@@ -31,6 +31,8 @@ function* walk(dir) {
 function packMedia({ root, out, log = console.log }) {
   const keyHex = process.env.MEDIA_PACK_KEY;
   if (keyHex && !/^[0-9a-f]{64}$/i.test(keyHex)) throw Error('MEDIA_PACK_KEY phải gồm 64 ký tự hex.');
+  if (!keyHex) log('CẢNH BÁO: chưa đặt MEDIA_PACK_KEY — khóa gói media đang suy ra từ nội dung (chỉ chống sao chép thông thường). Đặt key bí mật trong env của hệ thống build để mỗi lần phát hành một khóa.');
+  else log('MEDIA_PACK_KEY: dùng khóa bí mật từ env để đóng gói media.');
   const config = [];
   for (const group of GROUPS) {
     const dir = path.join(root, group.prefix);

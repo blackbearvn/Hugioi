@@ -3,8 +3,8 @@ export function tourStops(s) {
   const body = s.path === 'the';
   return [
     {
-      id: 'cultivation', title: 'Tu luyện', page: 'idle', target: '.status-progress',
-      text: 'Theo bổn hồ nào: ở Tu luyện, ngươi ' + (body ? 'tích khí huyết để rèn thân.' : 'tích tu vi để nâng cảnh giới.') + ' Giữ Hư Giới mở và có kết nối, rời game thì tu luyện dừng; chạm lời hướng dẫn để đi tiếp.'
+      id: 'cultivation', title: 'Trang chủ', page: 'idle', target: '.status-progress',
+      text: 'Theo bổn hồ nào: đây là trang chủ. Muốn ' + (body ? 'tích khí huyết để rèn thân' : 'tích tu vi để nâng cảnh giới') + ' thì vào Bế quan chọn thời lượng rồi nhập định; chỉ khi bế quan tu vi mới tích lũy. Chạm lời hướng dẫn để đi tiếp.'
     },
     {
       id: 'inventory', title: 'Nhân vật & hành trang', page: 'character:bag', target: '.gear-stage-heading',
@@ -23,8 +23,8 @@ export function tourStops(s) {
       text: 'Muốn có linh thú trợ chiến à? Kết khế, nuôi dưỡng rồi chọn ở đây. Linh khế khởi đầu miễn phí, nhưng xem kỹ năng từng con đã... nhìn bổn hồ làm gì? Bổn hồ đang dẫn đường mà.'
     },
     {
-      id: 'sect', title: 'Tông môn', page: 'sect:missions', target: '[data-act="sectMeasure"], .sect-missions',
-      text: s.sect?.joined ? 'Bảng ủy thác đây. Chọn việc vừa sức để kiếm điểm lịch luyện với cống hiến; hết giờ thì quay lại nhận kết quả. Nhận việc xong đừng quên cả đường về nhé.' : 'Ba thế lực bảo trợ ở mục Tông môn này. Kiểm tra căn cơ rồi chọn nơi ứng tuyển; nhập môn mới nhận được ủy thác và mượn kinh thư. Chọn theo công pháp hợp căn cơ nhé, khoan nhìn cảnh sơn môn.'
+      id: 'sect', title: 'Tông môn', page: 'sect:library', target: '[data-act="sectMeasure"]',
+      text: s.sect?.joined ? 'Sơn môn đây. Mượn sách ở Tàng Kinh Các, đổi vật ở Kho tông môn, xem bậc cống hiến và đồng môn ở các khu bên này. Đừng quên đường về nhé.' : 'Ba thế lực bảo trợ ở mục Tông môn này. Kiểm tra căn cơ rồi chọn nơi ứng tuyển; nhập môn mới mượn được kinh thư. Chọn theo công pháp hợp căn cơ nhé, khoan nhìn cảnh sơn môn.'
     },
     {
       id: 'library', title: 'Tàng Kinh Các', page: 'sect:library', target: '[data-act="borrowSectBook"]',
@@ -59,24 +59,16 @@ export function tourStops(s) {
       text: 'Thấy phường thị đang chỉ không? Vào Tàng Bảo Các mua hạt giống, dược liệu và vật phẩm ở đó. Phải tới đúng địa vực mới giao dịch được nhé; gọi chủ quán qua cả Sơn Hà Đồ thì hắn chưa nghe đâu.'
     },
     {
-      id: 'dungeons', title: 'Bí cảnh', page: 'world:map', placeRoute: 'world:dungeons', target: '#atlasDetailTitle',
+      id: 'dungeons', title: 'Bí cảnh', page: 'sect:exploration', target: '.bc-list',
       text: 'Bí cảnh có chiến lợi phẩm, cũng có thứ giữ chiến lợi phẩm đấy. Xem cảnh giới yêu cầu với lối vào trước, chuẩn bị sinh lực và công pháp rồi hãy thử. Khoan bước, bổn hồ chưa nói hết mà!'
     },
     {
-      id: 'quests', title: 'Nhiệm vụ', page: 'quests:story', target: '[data-act="claimQuest"], .quest-list',
-      text: 'Sổ Nhiệm vụ ở đây, có mục tiêu, tiến độ với phần thưởng. Mở từng tuyến xem việc đang làm nhé. Xong mục tiêu còn phải chạm Nhận; nhìn phần thưởng mãi thì nó chưa vào tay nải đâu.'
-    },
-    {
-      id: 'checkin', title: 'Điểm danh & việc hằng ngày', page: 'quests:checkin', target: '[data-window="quests"] .screen-body',
-      text: 'Hôm nay điểm danh chưa? Nhận quà ở đây nhé. Thẻ Hằng ngày bên cạnh có mục tiêu với phần thưởng riêng, làm đủ rồi quay lại nhận, đừng gộp hai trang sổ làm một.'
+      id: 'checkin', title: 'Điểm danh', page: 'quests:checkin', target: '[data-window="quests"] .screen-body',
+      text: 'Hôm nay điểm danh chưa? Nhận quà ở đây nhé. Chuỗi bảy ngày lặp lại; bỏ lỡ một ngày sẽ quay về ngày 1, mốc 7 có thưởng cao nhất.'
     },
     {
       id: 'mail', title: 'Hộp thư', page: 'quests:mail', target: '[data-window="quests"] .screen-body',
       text: 'Có thư thì mở ở đây. Đọc thông báo, xem quà đính kèm rồi nhận trước khi hết hạn nhé. Đừng cất nguyên phong thư rồi tưởng đã cất luôn quà.'
-    },
-    {
-      id: 'relations', title: 'Quan hệ', page: 'relations:characters', target: '.relation-heading',
-      text: 'Sổ Quan hệ ghi người đã gặp cùng thiện cảm của họ. Còn Hảo hữu, Đạo lữ là chỗ kết giao với người chơi khác khi đủ điều kiện. Bổn hồ chỉ chỉ đường, chuyện kết giao ngươi tự tính nhé.'
     },
     {
       id: 'retreat', title: 'Bế quan', page: 'retreat', target: '[data-window="retreat"] h3',

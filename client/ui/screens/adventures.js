@@ -107,7 +107,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const pips = Array.from({ length: d.floors }, (_, i) => `<i class="${i < run.cleared ? 'done' : i + 1 === run.floor ? 'now' : ''}" aria-hidden="true"></i>`).join('');
     const zone = dZone(d), kind = dKind(d, run.floor);
     const arena = UI.stage.arenaHtml({
-      boss: enemy.boss, mode: 'dungeon', bg: UI.kit.abs(A?.zoneBg?.(zone) || A?.BG?.combat || ''),
+      boss: enemy.boss, mode: 'dungeon', bg: UI.kit.abs(A?.BG?.dungeon || A?.zoneBg?.(zone) || A?.BG?.combat || ''),
       hero: { name: s.name, realm: g.realmLabel(), path: s.path, beast: g.activeBeast?.(), hp: s.hp, max: st.HP, mp: s.mp, maxMp: g.maxMp(), src: A.battleHeroSrc(s), alt: s.name + ' đang giao chiến' },
       foe: { tag: enemy.boss ? 'Thủ lĩnh' : 'Hộ vệ', name: enemy.name, realm: H.monsterGiai(zone).name, hp: run.enemyHp, max: run.enemyMax, mp: run.enemyAI?.mp, maxMp: H.ENEMIES.MAX_MP, src: A.enemySrc(zone, kind, 'dung_yen', 0), alt: enemy.name + ' đang đối đầu' },
       center: { round: run.turn + 1 },
@@ -118,11 +118,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       <div class="battle-side">
         <div class="battle-run-progress"><div class="run-floors" role="img" aria-label="Đã vượt ${run.cleared}/${d.floors} tầng">${pips}</div>${meter('Thể lực', run.sta, run.staMax, 'sta')}</div>
         <div class="battle-command">
-          ${UI.stage.commandDock({ manuals: UI.stage.manualRows(run.cd || {}, { sta: run.sta, needSta: R.attack }), artifacts: UI.stage.artifactRows(run.cd || {}), items: UI.stage.pillRows({ onlyRestore: true }), act: 'dungeonAct', attr: 'move' })}
+          ${UI.stage.commandDock({ manuals: UI.stage.manualRows(run.cd || {}, { sta: run.sta, needSta: R.attack }), artifacts: UI.stage.artifactRows(run.cd || {}), items: UI.stage.pillRows({ onlyRestore: true }), act: 'dungeonAct', attr: 'move', attackDisabled: run.sta < R.attack })}
           <div class="battle-footactions">
-            ${btn('Thủ thế', 'dungeonAct', 'data-move="guard" title="Thủ thế hồi thể lực"', false, 'btn-outline btn-sm')}
+            ${btn('Thủ thế', 'dungeonAct', 'data-move="guard" data-battle-key="S" aria-keyshortcuts="S" title="Thủ thế hồi thể lực (S)"', false, 'btn-outline btn-sm')}
             ${UI.stage.autoKit.html(runAuto, { act: 'runAuto', compact: true })}
-            ${btn('Rút lui', 'dungeonRetreat', '', false, 'btn-outline btn-sm')}
             <button type="button" class="battle-journal-toggle" data-act="battleDock" data-panel="journal" aria-controls="battle-panel-journal" aria-expanded="false" aria-label="Xem diễn biến trận đấu">≡</button>
           </div>
           ${UI.stage.journalPanel(run.log, '<p class="battle-panel-note">Mỗi lượt hồi ' + R.passiveGain + ' thể lực, qua tầng hồi thêm ' + R.floorGain + '. Chiêu tấn công tốn thể lực; thủ thế giúp hồi thể lực. Rút lui giữ thưởng các tầng đã vượt.</p>' + (enemy.boss ? '<p class="hu-dungeon-lore">' + esc(H.STORY.DUNGEONS[d.id]?.boss || '') + '</p>' : ''))}
@@ -149,11 +148,11 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function dungeons({ id = '' } = {}) {
     const s = UI.s(), g = UI.g(), a = s.dungeon.active, active = H.DUNGEONS.find(d => d.id === a?.id), run = s.dungeon.run;
     const blocked = root.HU_COMMANDS?.activityConflict(s, 'startDungeon');
-    const busy = !!a || !!run || !!s.sect.mission || !!blocked, hpOk = s.hp >= g.stats().HP * .5;
+    const busy = !!a || !!run || !!blocked, hpOk = s.hp >= g.stats().HP * .5;
     const bonus = Math.round((H.DUNGEON_RUN.bonus - 1) * 100);
     const items = H.DUNGEONS.filter(d => !id || d.id === id).map(d => {
       const locked = s.realm < d.realm, r = s.dungeon.records[d.id], aff = g.affinity(d.element), off = locked || busy || !hpOk;
-      const best = r?.best || 0, art = UI.kit.abs(A?.zoneBg?.(dZone(d)) || A?.BG?.combat || '');
+      const best = r?.best || 0, art = UI.kit.abs(A?.BG?.dungeon || A?.zoneBg?.(dZone(d)) || A?.BG?.combat || '');
       const ticks = Array.from({ length: d.floors }, (_, i) => `<i class="${i < best ? 'done' : ''}"></i>`).join('');
       return `<li class="bc-item${locked ? ' is-locked' : ''}${run?.id === d.id || a?.id === d.id ? ' is-live' : ''}" style="--zone-art:url('${esc(art)}');--el:${color(d.element)}">
         <div class="bc-art" aria-hidden="true"></div>
@@ -181,7 +180,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       ${runBanner()}
       ${active ? `<section class="bc-live"><h4>Đang thám hiểm ${esc(active.name)}</h4>${clock(a)}<p class="info-note">Thủ lĩnh tầng ${active.floors}: ${esc(active.boss)}</p>${btn('Rút lui', 'dungeonAbort', '', false, 'btn-outline')}</section>` : ''}
       ${s.dungeon.last ? dungeonResult(s.dungeon.last) : ''}
-      ${s.sect.mission ? '<p class="lt-warn">Đang nhận nhiệm vụ tông môn. Hoàn tất hoặc hủy nhiệm vụ để vào bí cảnh.</p>' : !hpOk && !run ? '<p class="lt-warn">Cần 50% sinh lực để khởi hành. Bạn đang tự hồi phục.</p>' : ''}
+      ${!hpOk && !run ? '<p class="lt-warn">Cần 50% sinh lực để khởi hành. Bạn đang tự hồi phục.</p>' : ''}
       <ul class="bc-list" aria-label="Danh sách bí cảnh">${items}</ul>
     </div>`;
   }
@@ -200,29 +199,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       }).join('')}</div></details>`;
   }
 
-  function missionBoard() {
-    const s = UI.s(), g = UI.g(), active = s.sect.mission, def = H.SECT_MISSIONS.find(x => x.id === active?.id), featured = g.featuredMission();
-    const open = g.sectMissions(), all = g.sectMissions(true);
-    const ready = active && active.end <= UI.session.serverNow();
-    const task = def ? card(def.name, clock(active) + row('Thưởng cống hiến', '+' + Math.round(def.contribution * (active.featured ? 1.5 : 1))) +
-      row('Thành công', pct(active.chance)) + (active.featured ? '<p class="gold">★ Nổi bật · thưởng ×1,5</p>' : '') +
-      `<div class="action-group">${btn('Nhận thưởng', 'sectMissionClaim', '', !ready)}${btn('Hủy nhiệm vụ', 'sectMissionAbort', '', false, 'btn-outline')}</div>`, { eyebrow: ready ? 'Đã hoàn tất' : 'Đang thực hiện' }) : '';
-    return task + card('Ủy thác tông môn', `<p class="info-note">Ủy thác thành công cũng nhận điểm lịch luyện bằng số cống hiến thực nhận, dùng để mượn sách tại Tàng Kinh Các.</p><div class="action-group">${btn(s.sect.repeat ? 'Tự lặp: Bật' : 'Tự lặp: Tắt', 'sectRepeat', `aria-pressed="${s.sect.repeat}"`, false, 'btn-outline')}</div>
-      <p class="info-note">Tự lặp sẽ nhận thưởng và nhận lại cùng ủy thác khi đạo hữu trực tuyến. Rời Hư Giới sẽ tạm dừng thời gian nhiệm vụ. Thất bại sẽ tắt tự lặp.</p>
-      ${s.dungeon.active ? '<p class="info-note">Đang trong bí cảnh; chờ trở về để nhận nhiệm vụ.</p>' : ''}
-      ${[1, 2, 3, 4, 5].map(tier => {
-        const list = all.filter(m => m.tier === tier);
-        return `<details class="adventure-details" ${tier <= g.sectRank().tier ? 'open' : ''}><summary>Bậc ${tier} · ${list.filter(m => open.includes(m)).length}/${list.length} đã mở</summary><div class="mission-grid">` + list.map(m => {
-          const locked = !open.includes(m), bonus = featured?.id === m.id;
-          const blocked = locked || !!active || !!s.dungeon.active || s.hp < g.stats().HP * .4;
-          return `<article class="mission-tile${locked ? ' is-locked' : ''}${bonus ? ' is-featured' : ''}">
-            <header><h4>${esc(m.name)}</h4>${bonus ? '<b class="mission-badge">★ Nổi bật</b>' : locked ? '<b class="mission-badge">🔒 Chưa mở</b>' : ''}</header>
-            <dl class="mission-stats"><div><dt>Thời gian</dt><dd>${duration(m.seconds)}</dd></div><div><dt>Thành công</dt><dd>${pct(g.missionChance(m))}</dd></div><div><dt>Cống hiến</dt><dd>+${Math.round(m.contribution * (bonus ? 1.5 : 1))}</dd></div></dl>
-            <p class="mission-desc">${locked ? 'Cần bậc nhiệm vụ ' + m.tier + ' · ' + F.REALMS[m.minRealm] : esc(m.desc)}${bonus ? ' · thưởng ×1,5' : ''}</p>
-            ${btn(locked ? 'Chưa mở' : 'Nhận', 'sectMissionStart', `data-id="${m.id}"`, blocked, locked ? 'btn-outline' : 'btn-gold')}</article>`;
-        }).join('') + '</div></details>';
-      }).join('')}`);
-  }
   /* Kho tông môn: lưới ô vật phẩm giống Tàng Bảo Các; chạm ô để xem chi tiết và đổi. */
   function sectShop() {
     const s = UI.s(), g = UI.g();
@@ -278,21 +254,12 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       const entries = H.ITEMS.filter(x => x.kind === selected.kind && x.tier >= selected.minRealm && x.tier <= selected.maxRealm);
       reading = card('Đang đọc · ' + esc(selected.name), `<p>${entries.length} mục · bấm vào từng mục để xem chi tiết. Công thức chế tạo chỉ dùng được khi đang mượn đúng sách; cảnh giới và điều kiện nghề vẫn áp dụng.</p>${selected.kind === 'EQ' || selected.kind === 'TAL' ? '<p class="info-note">Luyện khí và chế phù mở ở Kết Đan; một số công thức cần bí tịch riêng.</p>' : ''}${selected.kind === 'PILL' ? '<button class="btn btn-outline" data-go="craft:dan">Đến Luyện đan</button>' : ['EQ','TAL'].includes(selected.kind) ? '<button class="btn btn-outline" data-go="craft:khi">Đến Luyện khí & Chế phù</button>' : '<button class="btn btn-outline" data-go="craft:dien">Đến Linh điền</button>'}<div class="sect-book-recipes">${entries.map(x => libraryRecipe(x,g)).join('')}</div>`, { eyebrow: 'Sách đang mượn' });
     }
-    return `<section class="sect-library"><div class="sect-library-intro"><span class="eyebrow gold">Tàng Kinh Các</span><h3>Tri thức trên tiên lộ</h3><p>Nhận 20 điểm mỗi chuyến lịch luyện và thêm điểm khi hoàn thành ủy thác tông môn.</p><p>Mỗi lần mượn sách tốn điểm lịch luyện. Đạo hữu được giữ một quyển đến khi đổi sang quyển khác; đọc lại quyển đang mượn không tốn thêm điểm.</p></div>${reading}<div class="sect-book-grid">${shelves}</div></section>`;
-  }
-  function sectRite() {
-    const s = UI.s(), g = UI.g(), seen = sectMeasured(), disciple = g.sectDisciple();
-    const rootName = H.rootLabel(s.rootType, s.rootSub);
-    const guide = H.DESIGN.npc.NPC001;
-    const guideName = L ? L.span(guide?.['tên NPC'] || 'Người dẫn đường', 'role', 'npc', { variant: 'name' }) : esc(guide?.['tên NPC'] || 'Người dẫn đường');
-    const result = seen && disciple ? `<div class="sect-rite-result" role="status"><span>Linh căn</span><strong>${rootLabelHtml(s.rootType, s.rootSub)}</strong><span>Danh phận nhập môn</span><b>${roleLabel(disciple)}</b>${s.sect.joined ? '<small>Danh phận được ghi nhận khi gia nhập.</small>' : '<small>Chọn tông môn để xác nhận danh phận.</small>'}</div>` : '<div class="sect-rite-prompt">Đặt tay lên bia đá để soi rõ linh căn.</div>';
-    return `<section class="sect-rite" aria-label="Bia đo linh căn"><div class="sect-rite-top"><span class="eyebrow gold">Sơ nhập sơn môn</span><h2>Vấn Linh Đài</h2><p>Thiên địa làm chứng · một niệm khai linh</p></div>${result}${s.demon?.active && s.demon.known ? '<p class="info-note">Ma khí của bạn đã lộ: Thanh Vân Tông sẽ từ chối, Huyết Sát Môn vẫn nhận.</p>' : ''}<p class="info-note">Thanh Vân Tông từ chối Ngụy và Vô linh căn · Huyết Sát Môn nhận mọi căn cơ · Vạn Dược Cốc nâng tạp dịch lên ngoại môn.</p><div class="sect-rite-bottom"><div class="sect-rite-guide"><img src="${esc(guide?.ảnh || '')}" alt="" loading="lazy"><p><b>${guideName}</b><br>Hãy chạm bia để xem linh căn và danh phận.</p></div>${btn(seen ? 'Đo lại linh căn' : 'Chạm bia đo linh căn', 'sectMeasure', '', false, 'btn-gold')}</div></section>`;
+    return `<section class="sect-library"><div class="sect-library-intro"><span class="eyebrow gold">Tàng Kinh Các</span><h3>Tri thức trên tiên lộ</h3><p>Nhận 20 điểm mỗi chuyến lịch luyện.</p><p>Mỗi lần mượn sách tốn điểm lịch luyện. Đạo hữu được giữ một quyển đến khi đổi sang quyển khác; đọc lại quyển đang mượn không tốn thêm điểm.</p></div>${reading}<div class="sect-book-grid">${shelves}</div></section>`;
   }
   /* Sơn môn: cảnh toàn màn hình, mỗi khu là một tấm biển đặt trên cảnh. Chọn khu để mở trang con. */
-  const SECT_ZONES = [['missions', 'Nhiệm vụ'], ['exploration', 'Lịch luyện'], ['library', 'Tàng Kinh Các'], ['shop', 'Kho tông môn'], ['ranks', 'Bậc cống hiến'], ['members', 'Đồng môn'], ['work', 'Công trình'], ['factions', 'Thế lực']];
+  const SECT_ZONES = [['exploration', 'Lịch luyện'], ['library', 'Tàng Kinh Các'], ['shop', 'Kho tông môn'], ['ranks', 'Bậc cống hiến'], ['members', 'Đồng môn'], ['work', 'Công trình'], ['factions', 'Thế lực']];
   function zoneStatus(id, d) {
-    const s = UI.s(), g = UI.g(), m = s.sect.mission, e = s.exploration?.active;
-    if (id === 'missions') return m ? { text: 'Đang làm · ' + live(m.end), alert: m.end <= Date.now() } : { text: d ? 'Nhận việc tông môn' : 'Chưa nhập môn · ứng tuyển', alert: !d };
+    const s = UI.s(), g = UI.g(), e = s.exploration?.active;
     if (id === 'exploration') return e ? { text: e.battle ? 'Đang giao chiến' : 'Đang lịch luyện', alert: !!e.battle } : { text: 'Điểm lịch luyện ' + num(s.adventurePoints || 0) };
     if (id === 'library') { const b = H.SECT_BOOKS.find(x => x.id === s.borrowedBook); return { text: b ? esc(b.name) : 'Chưa mượn sách' }; }
     if (id === 'shop') return { text: d ? tokenHTML(s.sect.contribution, 'contribution') : 'Cần nhập môn' };
@@ -307,7 +274,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       const st = zoneStatus(id, d);
       return `<button type="button" class="hub-zone" style="--i:${i}" data-act="sectPanel" data-panel="${id}"><span class="hub-zone-name">${label}${st.alert ? '<i class="hub-dot" aria-hidden="true"></i>' : ''}</span><span class="hub-zone-line">${st.text}</span></button>`;
     }).join('');
-    return `<section class="sect-hub" aria-label="Sơn môn"><header class="hub-title"><h2>${d ? sectLabel(d) : 'Sơn môn'}</h2><p>${d ? 'Chọn một nơi trong tông môn.' : 'Chưa gia nhập tông môn. Chọn một tông ở mục Nhiệm vụ để ứng tuyển.'}</p></header><div class="hub-zones">${zones}</div></section>`;
+    return `<section class="sect-hub" aria-label="Sơn môn"><header class="hub-title"><h2>${d ? sectLabel(d) : 'Sơn môn'}</h2><p>${d ? 'Chọn một nơi trong tông môn.' : 'Chưa gia nhập tông môn. Hãy chọn tông môn để ứng tuyển trên trang Tông môn.'}</p></header><div class="hub-zones">${zones}</div></section>`;
   }
   /* Ví tông môn: linh thạch, điểm lịch luyện (mượn sách), cống hiến (đổi kho) luôn hiện trên đầu. */
   const sectWallet = (focus = '') => {
@@ -321,27 +288,22 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function sect(tab = 'hub') {
     const s = UI.s(), g = UI.g(), d = g.sectDefinition();
     if (tab === 'hub') return (d ? sectWallet() : '') + sectHub();
-    const sub = SECT_ZONES.some(z => z[0] === tab) ? tab : 'missions';
+    const sub = SECT_ZONES.some(z => z[0] === tab) ? tab : 'library';
     const nav = `<div class="sect-subhead"><button type="button" class="sect-back" data-act="sectPanel" data-panel="hub">‹ Sơn môn</button><h3>${SECT_ZONES.find(z => z[0] === sub)[1]}</h3></div>`;
     if (sub === 'exploration') return nav + UI.screens.combat.panel();
     if (sub === 'work' || sub === 'factions') return nav + UI.sectWork.render(sub);
-    /* Đã đo linh căn thì ẩn bia đo; chỉ còn việc chọn tông môn hoặc làm nhiệm vụ. */
     const rite = '';
-    /* Chưa đo linh căn: các tab khác không có bia đá, thêm lối tắt về Nhiệm vụ
-       để người chơi không gặp nút "Gia nhập" bị khóa mà không rõ đường đi. */
-    const riteLink = '';
-    if (!d) return nav + rite + `<p class="screen-lead">Chọn một tông môn để ứng tuyển. Tông sẽ đo linh căn hoặc thử thể chất ngay trước sơn môn; đạt thì nhập môn, không đạt thì vẫn là tán tu.</p>${riteLink}<div class="adventure-grid">${H.SECTS.map(x => card(sectLabel(x), `<p>${x.desc}</p><p class="gold">${x.bonus}</p>` + btn('Ứng tuyển', 'sectTrial', `data-id="${x.id}"`, false))).join('')}</div>`;
+    if (!d) return nav + rite + `<p class="screen-lead">Chọn một tông môn để ứng tuyển. Tông sẽ đo linh căn hoặc thử thể chất ngay trước sơn môn; đạt thì nhập môn, không đạt thì vẫn là tán tu.</p><div class="adventure-grid">${H.SECTS.map(x => card(sectLabel(x), `<p>${x.desc}</p><p class="gold">${x.bonus}</p>` + btn('Ứng tuyển', 'sectTrial', `data-id="${x.id}"`, false))).join('')}</div>`;
     if (sub === 'members') return nav + UI.multiplayer.render('sect');
     const rank = g.sectRank();
     const header = card(sectLabel(d), `<p>${d.desc} <b class="gold">${d.bonus}</b></p>` + row('Danh phận', g.sectDisciple() ? roleLabel(g.sectDisciple()) : 'Chưa xác định') + row('Bậc cống hiến', rank.name) + row('Cống hiến khả dụng', num(s.sect.contribution)) + row('Điểm lịch luyện', num(s.adventurePoints || 0)) + row('Tổng cống hiến', num(s.sect.earned)) +
       row('Thu nhập tông môn', moneyHTML(g.sectIncome()) + '/giây') +
       (rank.next ? bar((s.sect.earned - rank.at) / (rank.next.at - rank.at) * 100) + `<p class="info-note">Tích thêm ${num(rank.next.at - s.sect.earned)} cống hiến để lên ${rank.next.name}.</p>` : '<p class="gold">Đã đạt bậc cống hiến cao nhất.</p>') +
       `<div class="action-group">${btn(s.sect.blessing ? 'Tắt chúc phúc' : 'Chúc phúc +10% tốc độ hấp thụ linh khí', 'blessing', '', false, 'btn-outline')}${btn('Cống hiến · ' + moneyHTML(F.price_ha(s.realm)), 'donate', '', s.stone < F.price_ha(s.realm), 'btn-outline')}</div>`);
-    const panels = { missions: missionBoard, library: sectLibrary, shop: sectShop, ranks: () => card('Các bậc cống hiến', H.SECT_RANKS.map(r => row(r.name, num(r.at) + ' tổng cống hiến · bậc ' + r.tier)).join('') + '<p class="info-note">Cống hiến đã kiếm tính cả nhiệm vụ và quyên góp. Rời tông môn sẽ đặt lại bậc cống hiến, cống hiến và chúc phúc.</p>' + btn('Rời tông môn', 'sectLeave', '', !!s.sect.mission, 'btn-outline')) };
+    const panels = { library: sectLibrary, shop: sectShop, ranks: () => card('Các bậc cống hiến', H.SECT_RANKS.map(r => row(r.name, num(r.at) + ' tổng cống hiến · bậc ' + r.tier)).join('') + '<p class="info-note">Cống hiến kiếm được từ quyên góp linh thạch. Rời tông môn sẽ đặt lại bậc cống hiến, cống hiến và chúc phúc.</p>' + btn('Rời tông môn', 'sectLeave', '', false, 'btn-outline')) };
     /* Thẻ thông tin tông môn (danh phận, cống hiến, chúc phúc) chỉ đặt ở Bậc cống hiến, không lặp ở các nơi khác. */
     const focus = { library: 'points', shop: 'contribution', ranks: 'contribution' }[sub] || '';
-    return nav + sectWallet(focus) + rite + (sub === 'ranks' ? header : '') +
-      (s.sect.last && sub === 'missions' ? `<p class="adventure-result info-note">${esc(s.sect.last.text)}</p>` : '') + panels[sub]();
+    return nav + sectWallet(focus) + rite + (sub === 'ranks' ? header : '') + panels[sub]();
   }
 
   /* Tổng quan linh căn và thế mạnh. Hỗn Độn là bí mật: chỉ hiện khi người chơi đã có. */
@@ -404,7 +366,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       const start = Number(el.dataset.jobStart), end = Number(el.dataset.jobEnd);
       el.value = Math.max(0, Math.min(100, (now - start) / Math.max(1, end - start) * 100));
     });
-    document.querySelectorAll('[data-act="sectMissionClaim"]').forEach(el => { el.disabled = !UI.s().sect.mission || UI.s().sect.mission.end > now; });
     document.querySelectorAll('[data-act="encounter"]').forEach(el => { el.disabled = UI.s().encounter.usedAt + 90000 > now; });
   }
   UI.adventure = { dungeons, encounters, sect, roots, update, runPanel, runSignature, runMeta, mountRun, runBusy: runStage.busy };
@@ -455,7 +416,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   });
   // Phím 1–4 chọn hành động khi bảng chiến đấu đang mở và không đang gõ chữ.
   document.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || $('modalLayer')?.hidden === false) return;
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || UI.kit.$('modalLayer')?.hidden === false) return;
     const n = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].indexOf(e.key);
     if (n < 0) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable]') || !document.querySelector('.run-panel')) return;
@@ -464,10 +425,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
   UI.action('dungeonAbort', async () => { UI.modal('Rút khỏi bí cảnh?', '<p>Chuyến đi hiện tại sẽ không có phần thưởng.</p>', async () => await UI.command('abortDungeon'), 'Rút lui'); return UI.KEEP; });
-  UI.action('sectPanel', async (el, d) => { if (['hub', 'missions', 'library', 'shop', 'ranks', 'members', 'exploration', 'work', 'factions'].includes(d.panel)) UI.go('sect:' + d.panel); });
+  UI.action('sectPanel', async (el, d) => { if (['hub', 'library', 'shop', 'ranks', 'members', 'exploration', 'work', 'factions'].includes(d.panel)) UI.go('sect:' + d.panel); });
   UI.action('borrowSectBook', async (el, d) => { const book = await UI.command('buySect', { id: d.id }); UI.toast('Đã mượn ' + book.name + ' · còn ' + num(book.points) + ' điểm lịch luyện.', { type: 'success', title: 'Tàng Kinh Các' }); });
-  UI.action('sectRepeat', async () => { await UI.command('setSectRepeat', { enabled: !UI.s().sect.repeat }); });
-  UI.action('sectMissionAbort', async () => { UI.modal('Hủy nhiệm vụ?', '<p>Nhiệm vụ hiện tại không có phần thưởng; tự lặp sẽ tắt.</p>', async () => await UI.command('abortSectMission'), 'Hủy nhiệm vụ'); return UI.KEEP; });
-  UI.action('sectLeave', async () => { UI.modal('Rời tông môn?', '<p>Bậc cống hiến, cống hiến và chúc phúc sẽ đặt lại. Sau đó có thể chọn tông môn mới.</p>', async () => { await UI.command('leaveSect'); UI.view.sectPanel = 'missions'; }, 'Rời tông môn'); return UI.KEEP; });
+  UI.action('sectLeave', async () => { UI.modal('Rời tông môn?', '<p>Bậc cống hiến, cống hiến và chúc phúc sẽ đặt lại. Sau đó có thể chọn tông môn mới.</p>', async () => { await UI.command('leaveSect'); UI.view.sectPanel = 'library'; }, 'Rời tông môn'); return UI.KEEP; });
   UI.action('sectBuy', async (el, d) => { const r = await UI.command('buySect', { id: d.id, ...(d.element === undefined ? {} : { element: Number(d.element) }) }); UI.toast('Nhận ' + r.name + ' ×' + r.count + '.', { type: 'loot', title: 'Kho tông môn' }); });
 export {};

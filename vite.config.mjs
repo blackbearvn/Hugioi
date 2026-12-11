@@ -115,6 +115,27 @@ export default defineConfig(({ mode, command }) => {
           copy(file, code);
         }));
         copy('_headers', withCsp(fs.readFileSync(path.join(root, '_headers'), 'utf8')));
+        /* Banner giữ quyền ở đầu mọi bundle JS/CSS của bản release. */
+        const banner = '/* Hư Giới — © 2026. Bảo lưu mọi quyền. Cấm sao chép, trích xuất tài nguyên hoặc phát hành lại khi chưa được phép. */\n';
+        const bannerTarget = file => {
+          const dest = path.join(out, file);
+          if (!fs.existsSync(dest)) return;
+          const current = fs.readFileSync(dest, 'utf8');
+          if (!current.startsWith(banner)) fs.writeFileSync(dest, banner + current);
+        };
+        for (const dir of ['assets', 'client', 'css']) {
+          const base = path.join(out, dir);
+          if (!fs.existsSync(base)) continue;
+          const pending = [base];
+          while (pending.length) {
+            const currentDir = pending.pop();
+            for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+              const full = path.join(currentDir, entry.name);
+              if (entry.isDirectory()) pending.push(full);
+              else if (/\.(js|css)$/i.test(entry.name)) bannerTarget(path.relative(out, full));
+            }
+          }
+        }
       }
     }]
   };

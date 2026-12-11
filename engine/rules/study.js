@@ -64,7 +64,7 @@ function install(H) {
     assertStudyPreparation() {
       const s = this.s;
       if (!s.created || this.isDead() || s.completed) throw Error('Đạo thân hiện không thể chuẩn bị Tham ngộ.');
-      if (s.retreat?.active || s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.sect?.mission || s.craftQueue?.length)
+      if (s.retreat?.active || s.exploration?.active || s.dungeon?.active || s.dungeon?.run || s.craftQueue?.length)
         throw Error('Hãy kết thúc hoạt động hoặc ủy thác trước khi chuẩn bị Tham ngộ.');
     },
     buyStudyItem({ code }) {

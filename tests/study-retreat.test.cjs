@@ -32,7 +32,8 @@ test('Tham ngộ chỉ tăng sách được chọn×2, tu vi×0,25 và thọ ngu
   g.s.learned[other] = .1; g.s.activeManuals.push(other);
   const ordinary = new H.Game(structuredClone(g.s), () => .99);
   const beforeAge = g.s.age, rate = g.studyInfo(key).rate;
-  start(g, key); g.advance(NOW + 10000); ordinary.advance(NOW + 10000);
+  start(g, key); g.advance(NOW + 10000);
+  ordinary.startRetreat({ duration: 7200 }, NOW); ordinary.advance(NOW + 10000);
   close(g.s.learned[key], .05 + rate * 10);
   close(g.s.learned[other], .1);
   close(g.s.totalRunExp, ordinary.s.totalRunExp * .25);
@@ -68,7 +69,7 @@ test('Offline đóng băng học/hỗ trợ/tuổi và dời đúng giờ xuất
   close(loaded.s.study.pill.remaining, 7190);
 });
 
-test('Tu vi đầy vẫn được Tham ngộ; sách100% tự xuất quan và giữ tiến độ, thời gian dư về học thường', () => {
+test('Tu vi đầy vẫn được Tham ngộ; sách100% tự xuất quan và giữ tiến độ, thời gian dư không cộng tu vi', () => {
   const { g, key } = student();
   g.s.stage = H.F.STAGES[g.s.realm]; g.s.qi = g.need();
   assert.throws(() => g.startRetreat({ duration: 7200 }, NOW), /viên mãn/);
@@ -84,7 +85,7 @@ test('Tu vi đầy vẫn được Tham ngộ; sách100% tự xuất quan và gi�
   assert.ok(Math.abs(g.s.retreat.report.seconds - eta) < 1e-6, 'sai số đồng hồ dưới một micro giây');
   close(g.s.retreat.report.masteryStart, .999);
   close(g.s.retreat.report.masteryEnd, 1);
-  close(g.s.learned[other], .1 + otherRate * 20);
+  close(g.s.learned[other], .1);
   close(g.s.study.pill.remaining, 7200 - eta);
 });
 
@@ -120,9 +121,8 @@ test('Từ chối sách không hợp lệ, chuẩn bị chưa đủ, phiên ch�
   const { g, key } = student();
   assert.throws(() => start(g, 'BT-900'), /công pháp|nghề/);
   g.s.learned[key] = 1; assert.throws(() => start(g, key), /100%/);
-  g.s.learned[key] = .05; g.s.progress.meditate = 0;
-  assert.throws(() => start(g, key), /60 giây/);
-  g.s.progress.meditate = 60; start(g, key);
+  g.s.learned[key] = .05;
+  start(g, key);
   assert.throws(() => g.studyMentor({ id: H.STUDY.MENTORS[0].id, code: key, action: 'lecture' }), /hoạt động/);
   assert.throws(() => H.COMMANDS.validate({ type: 'startRetreat', payload: { mode: 'study', code: key, duration: 7200, bonus: 99 } }), /không hợp lệ/);
 });

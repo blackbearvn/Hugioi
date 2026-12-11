@@ -94,6 +94,19 @@ test('hình nền, bản đồ và UI đều có tệp thật', () => {
     for (let frame = 0; frame < 3; frame++) exists(A.seasonSprite(season, frame));
 });
 
+test('nền chiến đấu trỏ đến đúng ảnh theo từng địa điểm', () => {
+  assert.equal(A.BG.combat, 'media/assets/backgrounds/chien_truong_rung_linh.webp');
+  assert.equal(A.BG.dungeon, 'media/assets/backgrounds/bi_canh_co_dai.webp');
+  assert.equal(A.BG.arena, 'media/assets/backgrounds/dau_truong_tong_mon.webp');
+  for (const key of ['combat', 'dungeon', 'arena']) exists(A.BG[key]);
+});
+
+test('màn tạo nhân vật dùng nền 1280x720 chung trên mọi hướng màn hình', () => {
+  assert.equal(A.BG.create, 'media/assets/backgrounds/tao_ngang.webp');
+  assert.equal(A.BG.createPortrait, A.BG.create);
+  exists(A.BG.create);
+});
+
 test('Phàm Nhân và châm ngôn cùng dùng nền làng do người dùng cung cấp', () => {
   assert.equal(A.INTRO.length, 8);
   assert.equal(A.INTRO[6], 'media/assets/story/intro/pham_nhan.webp');
@@ -133,7 +146,7 @@ test('các bộ hiệu ứng vẫn có đủ từng frame đã khai báo', () =>
   for (const [kind, value] of Object.entries(A.VFX)) check(kind, value);
 });
 
-test('mọi ảnh vật phẩm đã ánh xạ và chân dung NPC đều đọc được', () => {
+test('mọi ảnh vật phẩm đã ánh xạ đều đọc được', () => {
   for (const code of Object.keys(env.HU_ITEM_INDEX.items)) {
     const image = A.itemImg(code);
     if (image.src.startsWith('media/')) exists(image.src);
@@ -143,7 +156,6 @@ test('mọi ảnh vật phẩm đã ánh xạ và chân dung NPC đều đọc �
       exists(match[1]);
     }
   }
-  for (const npc of Object.values(H.DESIGN.npc)) exists(npc.ảnh);
 });
 
 test('metadata atlas trỏ đến ảnh thật, kể cả các sheet từng được đổi từ PNG sang WebP', () => {

@@ -3,9 +3,9 @@ name: Hư Giới
 description: "Dạ Nguyệt Tiên Các: cảnh tu tiên, khung kim cổ và điều khiển rõ ràng."
 colors:
   primary: "#c9a24e"
-  gold: "#e6bd5c"
+  gold: "#e8c268"
   jade: "#62b49d"
-  jade-bright: "#7fe0ae"
+  jade-bright: "#8fe0b8"
   cinnabar: "#d0553d"
   danger: "#ff8f7a"
   cyan: "#9cc4ff"
@@ -14,10 +14,10 @@ colors:
   rule: "#2c363d"
   paper: "#ebe2cd"
   dim: "#a5a99f"
-  navy-bg: "#070b14"
-  navy-panel: "#0f1727"
-  cool-text: "#e4ebf5"
-  cool-muted: "#a9b9d0"
+  navy-bg: "#04060c"
+  navy-panel: "#0a0f1a"
+  cool-text: "#e9eef7"
+  cool-muted: "#b6c7df"
   field-bg: "#06080b"
   gold-ink: "#3b2a0c"
   kit-paper: "#eadfc3"
@@ -122,12 +122,6 @@ components:
     textColor: "#b5b8be"
     rounded: "{rounded.tag}"
     padding: "2px 7px"
-  quest-tab:
-    backgroundColor: "transparent"
-    textColor: "{colors.dim}"
-    padding: "4px"
-  quest-tab-active:
-    textColor: "#f3dca2"
   modal:
     textColor: "{colors.paper}"
     rounded: "{rounded.none}"
@@ -220,7 +214,7 @@ Màu tài nguyên và phẩm chất tiếp tục theo gradient và ảnh hiện 
 
 Bố cục chơi là một cảnh phủ viewport với các lớp điều khiển neo theo layout. `client/ui/layout.js` quyết định bằng tỉ lệ rộng/cao: dưới (0.85) là portrait; wide khi rộng ít nhất (900px) và tỉ lệ ít nhất (1.15), hoặc rộng ít nhất (700px), cao không quá (520px), tỉ lệ ít nhất (1.5); các trường hợp còn lại là landscape. Chiều cao không quá (560px) kích hoạt nhiều quy tắc gọn riêng. Không thay logic này bằng một breakpoint mobile duy nhất.
 
-- **Desktop wide:** bảng trạng thái góc trên trái, menu lưới năm cột góc trên phải và bảng nhiệm vụ góc dưới trái. Menu rộng (268px), bảng trạng thái rộng (278px) trong trạng thái desktop đã kiểm tra; màn thấp có biến thể hẹp hơn. Cảnh vẫn phủ toàn màn hình.
+- **Desktop wide:** bảng trạng thái góc trên trái và menu lưới năm cột góc trên phải. Menu rộng (268px), bảng trạng thái rộng (278px) trong trạng thái desktop đã kiểm tra; màn thấp có biến thể hẹp hơn. Cảnh vẫn phủ toàn màn hình.
 - **Portrait:** trạng thái gọn ở đầu, điều hướng ở đáy, nội dung trang cuộn riêng. Điều hướng trang và tab phụ có dropdown. Chừa safe-area và chỗ cho điều khiển cố định.
 - **Landscape:** dùng các quy tắc HUD gọn và điều hướng riêng trong `css/landscape-ui.css`; chưa kiểm tra trực quan layout này trong lượt ghi nhận.
 - **Trang nội dung:** vùng nhân vật có max-width (1120px), lề ngang desktop (24px), lề hẹp (14px). Các nhóm phẳng thường cách nhau bằng token `section`, không phải một lưới 8px bắt buộc.
@@ -236,7 +230,7 @@ Cảnh dẫn dắt chiều sâu; HUD bán trong suốt và lớp mực giữ ch�
 
 ### Shadow Vocabulary
 - **Khung đăng nhập:** `0 20px 70px #0009`, đi cùng kính mờ desktop (14px) và lớp nền bán trong suốt.
-- **Menu / bảng nhiệm vụ desktop:** `0 6px 22px #0009`.
+- **Menu desktop:** `0 6px 22px #0009`.
 - **Khung cửa sổ bộ ảnh:** `filter: drop-shadow(0 16px 36px #000c)`.
 - **Hộp thoại bộ ảnh:** `filter: drop-shadow(0 18px 40px #000c)`; bóng box-shadow thông thường được tắt trong quy tắc kit, nhưng một số selector trạng thái đặc hiệu hơn vẫn có bóng riêng.
 
@@ -271,7 +265,7 @@ Tag nhỏ có viền, nền lam tối, radius và padding theo token `tag`. Pill
 
 **Cảm giác:** phần nội dung yên bên trong khung có trang sức.
 
-Trong các trang nhân vật, thế giới, nhiệm vụ, nghề phụ và cài đặt, card là nhóm phẳng: nền trong suốt, không bóng, không viền bao, padding theo `card-page`. Tiêu đề thư pháp có đường kẻ dưới; hàng chỉ số/danh sách thường dùng đường chấm, nhãn trái và giá trị phải. Thẻ nền tảng còn xuất hiện ở ngữ cảnh khác; sao chép thành phần cùng ngữ cảnh trước khi chọn biến thể.
+Trong các trang nhân vật, thế giới, nghề phụ và cài đặt, card là nhóm phẳng: nền trong suốt, không bóng, không viền bao, padding theo `card-page`. Tiêu đề thư pháp có đường kẻ dưới; hàng chỉ số/danh sách thường dùng đường chấm, nhãn trái và giá trị phải. Thẻ nền tảng còn xuất hiện ở ngữ cảnh khác; sao chép thành phần cùng ngữ cảnh trước khi chọn biến thể.
 
 ### Inputs / Fields
 
@@ -279,7 +273,7 @@ Trong các trang nhân vật, thế giới, nhiệm vụ, nghề phụ và cài 
 
 ### Navigation
 
-Menu đầu game là danh sách chữ thư pháp trên cảnh; hover/focus có vạch Chu Sa bên trái và chữ kim sáng. Trong game, desktop dùng lưới biểu tượng góc trên phải; portrait dùng thanh đáy. Trang nội dung có hàng điều hướng/back, đổi thành menu thả xuống ở layout không-wide. Tab nội dung desktop dùng gạch chân; tab nhiệm vụ dùng chữ sans-serif, chữ vàng và gạch chân khi chọn. Giữ text/ARIA hiện hành cùng tín hiệu màu.
+Menu đầu game là danh sách chữ thư pháp trên cảnh; hover/focus có vạch Chu Sa bên trái và chữ kim sáng. Trong game, desktop dùng lưới biểu tượng góc trên phải; portrait dùng thanh đáy. Trang nội dung có hàng điều hướng/back, đổi thành menu thả xuống ở layout không-wide. Tab nội dung desktop dùng gạch chân. Giữ text/ARIA hiện hành cùng tín hiệu màu.
 
 ### Dialogs / Floating Windows
 

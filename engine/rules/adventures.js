@@ -84,7 +84,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       _startDungeon(id, now) {
         const s = this.s, d = DUNGEONS.find(x => x.id === id), stats = this.stats(now);
         if (!d || d.realm > s.realm) throw Error('Bí cảnh chưa mở.');
-        if (s.dungeon.active || s.dungeon.run || s.sect.mission) throw Error('Hãy hoàn tất chuyến bí cảnh hoặc nhiệm vụ đang nhận.');
+        if (s.dungeon.active || s.dungeon.run) throw Error('Hãy hoàn tất chuyến bí cảnh đang chạy.');
         if (s.hp < stats.HP * .5) throw Error('Cần ít nhất 50% sinh lực để vào bí cảnh.');
         const bodyCombat = this.bodyCombatProfile();
         s.dungeon.active = {
@@ -166,7 +166,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         now = at(this, now);
         const s = this.s, d = DUNGEONS.find(x => x.id === payload.id), st = this.stats(now);
         if (!d || d.realm > s.realm) throw Error('Bí cảnh chưa mở.');
-        if (s.dungeon.active || s.dungeon.run || s.sect.mission) throw Error('Hãy hoàn tất chuyến bí cảnh hoặc nhiệm vụ đang nhận.');
+        if (s.dungeon.active || s.dungeon.run) throw Error('Hãy hoàn tất chuyến bí cảnh đang chạy.');
         if (s.hp < st.HP * .5) throw Error('Cần ít nhất 50% sinh lực để vào bí cảnh.');
         const enemy = this.runEnemy(d, 1), staMax = Math.round(st.STA);
         s.auto = false;

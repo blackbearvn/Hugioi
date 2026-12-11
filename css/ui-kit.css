@@ -63,7 +63,7 @@
 /* Màn thấp (≤560px) giữ HUD gọn như cũ nên khung và thanh dày chỉ áp từ 561px chiều cao */
 @media(min-height:561px){
 /* ===== Khung các bảng HUD (trạng thái, menu, nhiệm vụ): chỉ vẽ viền, nền kính giữ nguyên ===== */
-#game[data-layout="wide"] #status,#game[data-layout="wide"] #menu,#game[data-layout="wide"] #questDock{
+#game[data-layout="wide"] #status,#game[data-layout="wide"] #menu{
   border:1px solid transparent;
   border-image:url("../media/assets/ui/kit/panel_navy_md.webp") 64 / 13px / 8px stretch;
 }

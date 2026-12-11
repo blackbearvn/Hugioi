@@ -51,19 +51,23 @@ import UI from './core.js';
     pips.id = 'stagePips';
     $('playerRoot').before(pips);
 
+    const bar = mk('div', 'retreat-bar', '<span class="retreat-bar-label"></span><span class="meter-bar retreat-bar-track" role="progressbar" aria-label="Tu vi"><i id="retreatBarFill"></i></span><b class="retreat-bar-value"></b>');
+    bar.id = 'retreatBar';
+    bar.hidden = true;
+    const actor = $('heroActor');
+    if (actor) actor.append(bar);
+
+    const exitBtn = mk('button', 'retreat-exit', 'Xuất quan');
+    exitBtn.id = 'retreatExit';
+    exitBtn.type = 'button';
+    exitBtn.dataset.act = 'retreatStop';
+    exitBtn.setAttribute('aria-label', 'Xuất quan, kết thúc phiên bế quan');
+    const gameEl = $('game');
+    if (gameEl) gameEl.append(exitBtn);
+
     if (typeof root.ResizeObserver === 'function') {
       new root.ResizeObserver(() => { $('stage')?.style.setProperty('--deck-h', Math.round(deck.offsetHeight) + 'px'); }).observe(deck);
     }
-    const qt = mk('aside', 'quest-tracker', ''); qt.id = 'questTracker'; qt.hidden = true; qt.setAttribute('aria-label', 'Nhiệm vụ');
-    scene.append(qt);
-    qt.addEventListener('click', e => {
-      const tabBtn = e.target.closest('[data-qt-tab]'), fold = e.target.closest('[data-qt-fold]');
-      if (!tabBtn && !fold) return;
-      e.stopPropagation();
-      if (tabBtn) { tracker.tab = tabBtn.dataset.qtTab; tracker.folded = false; } else tracker.folded = !tracker.folded;
-      try { root.localStorage.setItem('huTrackerTab', tracker.tab); root.localStorage.setItem('huTrackerFolded', tracker.folded ? '1' : '0'); } catch { /* bỏ qua */ }
-      tracker.sig = ''; const s = session(), g = game(); if (s && g) renderTracker(s, g);
-    });
     state.built = true;
     return true;
   }
@@ -164,61 +168,7 @@ import UI from './core.js';
     if (el) el.hidden = !on;
   }
 
-  /* ---------- Bảng nhiệm vụ trên màn chơi chính (cốt truyện / việc khác) ---------- */
-  const tracker = { tab: 'story', folded: false, sig: '' };
-  try { tracker.folded = root.localStorage.getItem('huTrackerFolded') === '1'; const v = root.localStorage.getItem('huTrackerTab'); if (v === 'story' || v === 'other') tracker.tab = v; } catch { /* bỏ qua */ }
-  const TRACK_MAX = 4;
-
-  function storyRows(s) {
-    const chain = H.QUEST_CHAIN, out = [];
-    if (!chain) return out;
-    for (const id of Object.keys(chain.QUESTS)) {
-      const q = chain.QUESTS[id], st = H.chainStatus(s, id);
-      if (st !== 'ready' && st !== 'active') continue;
-      out.push({ id, q, st, kind: q.kind });
-    }
-    const rank = r => (r.kind === 'main' ? 0 : 1) * 10 + (r.st === 'active' ? 0 : 1);
-    out.sort((a, b) => rank(a) - rank(b) || a.q.order - b.q.order);
-    return out.slice(0, TRACK_MAX).map(r => ({
-      title: r.q.name, sub: (r.q.zone !== s.zone ? 'Đến ' + (H.ZONES[r.q.zone]?.name || 'vùng khác') + ' · ' : '') + (r.q.summary || ''),
-      right: r.st === 'active' ? 'Đang dở' : 'Làm ngay', hot: r.st === 'active', go: 'quests:story'
-    }));
-  }
-
-  function otherRows(s, g) {
-    const rows = [];
-    const novice = g.noviceQuestInfo?.();
-    if (novice?.quest) rows.push({ title: novice.quest.name, sub: novice.quest.goal, right: novice.ready ? 'Nhận' : (novice.index + 1) + '/' + H.NOVICE_QUESTS.length, hot: !!novice.ready, go: 'quests' });
-    for (const [id, name, max] of (UI.data?.QUESTS || [])) {
-      if (s.claimed.includes(id)) continue;
-      const have = Math.min(max, s.progress[id] || 0);
-      rows.push({ title: name, sub: '', right: num(have) + '/' + num(max), hot: have >= max, go: 'quests' });
-    }
-    rows.sort((a, b) => b.hot - a.hot);
-    return rows.slice(0, TRACK_MAX);
-  }
-
-  function renderTracker(s, g) {
-    const box = $('questTracker');
-    if (!box) return;
-    const story = storyRows(s), other = otherRows(s, g);
-    if (!story.length && !other.length) { box.hidden = true; return; }
-    if (tracker.tab === 'story' && !story.length) tracker.tab = 'other';
-    const rows = tracker.tab === 'story' ? story : other;
-    const sig = [tracker.tab, tracker.folded, story.length, other.length, rows.map(r => r.title + r.right + r.sub).join('|')].join('~');
-    box.hidden = false;
-    if (sig === tracker.sig) return;
-    tracker.sig = sig;
-    box.classList.toggle('folded', tracker.folded);
-    const tab = (id, label, n) => `<button type="button" class="qt-tab${tracker.tab === id ? ' on' : ''}" data-qt-tab="${id}" aria-pressed="${tracker.tab === id}">${label}${n ? `<i>${n}</i>` : ''}</button>`;
-    box.innerHTML = `<div class="qt-tabs" role="group" aria-label="Loại nhiệm vụ">${tab('story', 'Cốt truyện', story.length)}${tab('other', 'Việc khác', other.length)}<button type="button" class="qt-fold" data-qt-fold aria-label="${tracker.folded ? 'Mở bảng nhiệm vụ' : 'Thu bảng nhiệm vụ'}">${tracker.folded ? '›' : '‹'}</button></div>` +
-      `<ul class="qt-list">${rows.length ? rows.map(r => `<li><button type="button" class="qt-row${r.hot ? ' hot' : ''}" data-go="${esc(r.go)}"><span class="qt-main"><b>${esc(r.title)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span><em>${esc(r.right)}</em></button></li>`).join('') : '<li class="qt-empty">Không có việc nào.</li>'}</ul>`;
-  }
-
   function updateDots(s, g) {
-    const quests = (UI.data && UI.data.QUESTS) || [];
-    const claimable = quests.some(q => !s.claimed.includes(q[0]) && s.progress[q[0]] >= q[2]);
-    dot('world', claimable);
     dot('idle', !s.completed && g.isPeakStage() && s.qi >= g.need());
     const now = UI.session.serverNow();
     dot('craft', s.garden.some(p => !p.wilt && p.end <= now) || s.craftQueue.some(j => j.end <= now));
@@ -262,10 +212,26 @@ import UI from './core.js';
     const s = session(), g = game();
     if (!s || !g || typeof g.isPeakStage !== 'function') return;
     if (!build()) return;
+    const sceneMode = !!s.retreat?.active;
+    const gameEl = $('game');
+    if (gameEl) gameEl.classList.toggle('retreat-scene', sceneMode);
+    const actorEl = $('heroActor');
+    if (actorEl) actorEl.hidden = !(sceneMode || gameEl?.dataset.stage === 'combat');
+    const rBar = $('retreatBar');
+    if (rBar) {
+      rBar.hidden = !sceneMode;
+      if (sceneMode) {
+        const need = g.need(), fill = $('retreatBarFill');
+        if (fill) fill.style.width = clamp(s.qi / Math.max(1, need) * 100, 0, 100) + '%';
+        const label = rBar.querySelector('.retreat-bar-label');
+        if (label) label.textContent = s.path === 'the' ? 'Khí huyết' : 'Tu vi';
+        const val = rBar.querySelector('.retreat-bar-value');
+        if (val) val.textContent = num(s.qi) + ' / ' + num(need);
+      }
+    }
     updateChips(s);
     updateProgress(s, g);
     updateDots(s, g);
-    renderTracker(s, g);
     const prev = state.prev;
     if (prev && prev.created === s.created && s.realm === prev.realm && s.stage > prev.stage) onAutoStage(s, g, s.stage - prev.stage);
     state.prev = { created: s.created, realm: s.realm, stage: s.stage };

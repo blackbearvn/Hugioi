@@ -53,10 +53,15 @@
     const beast = h.beast;
     const beastHtml = beast && A?.beastIcon ? `<div class="battle-pet" aria-label="Linh thú trợ chiến: ${esc(beast.name)} · cấp ${beast.level}"><img src="${esc(A.beastIcon(beast.icon))}" alt="" width="90" height="90" decoding="async"><span>${esc(beast.name)} · ${beast.level}</span></div>` : '';
     const foeImg = `<img id="battleFoeSprite" class="battle-sprite foe${f.human ? ' human' : ''}" src="${esc(f.src)}" alt="${esc(f.alt || f.name)}" decoding="async">`;
+    const hasCommandDock = cfg.mode === 'explore' || cfg.mode === 'dungeon';
+    const portrait = hasCommandDock ? A?.heroPortrait?.(UI.s()?.gender, UI.s()?.realm, h.path) || h.src : '';
+    const combatants = hasCommandDock ? `<div class="battle-combatants" aria-hidden="true"><span class="battle-portrait hero"><img src="${esc(portrait)}" alt="" width="76" height="76" decoding="async"></span><i></i><span class="battle-portrait foe"><img src="${esc(f.src)}" alt="" width="48" height="48" decoding="async"></span></div>` : '';
     return `<div class="battle-stage${boss ? ' boss' : ''}${cfg.mode ? ' mode-' + esc(cfg.mode) : ''}" id="battleArena" style="--battle-bg:url('${esc(cfg.bg || '')}')">
         <div class="battle-sky" aria-hidden="true"></div>
         <div class="battle-hud">
+          ${combatants}
           <div class="battle-card hero">
+            <div class="battle-identity"><b>${esc(h.name)}</b><span>${esc(h.realm || '')}</span></div>
             ${vital(resources.hp, h.hp, h.max, 'hp', 'hp')}
             ${h.maxMp > 0 ? vital(resources.mp, h.mp, h.maxMp, 'mp', 'mp', true) : ''}
             ${h.chips || ''}
@@ -65,6 +70,7 @@
             <span class="battle-round" aria-label="Lượt ${num(c.round || 1)}">${esc(c.roundLabel || 'LƯỢT')}<b>${num(c.round || 1)}</b></span>
           </div>
           <div class="battle-card foe${boss ? ' boss' : ''}">
+            <div class="battle-opponent"><small>${esc(f.tag || (boss ? 'Thủ lĩnh' : 'Đối thủ'))}</small><b>${esc(f.name)}</b><span>${esc(f.realm || '')}</span></div>
             ${vital('Sinh lực', f.hp, f.max, 'hp', 'enemy')}
             ${f.maxMp > 0 ? vital('Yêu khí', f.mp, f.maxMp, 'mp enemy-mp', 'enemyMp', true) : ''}
             ${f.chips || ''}
@@ -453,6 +459,10 @@
      Lịch luyện gửi battleAct (data-action), Bí cảnh gửi dungeonAct (data-move).
      ====================================================================== */
   const ICONS = {
+    manual: '<path d="M4 5.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM13 8.5a3 3 0 0 1 3-3h4v12h-4a3 3 0 0 0-3 3M7 9h3M7 12h3"/>',
+    artifact: '<path d="m12 3 7 9-7 9-7-9zM12 7v10M8.5 12h7"/>',
+    item: '<path d="M9 3h6v4l3 4v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-6l3-4zM8 14h8M9 7h6"/>',
+    flee: '<circle cx="15" cy="4" r="1.5"/><path d="m12 7 4 3 4-1M5 11l4-3 3 1-2 5 4 3v4M10 14l-4 6H3"/>',
     attack: '<path d="M14 4.6 19.4 10l-1.5 1.5-1.4-1.4L6.2 20.4 3.6 20.4l.1-2.7L14 7.5l-1.5-1.4L14 4.6z"/><path d="m4.2 16.6 3.2 3.2"/>',
     power: '<circle cx="12" cy="12" r="3.4"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.3 5.3 7.4 7.4M16.6 16.6l2.1 2.1M18.7 5.3 16.6 7.4M7.4 16.6l-2.1 2.1"/>',
     guard: '<path d="M12 3 5 5.8v5.6c0 4.2 2.9 7.5 7 8.8 4.1-1.3 7-4.6 7-8.8V5.8L12 3z"/><path d="m9.4 11.9 1.8 1.9 3.5-3.8"/>',
@@ -503,11 +513,18 @@
   const skillHotkey = index => index < 9 ? String(index + 1) : index === 9 ? '0' : '';
   const manualDeck = (rows, { act = 'battleAct', attr = 'action', empty = '', extra = '' } = {}) => {
     if (!rows.length && !extra) return `<p class="battle-manuals-empty" role="note">${esc(empty || 'Chưa vận công pháp ngoại tu. Mở Nhân vật, xếp công pháp vào ô để có chiêu thức ở đây.')}</p>`;
-    const groups = [...new Set(rows.map(r => r.code))].map(code => {
-      const group = rows.filter(r => r.code === code);
-      return `<section class="battle-technique-group" data-manual="${esc(code)}"><h4>${esc(group[0].manualName)}<small>${group.length} kỹ năng</small></h4><div class="battle-skills">${group.map(r =>
-        skillCard({ action: 'manual', key: skillHotkey(rows.indexOf(r)), label: r.name, hint: r.hint, cost: r.cost, cd: r.cd, cdMax: r.max, disabled: r.off, tone: r.tone, act, attr, art: r.art, code: r.code, skillIndex: r.skillIndex, cls: 'battle-manual' })).join('')}</div></section>`;
-    }).join('');
+    /* Giữ phím của lần xuất hiện đầu tiên khi một row được dùng lại, như indexOf trước đây. */
+    const manuals = new Map(), firstIndex = new Map();
+    rows.forEach((r, index) => {
+      if (!firstIndex.has(r)) firstIndex.set(r, index);
+      let group = manuals.get(r.code);
+      if (!group) {
+        group = { name: r.manualName, cards: [] };
+        manuals.set(r.code, group);
+      }
+      group.cards.push(skillCard({ action: 'manual', key: skillHotkey(firstIndex.get(r)), label: r.name, hint: r.hint, cost: r.cost, cd: r.cd, cdMax: r.max, disabled: r.off, tone: r.tone, act, attr, art: r.art, code: r.code, skillIndex: r.skillIndex, cls: 'battle-manual' }));
+    });
+    const groups = [...manuals].map(([code, group]) => `<section class="battle-technique-group" data-manual="${esc(code)}"><h4>${esc(group.name)}<small>${group.cards.length} kỹ năng</small></h4><div class="battle-skills">${group.cards.join('')}</div></section>`).join('');
     return `<div class="battle-manuals battle-techniques" role="group" aria-label="Công pháp và pháp bảo">${groups}${extra ? '<div class="battle-skills">' + extra + '</div>' : ''}</div>`;
   };
 
@@ -549,20 +566,26 @@
   /* Các lệnh vẫn ở trong DOM để phím tắt và tự chiến dùng cùng lệnh với thao tác chạm. */
   const dockPanel = (key, title, body, cls = '') => `<section class="battle-dock-panel ${cls}" id="battle-panel-${esc(key)}" data-battle-panel="${esc(key)}" hidden role="region" aria-labelledby="battle-heading-${esc(key)}" tabindex="-1">
     <header><h3 id="battle-heading-${esc(key)}">${esc(title)}</h3><button type="button" data-act="battleDockClose" aria-label="Đóng ${esc(title)}">×</button></header>${body}</section>`;
-  function commandDock({ manuals = [], artifacts = [], items = [], act = 'battleAct', attr = 'action', extra = '' }) {
-    const launch = (key, title, art, cls, count = '') => `<button type="button" class="battle-dock-launch ${cls}" data-act="battleDock" data-panel="${esc(key)}" aria-expanded="false" aria-controls="battle-panel-${esc(key)}" aria-label="${esc(title)}${count ? ' · ' + count : ''}" title="${esc(title)}"><span class="battle-dock-art" aria-hidden="true">${art}</span><span>${esc(title)}</span></button>`;
-    const groups = [...new Set(manuals.map(r => r.code))];
-    const books = groups.map(code => {
-      const rows = manuals.filter(r => r.code === code), title = rows[0].manualName;
-      const skills = rows.map(r => skillCard({ action: 'manual', key: skillHotkey(manuals.indexOf(r)), label: r.name, hint: r.hint, cost: r.cost, cd: r.cd, cdMax: r.max, disabled: r.off, tone: r.tone, act, attr, art: r.art, code: r.code, skillIndex: r.skillIndex, cls: 'battle-manual' })).join('');
-      return launch('manual-' + code, title, UI.kit.img(code), 'manual', rows.length + ' chiêu')
-        + dockPanel('manual-' + code, title, '<div class="battle-skills">' + skills + '</div>', 'manual-panel');
-    }).join('');
+  function commandDock({ manuals = [], artifacts = [], items = [], act = 'battleAct', attr = 'action', extra = '', attackDisabled = false, fleeHint = '' }) {
+    const launch = (key, title, art, cls, hotkey) => `<button type="button" class="battle-dock-launch ${cls}" data-act="battleDock" data-panel="${key}" data-battle-key="${hotkey}" aria-keyshortcuts="${hotkey}" aria-expanded="false" aria-controls="battle-panel-${key}"><span class="battle-dock-art" aria-hidden="true">${art}</span><kbd>${hotkey}</kbd><span>${title}</span></button>`;
+    const action = (move, title, hotkey, art, disabled = false) => `<button type="button" class="battle-dock-launch ${move}" data-act="${move === 'flee' && act === 'dungeonAct' ? 'dungeonRetreat' : act}"${move === 'flee' && act === 'dungeonAct' ? '' : ` data-${attr}="${move}"`} data-battle-key="${hotkey}" aria-keyshortcuts="${hotkey}"${move === 'flee' && fleeHint ? ` title="${esc(fleeHint)}" aria-label="${esc(title + ' · ' + fleeHint)}"` : ''}${disabled ? ' disabled' : ''}><span class="battle-dock-art" aria-hidden="true">${art}</span><kbd>${hotkey}</kbd><span>${title}</span></button>`;
+    const featured = manuals[0];
     return `<div class="battle-command-dock" aria-label="Điều khiển giao chiến">
-      <div class="battle-dock-slot artifacts">${launch('artifacts', 'Pháp bảo', artifacts[0]?.art || icon('artifact'), 'artifact', String(artifacts.length))}${dockPanel('artifacts', 'Pháp bảo', artifacts.length ? '<div class="battle-skills">' + artifactCards(artifacts, manuals.length + 1, { act, attr }) + '</div>' : '<p class="battle-panel-note">Chưa mang pháp bảo có chiêu kích hoạt.</p>', 'artifact-panel')}</div>
-      <div class="battle-dock-center"><div class="battle-dock-slot manuals battle-manuals" role="group" aria-label="Công pháp">${books || launch('manual-empty', 'Công pháp', icon('manual'), 'manual') + dockPanel('manual-empty', 'Công pháp', '<p class="battle-panel-note">Chưa vận công pháp ngoại tu. Vào Nhân vật để xếp công pháp vào ô.</p>')}${extra ? launch('demon', 'Tâm ma', icon('demon'), 'manual') + dockPanel('demon', 'Thần thông Tâm ma', '<div class="battle-skills">' + extra + '</div>') : ''}</div><p class="battle-dock-caption" aria-hidden="true">Công pháp</p></div>
-      <div class="battle-dock-slot items">${launch('items', 'Đan dược', items[0]?.art || icon('item'), 'pill', String(items.length))}${dockPanel('items', 'Đan dược', pillList(items, { act, attr }), 'pill-panel')}</div>
-    </div>`;
+      ${launch('manuals', 'Công pháp', featured?.art || icon('manual'), 'manual', 'Q')}
+      ${launch('artifacts', 'Pháp bảo', artifacts[0]?.art || icon('artifact'), 'artifact', 'W')}
+      ${launch('items', 'Đan dược', items[0]?.art || icon('item'), 'pill', 'E')}
+      ${action('attack', 'Tấn công', 'A', icon('attack'), attackDisabled)}
+      ${action('flee', 'Rút lui', 'D', icon('flee'))}
+    </div>
+    <aside class="battle-focus">
+      <button type="button" class="battle-focus-seal" data-act="battleDock" data-panel="manuals" aria-expanded="false" aria-controls="battle-panel-manuals" aria-label="Vận công · mở công pháp"><span aria-hidden="true">${featured?.art || icon('manual')}</span><b>Vận công</b></button>
+      <h3>${esc(featured?.manualName || 'Dẫn khí nhập thể')}</h3>
+      <p>${esc(featured ? featured.name + ' · ' + featured.hint : 'Vận công pháp ngoại tu để thi triển chiêu thức.')}</p>
+      <small>${manuals.length ? manuals.length + ' chiêu thức' : 'Chưa vận công pháp'}${artifacts.length ? ' · ' + artifacts.length + ' pháp bảo' : ''}</small>
+    </aside>
+    ${dockPanel('manuals', 'Công pháp', manualDeck(manuals, { act, attr, extra }), 'manual-panel')}
+    ${dockPanel('artifacts', 'Pháp bảo', artifacts.length ? '<div class="battle-skills">' + artifactCards(artifacts, manuals.length + 1, { act, attr }) + '</div>' : '<p class="battle-panel-note">Chưa mang pháp bảo có chiêu kích hoạt.</p>', 'artifact-panel')}
+    ${dockPanel('items', 'Đan dược', pillList(items, { act, attr }), 'pill-panel')}`;
   }
   const journalPanel = (log, extra = '') => dockPanel('journal', 'Diễn biến trận đấu', extra + `<ol class="run-log">${(log || []).map(v => '<li>' + esc(v) + '</li>').join('')}</ol>`, 'journal-panel');
 
@@ -615,7 +638,7 @@
       <header class="stage-overlay-head"><div><span class="eyebrow gold">${esc(cfg.label)}</span><h3>${esc(cfg.title)}</h3></div>
         <button type="button" class="stage-x" data-stage="close" aria-label="Đóng">×</button></header>
       ${arenaHtml({
-        mode: cfg.mode, bg: cfg.bg, over: false,
+        mode: cfg.mode, bg: cfg.bg || UI.kit.abs(A.BG?.arena || ''), over: false,
         hero: { name: cfg.hero.name, sub: cfg.hero.sub, hp: bout.heroMax, max: bout.heroMax, mp: 0, maxMp: 0, src: heroSrc },
         foe: { name: cfg.foe.name, sub: cfg.foe.sub, tag: cfg.foe.tag, hp: bout.foeMax, max: bout.foeMax, src: foeSrc, human: true },
         center: { round: 1, roundLabel: 'LƯỢT' }, ticker: 'Hai bên đối mặt trên đài.'

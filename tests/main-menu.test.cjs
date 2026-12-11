@@ -96,7 +96,7 @@ test('tài khoản mới vào menu, mở tạo đạo thân và quay lại', asy
   f.$('menuStart').fire();
   f.screen('welcome', 'create');
   assert.equal(f.focused(), 'nameInput');
-  f.$('backToMenu').fire();
+  f.$('switchAccount').fire();
   f.screen('mainMenu', 'menu');
 });
 
@@ -157,10 +157,12 @@ test('nền video đăng nhập và menu được nạp im tiếng, phát theo m
     ['authGate', 'auth-background-video', 'media/assets/backgrounds/login.mp4'],
     ['mainMenu', 'mm-background-video', 'media/assets/backgrounds/main_menu.mp4']
   ]) {
-    const poster = screen === 'mainMenu' ? 'data-poster' : 'poster';
-    assert.match(html, new RegExp(`<section id="${screen}"[\\s\\S]+?<video class="${className}" src="${file}" ${poster}="[^"]+" muted loop playsinline preload="none"`));
+    assert.match(html, new RegExp(`<section id="${screen}"[\\s\\S]+?<video class="${className}" src="${file}"[^>]*muted loop playsinline preload="none"`));
     assert.ok(existsSync(new URL('../' + file, 'file://' + __filename)), file);
   }
+  const menu = html.match(/<section id="mainMenu"[\\s\\S]*?<\/section>/)?.[0] || '';
+  assert.doesNotMatch(menu, /(?:data-)?poster|nen_chinh\.webp/, 'menu chính chỉ dùng video, không giữ nền ảnh tĩnh');
+  assert.match(html, /<video class="auth-background-video"[^>]*poster="media\/assets\/backgrounds\/login_poster\.webp"/, 'màn đăng nhập vẫn giữ poster');
   const extras = source('client/platform/background-video.js');
   assert.match(extras, /section\.hidden \|\| doc\.hidden/);
   assert.doesNotMatch(extras.slice(extras.indexOf('bindBackgroundVideos')), /reduced/, 'video nền luôn phát, không bị tắt theo giảm chuyển động');

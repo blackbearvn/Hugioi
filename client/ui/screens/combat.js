@@ -233,7 +233,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const kindLabel = (H.BATTLE_LABELS || {})[s.enemyKind] || 'Tạp yêu';
     const boss = String(s.enemyKind).startsWith('boss');
     const enemyRealm = H.monsterGiai(s.zone).name;
-    const bg = abs(A?.zoneBg?.(s.zone) || A?.BG?.combat || '');
+    const bg = abs(A?.BG?.combat || A?.zoneBg?.(s.zone) || '');
     const heroSrc = A?.battleHeroSrc?.(s) || '';
     const foeSrc = A?.enemySrc?.(s.zone, s.enemyKind, 'dung_yen', 0) || '';
 
@@ -278,11 +278,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
 
     /* --- Bảng chiêu thức --- */
     const command = active ? `<div class="battle-command">
-      ${UI.stage.commandDock({ manuals: manualRows, artifacts, items, extra: demonCard })}
+      ${UI.stage.commandDock({ manuals: manualRows, artifacts, items, extra: demonCard, fleeHint: 'Cơ hội rút lui ' + Math.round((B.flee || .55) * 100) + '%' })}
       <div class="battle-footactions">
-        ${btn('Thủ thế', 'battleAct', 'data-action="guard"', false, 'btn-outline btn-sm')}
+        ${btn('Thủ thế', 'battleAct', 'data-action="guard" data-battle-key="S" aria-keyshortcuts="S" title="Thủ thế (S)"', false, 'btn-outline btn-sm')}
         ${UI.stage.autoKit.html(auto, { compact: true })}
-        ${btn('Rút lui', 'battleAct', 'data-action="flee" title="Cơ hội rút lui ' + Math.round((B.flee || .55) * 100) + '%"', false, 'btn-outline btn-sm')}
         <button type="button" class="battle-journal-toggle" data-act="battleDock" data-panel="journal" aria-controls="battle-panel-journal" aria-expanded="false" aria-label="Xem diễn biến trận đấu">≡</button>
       </div>
       ${UI.stage.journalPanel(b.log)}

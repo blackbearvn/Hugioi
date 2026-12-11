@@ -106,6 +106,15 @@ import UI from './core.js';
     else if (!e.target.closest('[data-battle-panel], [data-act="battleDock"]')) closePanel();
   }, true);
   document.addEventListener('keydown', e => {
+    if (!st.open || e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || $('modalLayer')?.hidden === false) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const key = e.key.toUpperCase();
+    if (!['Q', 'W', 'E', 'A', 'S', 'D'].includes(key)) return;
+    const button = $('battlePageBody')?.querySelector(`[data-battle-key="${key}"]`);
+    if (!button || button.disabled) return;
+    e.preventDefault(); e.stopImmediatePropagation(); button.click();
+  }, true);
+  document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && st.open && st.panel && $('modalLayer')?.hidden !== false) {
       e.preventDefault(); e.stopImmediatePropagation(); closePanel(true);
     }

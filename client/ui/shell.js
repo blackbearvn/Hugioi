@@ -195,8 +195,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       updateStage();
       updateSceneEffects();
       // Nhiệm vụ ngày làm mới định kỳ để badge và mốc 00:00 UTC+7 cập nhật.
-      if (UI.session.daily && Date.now() - UI.session.dailyLoadedAt > 60000)
-        UI.session.loadDaily().catch(() => { /* lần sau tick sẽ thử lại */ });
+      if (UI.session.checkin && Date.now() - UI.session.checkinLoadedAt > 60000)
+        UI.session.loadCheckin().catch(() => { /* lần sau tick sẽ thử lại */ });
       const absorbed = Math.max(0, UI.s().qi - beforeQi);
       if (absorbed > 0 && report?.seconds <= 3 && UI.current === 'idle' && !UI.s().auto && !UI.intro?.active && !trib.pageOpen && $('modalLayer').hidden && $('game')?.dataset.stage === 'idle') UI.vfx?.cultivationGain(absorbed);
       wins.map.forEach((w, id) => {

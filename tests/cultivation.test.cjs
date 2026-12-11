@@ -29,10 +29,13 @@ function seededFirstAbove(cut, from = 1) {
   throw Error('Không tìm được seed phù hợp');
 }
 
-test('online thì tu vi tăng theo thời gian', async () => {
+test('online không bế quan thì tu vi không tăng; vào bế quan mới tích lũy', async () => {
   const t = await setup(); await t.create();
   await t.tick(30);
-  assert.ok((await t.state()).qi > 0);
+  assert.equal((await t.state()).qi, 0, 'chưa bế quan thì không tự tu luyện');
+  await t.cmd('startRetreat', { duration: 1800 });
+  await t.tick(30);
+  assert.ok((await t.state()).qi > 0, 'đang bế quan thì tu vi tăng');
 });
 
 test('offline không tích lũy tu vi', async () => {

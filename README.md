@@ -2,11 +2,7 @@
 
 Hư Giới là game idle tu tiên chạy trên trình duyệt. Người chơi tu luyện, đột phá cảnh giới, chọn con đường tu hành, luyện đan, chế tạo và khám phá thế giới cùng các đạo hữu. Frontend dùng Vite; tài khoản và tiến trình trực tuyến được phục vụ qua Supabase.
 
-Mục **Thêm → Quan hệ** ghi lại 26 nhân vật, thiện cảm, việc riêng và ký ức từ lựa chọn cốt truyện, cùng các tab Hảo hữu và Đạo lữ. Xem [dữ liệu Quan hệ](data/relations.js).
-
-Mỗi NPC trong sổ có một [bộ bốn pháp bảo riêng](data/npc-equipment.js), với tên, lai lịch, chỉ số và hiệu quả khi đủ bộ. Một số món thay đổi theo diễn biến truyện.
-
-Mục **Nhân vật → Linh thú** (hoặc **Thêm → Linh thú**) có 25 linh thú để kết khế, dưỡng thành và chọn một con xuất chiến. Linh khế khởi đầu miễn phí; trợ lực và tiến độ được lưu cùng đạo thân. Game dùng thêm 125 icon kỹ năng và 39 chân dung NPC từ bộ atlas mới. Xem [dữ liệu Linh thú](data/beasts.js).
+Mục **Nhân vật → Linh thú** (hoặc **Thêm → Linh thú**) có 25 linh thú để kết khế, dưỡng thành và chọn một con xuất chiến. Linh khế khởi đầu miễn phí; trợ lực và tiến độ được lưu cùng đạo thân. Game dùng thêm 125 icon kỹ năng từ bộ atlas mới. Xem [dữ liệu Linh thú](data/beasts.js).
 
 Mỗi công pháp có [1–5 kỹ năng theo phẩm chất](data/manuals.js): Hạ / Trung / Thượng / Cực / Tuyệt mở lần lượt 1 / 2 / 3 / 4 / 5 kỹ năng. Ngoại tu có chiêu và hồi chiêu riêng; nội tu có các kỹ năng bị động cùng vận hành.
 
@@ -48,7 +44,6 @@ Mở địa chỉ Vite in ra trong terminal. Một số tính năng trực tuy�
 | `npm run preview` | Chạy thử bản build bằng Vite |
 | `npm run build:edge` | Đóng gói API cho Supabase Edge |
 | `npm run check:schema` | Kiểm tra schema dữ liệu |
-| `npm run check:story` | Duyệt 500 lượt cốt truyện, kiểm tra nhánh và bản lưu |
 | `npm run balance` | Mô phỏng cân bằng lộ trình tu luyện |
 | `npm run edge:budget` | Mô phỏng ngân sách lời gọi Edge API |
 
@@ -62,7 +57,7 @@ Frontend được triển khai từ `dist/` theo cấu hình trong `wrangler.jso
 - `server/`, `supabase/`: dịch vụ backend, migration và API.
 - `tests/`, `tools/`: kiểm thử, kiểm tra và công cụ bảo trì.
 - `asset-sources/`: ảnh nguồn, bảng danh mục và tư liệu thiết kế; không được tải trực tiếp như asset runtime.
-- `docs/`: luật tính năng và [đặc tả hội thoại, nhiệm vụ](docs/story/thiet_ke_hoi_thoai_hu_gioi.md).
+- `docs/`: tài liệu thiết kế màn giao chiến và rà soát chữ trên giao diện.
 
 ## Tài nguyên hình ảnh
 

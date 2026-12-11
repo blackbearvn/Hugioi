@@ -100,32 +100,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     ['Cống hiến bậc 1', 0, 1], ['Cống hiến bậc 2', 180, 2], ['Cống hiến bậc 3', 650, 3],
     ['Cống hiến bậc 4', 1800, 4], ['Cống hiến bậc 5', 4500, 5], ['Cống hiến bậc 6', 10000, 5]
   ].map(([name, at, tier], index) => ({ name, at, tier, index, stipend: 1 + index * .1 }));
-  const SECT_MISSIONS = [
-    { id: 'patrol', name: 'Tuần sơn trừ yêu', desc: 'Quét yêu khí quanh sơn môn.', seconds: 90, contribution: 35, minRealm: 0, tier: 1, legacy: true },
-    { id: 'herb', name: 'Hái thuốc linh điền', desc: 'Thu hoạch linh thảo cho tông môn.', seconds: 120, contribution: 55, minRealm: 0, tier: 1, legacy: true },
-    { id: 'escort', name: 'Hộ tống đệ tử', desc: 'Đưa đệ tử ngoại môn qua yêu vực.', seconds: 180, contribution: 90, minRealm: 2, tier: 1, legacy: true },
-    { id: 'relic', name: 'Thám hiểm bí cảnh', desc: 'Tìm di vật trong cấm địa tông môn.', seconds: 300, contribution: 160, minRealm: 5, tier: 1, legacy: true }
-  ];
-  const missionNames = [
-    [null, 'tap', [
-      'Quét dọn Tàng Kinh Các', 'Canh giữ sơn môn', 'Vận chuyển vật tư',
-      'Tuần tra ngoại vi', 'Khai thác quặng linh', 'Hộ tống thương đội',
-      'Trấn áp yêu thú', 'Điều tra dị tượng', 'Truyền công cho sư đệ',
-      'Đột kích sào huyệt', 'Hộ tống trưởng lão', 'Dò xét di tích cổ',
-      'Trấn thủ phong ấn', 'Truy sát tà tu', 'Thám hiểm cấm địa'
-    ]],
-    ['thanhvan', 'tv', ['Giảng đạo cho phàm nhân', 'Diệt sói quanh thôn', 'Cứu viện yêu họa', 'Dẫn đường tân đệ tử', 'Phá trận ma tu', 'Bảo vệ linh mạch', 'Khảo hạch nội môn', 'Săn yêu vương', 'Hộ tông đại trận', 'Chinh phạt biên cương']],
-    ['huyetsat', 'hs', ['Thu thập huyết khí', 'Chặn chuyến hàng', 'Săn Huyết Điêu', 'Thu phục thôn trại', 'Tế luyện huyết đan', 'Phục kích đối thủ', 'Luyện hóa huyết trì', 'Chiếm giữ linh mạch', 'Chủ trì huyết tế', 'Trấn áp phản đồ']],
-    ['vanduoc', 'vd', ['Hái thảo dược', 'Phân loại dược liệu', 'Chữa bệnh phàm nhân', 'Chăm vườn linh dược', 'Tìm Huyết Tham', 'Phụ luyện đan', 'Thu mua dược liệu', 'Giải độc đồng môn', 'Luyện Hoàn Hồn Đan', 'Tìm linh dược vạn năm']]
-  ];
-  for (const [sect, prefix, names] of missionNames) names.forEach((name, i) => {
-    const tier = 1 + Math.floor(i / (sect ? 2 : 3));
-    SECT_MISSIONS.push({ id: prefix + (i + 1), name, sect, tier, minRealm: [0, 0, 1, 2, 4][tier - 1],
-      desc: sect ? 'Ủy thác riêng của ' + SECTS.find(s => s.id === sect).name + '.' : 'Ủy thác chung của tông môn.',
-      seconds: [90, 150, 210, 300, 420][tier - 1] + (i % 2) * 15,
-      contribution: [35, 65, 100, 155, 230][tier - 1], stat: ['ngoTinh', 'canCot', 'phucDuyen'][i % 3]
-    });
-  });
   const SECT_SHOP = [
     { id: 'qi', name: 'Đan tu vi', kind: 'PILL', effect: 'TU_VI', count: 2, cost: 120, rank: 0 },
     { id: 'heal', name: 'Đan hồi phục', kind: 'PILL', effect: 'HOI_PHUC', count: 2, cost: 100, rank: 0 },
@@ -171,7 +145,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       { id: 'bargain', label: 'Thương lượng', desc: 'Dùng lời lẽ khiến yêu thú nhường đường. Thành thì nhận một phần linh thạch, bại thì hao tổn sinh lực. Tâm ma cao khiến khó thành hơn.' }
     ]
   };
-  const data = { ELEMENT_NAMES, BEATS, ELEMENT_BASE, DUNGEONS, ENCOUNTER_RARITIES, ENCOUNTERS, ENCOUNTER_INTERVAL: 180, EXPLORE_WEIGHTS, EXPLORE_CHOICES, EXPLORE_POINTS, TAM_MA_MAX, TAM_MA_BREAK_PENALTY, TAM_MA_CLEANSE, SECTS, SECT_RANKS, SECT_DISCIPLES, sectDiscipleForRoot, bodyConstitution, SECT_MISSIONS, SECT_SHOP, SECT_BOOKS };
+  const data = { ELEMENT_NAMES, BEATS, ELEMENT_BASE, DUNGEONS, ENCOUNTER_RARITIES, ENCOUNTERS, ENCOUNTER_INTERVAL: 180, EXPLORE_WEIGHTS, EXPLORE_CHOICES, EXPLORE_POINTS, TAM_MA_MAX, TAM_MA_BREAK_PENALTY, TAM_MA_CLEANSE, SECTS, SECT_RANKS, SECT_DISCIPLES, sectDiscipleForRoot, bodyConstitution, SECT_SHOP, SECT_BOOKS };
   root.HU_ADVENTURE_DATA = data;
   export default data;
 export { data as 'module.exports' };

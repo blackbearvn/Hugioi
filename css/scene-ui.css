@@ -3,8 +3,6 @@
  * chiếm cả màn hình. Thông tin còn lại nổi trên cảnh: ấn đạo thân (góc trái), thanh biểu tượng (mép phải),
  * số liệu (góc phải trên). Năm chỉ số thiên phú và các dòng phụ chuyển về trang Nhân vật. */
 #game{--sc-ink:#0c1013;--sc-slate:#161c21;--sc-rule:#2c363d;--sc-paper:#ebe2cd;--sc-dim:#a5a99f;--sc-bronze:#c9a24e;--sc-cinnabar:#d0553d;--sc-jade:#62b49d}
-/* Giữ sân khấu và HUD khuất cho tới khi hội thoại mở đầu đã mở. */
-body.opening-entry #game{visibility:hidden}
 
 /* ===== MÁY TÍNH: cảnh phủ cả màn hình ===== */
 #game[data-layout="wide"]{

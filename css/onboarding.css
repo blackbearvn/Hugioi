@@ -89,4 +89,4 @@ body.intro-open{overflow:hidden}
 #noviceGuide.target-right{left:max(12px,env(safe-area-inset-left));right:auto}
 @media(max-width:600px){#noviceGuide{width:min(250px,calc(100vw - 24px));bottom:calc(var(--game-nav-bottom,76px) + 8px)}}
 @media(prefers-reduced-motion:reduce){#noviceGuide button{transition:none}}
-body.hu-dialogue-open #noviceGuide,body:has(#tribulationFx:not([hidden])[data-phase="running"]) #noviceGuide{display:none}
+body:has(#tribulationFx:not([hidden])[data-phase="running"]) #noviceGuide{display:none}

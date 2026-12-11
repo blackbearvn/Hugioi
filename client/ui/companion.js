@@ -37,7 +37,7 @@ import UI from './core.js';
     const game = document.getElementById('game'), tribulation = document.getElementById('tribulationFx');
     return !!(s && !s.death && !s.presencePaused && !document.hidden && game && !game.hidden &&
       !game.classList.contains('page-open') && (!tribulation || tribulation.hidden) &&
-      !document.body.classList.contains('hu-dialogue-open') && !UI.tutorial?.touring);
+      !UI.tutorial?.touring);
   }
   function announce(text, s, kind = 'chat') {
     say(text); postponeChatter();
@@ -259,6 +259,8 @@ import UI from './core.js';
       hideBubble(); chatterWasEligible = false; return;
     }
     build(); if (!panel) return; companion.hidden = false;
+    const sceneOn = !!(s.retreat?.active || document.getElementById('game')?.dataset.stage === 'combat');
+    if (!sceneOn) { companion.hidden = true; panel.hidden = true; companion.querySelector('.fox-launch').setAttribute('aria-expanded', 'false'); hideBubble(); return; }
     load(s);
     if (now >= bubbleUntil || !popupAllowed(s)) hideBubble();
     drawMission(s);

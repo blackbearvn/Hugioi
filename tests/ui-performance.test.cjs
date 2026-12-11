@@ -109,19 +109,18 @@ test('auto không coi thời gian ẩn tab hoặc không chơi là giật khung 
   assert.equal(f.classes.has('ambient-low-fx'), false);
 });
 
-test('auto đo bản đồ đã tải và đứng yên; bỏ cửa sổ mở đầu, modal, thao tác và tab ẩn', () => {
-  for (const transient of ['opening', 'intro', 'modal', 'gesture', 'hidden']) {
+test('auto đo bản đồ đã tải và đứng yên; bỏ intro, modal, thao tác và tab ẩn', () => {
+  for (const transient of ['intro', 'modal', 'gesture', 'hidden']) {
     const f = sceneFixture(); let settled = true;
     f.UI.current = 'world'; f.UI.tabOf = () => 'map';
     f.UI.worldMap = { isSettled: () => settled };
-    if (transient === 'opening') f.UI.opening = { active: true };
     if (transient === 'intro') f.UI.intro = { active: true };
     if (transient === 'modal') f.nodes.modalLayer = { hidden: false };
     if (transient === 'gesture') settled = false;
     if (transient === 'hidden') f.document.hidden = true;
     for (let t = 0; t <= 6000; t += 50) f.UI.sampleFrame(t, true);
     assert.equal(f.classes.has('ambient-low-fx'), false, transient);
-    f.UI.opening = f.UI.intro = null; f.nodes.modalLayer = { hidden: true };
+    f.UI.intro = null; f.nodes.modalLayer = { hidden: true };
     settled = true; f.document.hidden = false;
     for (let t = 6050; t <= 11050; t += 50) f.UI.sampleFrame(t, true);
     assert.equal(f.classes.has('ambient-low-fx'), true, 'bản đồ ổn định cần được đo: ' + transient);

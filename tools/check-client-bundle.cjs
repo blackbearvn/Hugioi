@@ -14,6 +14,7 @@ function walk(dir) {
   });
 }
 
+const BANNER = 'Hư Giới — © 2026. Bảo lưu mọi quyền.';
 let checked = 0;
 for (const file of walk(dist)) {
   const rel = path.relative(dist, file);
@@ -28,7 +29,7 @@ for (const file of walk(dist)) {
         for (const range of [
           ...(ts.getLeadingCommentRanges(source, pos) || []),
           ...(ts.getTrailingCommentRanges(source, pos) || [])
-        ]) comments.add(range.pos);
+        ]) { if (!source.slice(range.pos, range.end).includes(BANNER)) comments.add(range.pos); }
       }
       node.getChildren(ast).forEach(visit);
     }
@@ -37,7 +38,7 @@ for (const file of walk(dist)) {
   } else if (file.endsWith('.css')) {
     let comments = 0;
     const tokens = tokenizeCss(new CssInput(source, { from: file }));
-    while (!tokens.endOfFile()) if (tokens.nextToken()[0] === 'comment') comments++;
+    while (!tokens.endOfFile()) { const tok = tokens.nextToken(); if (tok[0] === 'comment' && !String(tok[1]).includes(BANNER)) comments++; }
     assert.equal(comments, 0, 'Comment CSS trong bản phát hành: ' + rel);
   } else {
     assert.doesNotMatch(source, /<!--[\s\S]*?-->/, 'Comment HTML trong bản phát hành: ' + rel);

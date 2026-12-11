@@ -246,7 +246,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     const record = {
       step: steps.some(step => step.id === saved?.step) ? saved.step : steps[0].id,
       done: saved?.done === true,
-      mode: saved?.mode === 'quest' ? 'quest' : 'tour',
+      mode: 'tour',
       auto: saved?.auto !== false
     };
     records.set(id, record);
@@ -257,51 +257,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     try { root.localStorage?.setItem(TOUR_KEY + owner(), JSON.stringify(record)); } catch { /* vẫn ghi nhớ trong phiên */ }
   }
   function busy() {
-    return document.hidden || $('game')?.hidden || UI.intro?.active || UI.opening?.active ||
+    return document.hidden || $('game')?.hidden || UI.intro?.active ||
       UI.tribulation?.active || UI.tribulation?.pageOpen || !$('modalLayer')?.hidden ||
-      document.body.classList.contains('hu-dialogue-open') || document.body.classList.contains('in-battle') ||
+      document.body.classList.contains('in-battle') ||
       UI.craftPage?.navigationLocked?.() || UI.forgePage?.navigationLocked?.();
-  }
-  function plan(s, info, now) {
-    const q = info.quest;
-    if (!q) return null;
-    if (info.ready) return { page: 'quests:story', target: '[data-act="claimQuest"][data-id="' + q.id + '"]', text: 'Xong mục tiêu rồi đấy! Mở Nhiệm vụ, chạm Nhận thưởng nhé. Chưa nhận thì sổ vẫn chờ, bổn hồ cũng chờ.', action: 'Đi nhận thưởng' };
-    switch (q.id) {
-      case 'novice_meditate':
-        return { page: 'idle', target: '.status-progress', text: (s.path === 'the' ? 'Rèn thân đủ 60 giây đã nhé. Giữ Hư Giới mở và có kết nối, khí huyết mới tích lũy được. Bổn hồ đếm đây (' : 'Nhập định đủ 60 giây đã nhé. Giữ Hư Giới mở và có kết nối, tu vi mới tăng được. Bổn hồ đếm đây (') + Math.min(60, Math.floor(s.progress.meditate)) + '/60).', action: s.path === 'the' ? 'Xem khí huyết' : 'Xem tu vi' };
-      case 'novice_sect':
-        if (UI.sectMeasured && !UI.sectMeasured()) return { page: 'sect:missions', target: '[data-act="sectMeasure"]', text: 'Xin bảo trợ thì mở Tông môn, thử căn cơ trước đã. Pháp tu đo linh căn, Thể tu thử thể chất; đứng ngoài đoán thì sổ chưa ghi đâu.', action: 'Kiểm tra căn cơ' };
-        return { page: 'world:sect', target: '[data-act="sectTrial"]:not(:disabled)', text: 'Đọc điều kiện từng nơi trong mục Tông môn đã. Chọn được nơi bảo trợ thì chạm Ứng tuyển nhé; bổn hồ không chọn hộ ngươi chuyện này.', action: 'Mở tông môn' };
-      case 'novice_mission': {
-        const m = s.sect.mission;
-        if (m && m.end > now) return { page: 'world:sect', target: '[data-act="sectMissionClaim"]', text: 'Ủy thác còn đang làm mà. Giữ Hư Giới mở, hết giờ thì nhận kết quả; thất bại vẫn nhận việc khác được. Khoan nhìn đồng hồ nữa, chưa chạy nhanh hơn đâu.', action: 'Xem ủy thác' };
-        if (m) return { page: 'world:sect', target: '[data-act="sectMissionClaim"]:not(:disabled)', text: 'Đến hạn rồi! Chạm Nhận thưởng để xem kết quả nhé. Nếu thất bại thì nhận một ủy thác khác, đừng đứng chờ việc cũ tự thành công.', action: 'Đến nhận kết quả' };
-        return { page: 'world:sect', target: '[data-act="sectMissionStart"]:not(:disabled)', text: 'Bảng Ủy thác tông môn ở đây. Chọn việc đang mở, đọc kỹ rồi chạm Nhận nhé; khoan ôm hết cả bảng!', action: 'Chọn ủy thác' };
-      }
-      case 'novice_explore': {
-        const e = s.exploration?.active;
-        if (!e) return { page: 'combat', target: '[data-act="exploreStart"]:not(:disabled)', text: 'Muốn xuống núi thì mở Lịch luyện, chọn nơi vừa sức rồi chạm Khởi hành. Mỗi chuyến 10 phút, nhớ giữ Hư Giới mở nhé. Bổn hồ chờ ngươi về.', action: 'Mở lịch luyện' };
-        if (e.choice < 0 && (e.kind === 'npc' || e.kind === 'monster')) return { page: 'combat', target: '[data-act="exploreChoice"]:not(:disabled)', text: 'Gặp chuyện rồi! Đọc từng cách ứng phó và nguy cơ đã, rồi hãy chọn. Khoan hỏi bổn hồ chọn hộ, người đang ở đó là ngươi mà.', action: 'Xem sự kiện' };
-        return { page: 'combat', target: '#explorationCountdown', text: 'Chuyến đi chưa xong đâu. Giữ Hư Giới mở tới lúc kết thúc nhé; trở về sẽ có ghi chép kết quả, bổn hồ không đoán trước được.', action: 'Xem chuyến đi' };
-      }
-      case 'novice_alchemy': {
-        if (s.craftQueue.length) return { page: 'craft:dan', target: '.craft-top', text: 'Lò đang luyện rồi! Giữ Hư Giới mở tới lúc xong nhé. Nếu thất bại thì gom lại nguyên liệu, thử mẻ khác; nhìn lò mãi cũng phải chờ đủ giờ thôi.', action: 'Xem lò đan' };
-        const book = root.HU_GAME.SECT_BOOKS.find(b => b.id === s.borrowedBook && b.kind === 'PILL');
-        if (!book && !s.sect.joined && UI.sectMeasured && !UI.sectMeasured()) return { page: 'sect:missions', target: '[data-act="sectMeasure"]', text: 'Chưa thử căn cơ à? Thử rồi ứng tuyển tông môn bảo trợ đã. Nhập môn xong mới mượn được sách luyện đan, bổn hồ có hỏi trước rồi.', action: 'Kiểm tra căn cơ' };
-        if (!book && !s.sect.joined) return { page: 'sect:missions', target: '[data-act="sectTrial"]:not(:disabled)', text: 'Muốn mượn sách đan thì phải vào tông môn trước. Ứng tuyển đi, tới Tàng Kinh Các rồi ngươi sẽ có sách để học.', action: 'Vào tông môn' };
-        if (!book && (s.adventurePoints || 0) < 40) return { page: 'sect:missions', target: '[data-act="sectMissionStart"]:not(:disabled)', text: 'Đan Đạo Chân Giải · Hạ Giới cần 40 điểm lịch luyện mới mượn được. Kiếm điểm bằng ủy thác hoặc lịch luyện nhé. Chưa đủ thì bổn hồ nhìn chủ các hộ cũng không bớt được đâu.', action: 'Kiếm điểm' };
-        if (!book) return { page: 'sect:library', target: '[data-act="borrowSectBook"][data-id="dan_ha"]:not(:disabled)', text: 'Đủ rồi, đến Tàng Kinh Các mượn Đan Đạo Chân Giải · Hạ Giới nhé: 40 điểm để mở công thức luyện đan. Đừng cất sách rồi quên học!', action: 'Mượn sách đan' };
-        return { page: 'craft:dan', target: '[data-act="craft"]:not(:disabled)', text: 'Mở Luyện đan, chọn công thức đủ nguyên liệu rồi chạm Xếp mẻ luyện. Thiếu dược liệu thì mua thêm đã; lò không chịu nhận lời hứa thay thuốc đâu.', action: 'Mở luyện đan' };
-      }
-      case 'novice_stage':
-        return { page: 'idle', target: '.status-progress', text: s.path === 'the' ? 'Còn tới Luyện Bì Nhục · Hậu kỳ nữa nhé. Cứ rèn thân, đủ khí huyết sẽ tự vượt tiểu cảnh giới. Bổn hồ đứng đây cũng nghe thấy ngươi nóng ruột rồi.' : 'Tới Luyện Khí tầng 3 đã nhé. Cứ tu luyện, đủ tu vi sẽ tự vượt tiểu cảnh giới. Đếm từng lượt nhìn bổn hồ thì chưa lên được đâu.', action: 'Xem tu luyện' };
-      case 'novice_peak':
-        return { page: 'idle', target: '.status-progress', text: s.path === 'the' ? q.desc : 'Tu luyện tới tầng cuối Luyện Khí đã. Trong lúc chờ, lo sinh lực với vật phẩm hộ kiếp nhé; tới lúc dẫn lôi mới tìm thì muộn quá.', action: 'Xem tu luyện' };
-      case 'novice_foundation':
-        if (s.path === 'the') return { page: 'tribulation', target: '#tribStart', text: 'Đủ khí huyết ở Luyện Bì Nhục · Hậu kỳ chưa? Đủ rồi mới xét rèn thân lên Dịch Cân Đoán Cốt nhé. Đọc kỹ xác suất với nguy cơ phản phệ trước, đừng thử chỉ để xem đau hay không.', action: 'Xem điều kiện rèn thân' };
-        return { page: s.qi >= UI.g().need() ? 'tribulation' : 'idle', target: s.qi >= UI.g().need() ? '#tribStart' : '.status-progress', text: s.qi >= UI.g().need() ? 'Đủ tu vi rồi! Khoan dẫn lôi, xem xác suất với hộ kiếp đã. Sinh lực và hộ kiếp không đủ thì đạo thân có thể tọa hóa; lời này ngươi phải nhớ kỹ.' : 'Còn phải tích đủ tu vi ở đỉnh Luyện Khí. Chuẩn bị sinh lực với hộ kiếp từ bây giờ nhé; không chịu nổi lôi kiếp thì đạo thân có thể tọa hóa, bổn hồ nhắc thật đấy.', action: s.qi >= UI.g().need() ? 'Xem chuẩn bị độ kiếp' : 'Xem tu luyện' };
-      default: return { page: q.go, target: '', text: q.desc, action: 'Đi thực hiện' };
-    }
   }
   function clearMark() {
     marked?.classList.remove('novice-guide-target'); marked = null;
@@ -311,7 +270,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (!selector) return null;
     return [...document.querySelectorAll(selector)].find(el => el.getClientRects().length && !el.closest('[hidden], [inert]')) || null;
   }
-  const routeOf = page => ({ combat: 'sect:exploration', 'world:sect': 'sect:missions', 'world:quests': 'quests:story' }[page] || page);
+  const routeOf = page => ({ combat: 'sect:exploration', 'world:sect': 'sect:library', 'world:quests': 'quests:checkin' }[page] || page);
   function atStep(p) {
     const [screen, tab] = routeOf(p.page).split(':');
     return UI.current === screen && (!tab || UI.tabState[screen] === tab);
@@ -376,12 +335,10 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (!UI.store.ready || !UI.s().created || UI.s().death || guide.owner !== owner()) { closeGuide(); return; }
     guide.el.hidden = !!busy();
     if (guide.el.hidden) { guide.lastAt = 0; clearMark(); return; }
-    const info = UI.g().noviceQuestInfo(), q = info.quest;
-    const touring = guide.mode === 'tour', steps = tourStops(UI.s());
-    if (!touring && !q) { closeGuide(); UI.toast('Xong hành trình tân thủ rồi! Giờ ngươi chọn đường tiếp nhé, cần gì cứ gọi bổn hồ.', { type: 'success', title: 'Linh Hồ' }); return; }
+    const steps = tourStops(UI.s());
     const index = steps.findIndex(step => step.id === guide.step);
-    const p = touring ? steps[Math.max(0, index)] : plan(UI.s(), info, Date.now());
-    const markerKey = touring ? p.id : q.id + ':' + info.ready + ':' + p.target;
+    const p = steps[Math.max(0, index)];
+    const markerKey = p.id;
     if (guide.markerKey !== markerKey) {
       clearMark();
       guide.remaining = Math.max(8000, Math.min(18000, p.text.split(/\s+/).length * 300));
@@ -390,11 +347,11 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     guide.markerKey = markerKey;
     guide.plan = p;
     guide.el.dataset.mode = guide.mode;
-    guide.el.dataset.step = touring ? p.id : q.id;
+    guide.el.dataset.step = p.id;
     setText('noviceGuideText', p.text);
-    $('noviceGuideAdvance').setAttribute('aria-label', 'Linh Hồ · ' + (touring ? p.title + '. Chạm để đi tiếp.' : q.name + '. ' + p.action));
-    $('noviceGuideAdvance').title = touring ? 'Chạm để đi tiếp · Esc để ẩn hướng dẫn' : p.action;
-    if (touring) {
+    $('noviceGuideAdvance').setAttribute('aria-label', 'Linh Hồ · ' + p.title + '. Chạm để đi tiếp.');
+    $('noviceGuideAdvance').title = 'Chạm để đi tiếp · Esc để ẩn hướng dẫn';
+    {
       const now = Date.now();
       if (guide.auto && guide.lastAt && atStep(p)) guide.remaining -= Math.min(1500, Math.max(0, now - guide.lastAt));
       guide.lastAt = now;
@@ -440,18 +397,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     saveTour({ auto: value });
     updateGuide();
   }
-  function followQuests() {
-    saveTour({ mode: 'quest' });
-    closeGuide();
-    if (startGuide(true, 'quest')) pointToStep(); else UI.go('idle');
-  }
   function nextStop(delta) {
     if (!guide || busy()) return;
     const steps = tourStops(UI.s()), index = steps.findIndex(step => step.id === guide.step);
     if (delta < 0) setAuto(false);
     if (delta > 0 && index === steps.length - 1) {
-      saveTour({ done: true, mode: 'quest' });
-      followQuests();
+      saveTour({ done: true, mode: 'tour' });
+      closeGuide();
       UI.toast('Hết một vòng rồi! Cần đi xem lại thì gọi bổn hồ, đường này vẫn nhớ mà.', { type: 'success', title: 'Linh Hồ' });
       return;
     }
@@ -473,8 +425,8 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (!UI.store.ready || !UI.s().created || UI.s().death || busy()) return false;
     if (!force && hiddenByPlayer()) return false;
     const record = tourRecord();
-    mode = mode || (!record.done && record.mode === 'tour' ? 'tour' : 'quest');
-    if (mode === 'quest' && !UI.g().noviceQuestInfo().quest) return false;
+    if (!force && record.done) return false;
+    mode = 'tour';
     if (guide?.owner !== owner()) closeGuide();
     if (guide && guide.mode === mode) { updateGuide(); return true; }
     closeGuide();
@@ -490,7 +442,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     document.body.append(pointer);
     document.body.append(el);
     guide = { el, pointer, plan: null, mode, step: record.done && mode === 'tour' ? tourStops(UI.s())[0].id : record.step, owner: owner(), pointed: false, auto: record.auto };
-    $('noviceGuideAdvance').addEventListener('click', () => guide?.mode === 'tour' ? nextStop(1) : pointToStep());
+    $('noviceGuideAdvance').addEventListener('click', () => nextStop(1));
     $('noviceGuideHide').addEventListener('click', () => { rememberHidden(true); closeGuide(); });
     el.addEventListener('keydown', event => {
       if (event.key === 'Escape') { event.stopPropagation(); rememberHidden(true); closeGuide(); }
@@ -519,7 +471,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     $('noviceGuideAdvance').focus({ preventScroll: true });
     return true;
   }
-  UI.tutorial = { start: () => startGuide(true), resume: () => startGuide(false), tour: startTour, close: closeGuide, update: updateGuide, plan,
+  UI.tutorial = { start: () => startGuide(true), resume: () => startGuide(false), tour: startTour, close: closeGuide, update: updateGuide,
     get active() { return !!guide; }, get touring() { return guide?.mode === 'tour'; } };
   UI.action('tutorial', () => { startTour(); return UI.KEEP; });
 export {};

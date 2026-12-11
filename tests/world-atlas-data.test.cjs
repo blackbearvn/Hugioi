@@ -48,7 +48,6 @@ test('layer queries contain only the requested world and semantic zoom level', (
   for (const world of ['ha_gioi', 'linh_gioi', 'tien_gioi']) {
     for (const level of [1, 2, 3]) {
       const result = a.entries(world, level);
-      assert.ok(result.length, world + ' / ' + level);
       assert.ok(result.every(p => p.world === world && p.level === level));
       for (const p of all) assert.equal(result.includes(p), p.world === world && p.level === level, p.id);
     }
@@ -82,9 +81,10 @@ test('every geographic place resolves through a valid same-province hierarchy', 
     if (p.level === 2) assert.equal(parent, province, p.id);
     else assert.ok(parent.level === 1 || parent.level === 2, p.id);
   }
-  for (const p of a.provinces) {
-    assert.ok(a.places.some(child => child.zone === p.zone && child.level === 2), p.id + ' needs organizations');
-    assert.ok(a.places.some(child => child.zone === p.zone && child.level === 3), p.id + ' needs local geography');
+  for (const p of a.places) {
+    assert.equal(a.get(p.parent), a.provinceOf(p.id), p.id + ' attaches directly to its province');
+    assert.equal(p.route, 'world:shop', p.id);
+    assert.equal(p.kind, 'market', p.id);
   }
   for (const id of ['missing', '', 'toString', '__proto__', null, undefined, 0, {}]) {
     assert.equal(a.get(id), null);
@@ -92,87 +92,25 @@ test('every geographic place resolves through a valid same-province hierarchy', 
   }
 });
 
-// Break: copying a real sect into higher worlds would imply several playable sect homes.
-test('actual sect homes exist once in Hạ Giới and private interiors retain that sect identity', () => {
-  const a = atlas();
-  for (const sect of H.SECTS) {
-    const homes = a.places.filter(p => p.level === 2 && p.sectId === sect.id);
-    assert.equal(homes.length, 1, sect.id);
-    const home = homes[0];
-    assert.equal(home.world, 'ha_gioi');
-    assert.equal(home.name, sect.name);
-    assert.equal(home.kind, 'sect');
-    assert.equal(home.route, 'sect:hub');
-    const interiors = a.places.filter(p => p.parent === home.id);
-    assert.ok(interiors.some(p => p.kind === 'gate'), sect.id + ' needs a gate');
-    assert.ok(interiors.some(p => p.kind === 'hall'), sect.id + ' needs an interior hall');
-    assert.ok(interiors.some(p => p.kind === 'library'), sect.id + ' needs a library');
-    for (const p of interiors) assert.equal(p.sectId, sect.id, p.id);
-  }
-  for (const p of a.places) {
-    if (p.sectId !== undefined) {
-      assert.ok(H.SECTS.some(s => s.id === p.sectId), p.id);
-      assert.equal(p.world, 'ha_gioi', p.id);
-    }
-    if (p.level === 3 && p.route?.startsWith('sect:')) {
-      const parent = a.get(p.parent);
-      assert.equal(parent.kind, 'sect', p.id);
-      assert.ok(parent.sectId, p.id);
-      assert.equal(p.sectId, parent.sectId, p.id);
-    }
-    if (p.world !== 'ha_gioi') {
-      assert.equal(p.sectId, undefined, p.id);
-      assert.ok(!p.route?.startsWith('sect:'), p.id);
-    }
-  }
-});
-
-// Break: treating a dungeon's containing province as its entry requirement changes real unlocks.
-test('all actual dungeons retain their IDs and exact minimum realm in the matching world', () => {
-  const a = atlas();
-  const linked = a.places.filter(p => p.dungeonId !== undefined);
-  assert.deepEqual(linked.map(p => p.dungeonId).sort(), H.DUNGEONS.map(d => d.id).sort());
-  for (const dungeon of H.DUNGEONS) {
-    const p = linked.find(entry => entry.dungeonId === dungeon.id);
-    const provinceZone = H.ZONES.find(z => z.id === p.zone);
-    assert.equal(p.level, 2, dungeon.id);
-    assert.equal(p.kind, 'dungeon', dungeon.id);
-    assert.equal(p.name, dungeon.name, dungeon.id);
-    assert.equal(p.world, worldOf(dungeon.realm), dungeon.id);
-    assert.equal(p.realm ?? provinceZone.realm, dungeon.realm, dungeon.id);
-    assert.equal(p.route, 'world:dungeons', dungeon.id);
-  }
-});
-
-// Break: leaving one realm as another's renamed node list would remove the requested geographic detail.
-test('every world has sects, clan groups, cities and distinct local terrain', () => {
+test('every world has at least one Tàng Bảo Các market marker', () => {
   const a = atlas();
   for (const world of ['ha_gioi', 'linh_gioi', 'tien_gioi']) {
-    const organizations = a.entries(world, 2), local = a.entries(world, 3);
-    for (const kind of ['sect', 'clan', 'city']) {
-      assert.ok(organizations.some(p => p.kind === kind), world + ' needs ' + kind);
-    }
-    for (const kind of ['gate', 'hall', 'library', 'town', 'forest', 'desert', 'river', 'lake', 'field']) {
-      assert.ok(local.some(p => p.kind === kind), world + ' needs ' + kind);
-    }
-    const names = [...organizations, ...local].map(p => p.name);
-    assert.equal(new Set(names).size, names.length, world + ' repeats a place label');
+    assert.ok(a.places.some(p => p.world === world && p.route === 'world:shop'), world + ' needs a shop market');
   }
+  const names = a.places.map(p => p.name);
+  assert.equal(new Set(names).size, names.length, 'place labels must be unique');
 });
 
-test('shops and auction venues are unique map markets in every world', () => {
+test('only Tàng Bảo Các map markets remain, unique per zone', () => {
   const a = atlas();
-  const venues = a.places.filter(p => ['world:shop', 'world:auction'].includes(p.route));
-  assert.ok(venues.length >= 14, 'each province has a named trade venue');
-  assert.equal(new Set(venues.map(p => p.name)).size, venues.length);
-  for (const world of a.worlds) for (const route of ['world:shop', 'world:auction']) {
-    const places = venues.filter(p => p.world === world.id && p.route === route);
-    assert.ok(places.length, world.name + ' needs ' + route);
-    for (const p of places) {
-      assert.equal(p.kind, 'market', p.id);
-      assert.equal(p.zone, a.provinceOf(p.id).zone, p.id);
-      assert.match(p.description, /Tàng Bảo Các|đấu giá|thương nhân|Thương Hội/i, p.id);
-    }
+  assert.equal(a.places.length, 10);
+  assert.equal(new Set(a.places.map(p => p.name)).size, a.places.length);
+  assert.equal(new Set(a.places.map(p => p.zone)).size, a.places.length, 'one market per zone');
+  for (const p of a.places) {
+    assert.equal(p.kind, 'market', p.id);
+    assert.equal(p.route, 'world:shop', p.id);
+    assert.equal(p.zone, a.provinceOf(p.id).zone, p.id);
+    assert.match(p.description, /Tàng Bảo Các/, p.id);
   }
 });
 
@@ -193,20 +131,6 @@ test('authored markers cover their province terrain with readable spacing betwee
       assert.ok(Math.hypot(p.x - q.x, p.y - q.y) >= 60, p.id + ' crowds ' + q.id);
     }
   }
-});
-
-test('every province has named mountain summits on its local geography layer', () => {
-  const a=atlas();
-  for(const province of a.provinces){
-    const peaks=a.entries(province.world,3).filter(p=>p.zone===province.zone&&p.kind==='peak');
-    assert.ok(peaks.length>=2,province.name+' needs distinct mountain summits');
-    for(const peak of peaks){
-      assert.equal(a.provinceOf(peak.id),province);
-      assert.equal(peak.route,undefined,'a summit is a geographic landmark');
-      assert.equal(peak.dungeonId,undefined,'a summit must not invent a dungeon');
-    }
-  }
-  for(const id of ['peak-van-kiem','peak-thien-tru','peak-thai-at','peak-hong-mong'])assert.equal(a.get(id)?.kind,'peak',id);
 });
 
 // Break: an invented action or a private shortcut on lore would advertise nonexistent gameplay.
@@ -237,7 +161,7 @@ test('lookups and layer results expose an immutable catalog', () => {
   }
   assert.throws(() => { province.name = 'changed'; }, TypeError);
   assert.equal(a.get('province-0').name, originalName);
-  assert.equal(a.provinceOf('sect-thanhvan-library'), province);
+  assert.equal(a.provinceOf('market-truong-ha'), province);
 });
 
 // Break: a classic-script-only global or an engine dependency would prevent independent loading.
@@ -251,7 +175,7 @@ test('the browser and CommonJS exports provide the same standalone geographic di
   assert.equal(b.height, 800);
   assert.equal(JSON.stringify(b.worlds), JSON.stringify(a.worlds));
   assert.equal(JSON.stringify(b.entries('ha_gioi', 2)), JSON.stringify(a.entries('ha_gioi', 2)));
-  assert.equal(b.provinceOf('sect-thanhvan-library').id, 'province-0');
+  assert.equal(b.provinceOf('market-truong-ha').id, 'province-0');
   assert.equal(b.get('unknown'), null);
   assert.equal(JSON.stringify({ zones: H.ZONES, sects: H.SECTS, dungeons: H.DUNGEONS }), before);
 });

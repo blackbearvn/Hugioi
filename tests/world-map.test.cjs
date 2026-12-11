@@ -20,9 +20,7 @@ test('map UI surfaces inherit gameplay panel, slate and gold tokens',()=>{
 test('trade opens from its named market on the matching world map',()=>{
   const cases=[
     [0,2,'market-truong-ha','world:shop','Trường Hà Tiên Phường'],
-    [4,3,'market-thien-tan','world:auction','Thiên Tân Thương Phố'],
-    [7,3,'market-van-thuong','world:auction','Vân Thượng Phường'],
-    [10,3,'market-dao-hai','world:auction','Dao Hải Thương Bến'],
+    [5,3,'market-hu-do','world:shop','Hư Độ Chợ Nổi'],
     [9,3,'market-bach-ngoc','world:shop','Bạch Ngọc Tiên Phố']
   ];
   for(const [zone,level,id,route,name]of cases){
@@ -39,15 +37,15 @@ test('trade opens from its named market on the matching world map',()=>{
 test('a market in another travel zone is visible but opens only after the player travels there',()=>{
   const f=fixture({zone:0,realm:13}),routes=[],toasts=[];
   f.UI.go=r=>routes.push(r);f.UI.toast=m=>toasts.push(m);
-  f.click('.atlas-node[data-atlas-entry="province-4"]');
-  f.level(3);f.click('#atlas-list-market-thien-tan');
+  f.click('.atlas-node[data-atlas-entry="province-3"]');
+  f.level(2);f.click('#atlas-list-market-huyen-nham');
   assert.deepEqual(routes,[],'chợ ở vùng khác không mở khi chưa tới nơi');
-  assert.match(toasts.join(' '),/Di chuyển tới Hóa Thần Đài/);
-  f.s.zone=4;f.UI.wins.refreshAll();
-  f.level(3);f.click('#atlasPlaces');f.click('#atlas-list-market-thien-tan');
-  assert.deepEqual(routes,['world:auction']);
-  assert.equal(f.UI.worldLocation?.id,'market-thien-tan');
-  assert.equal(f.UI.worldLocation?.name,'Thiên Tân Thương Phố');
+  assert.equal(f.UI.worldLocation?.id,undefined,'chưa tới châu thì chưa định vị cửa hàng');
+  f.s.zone=3;f.UI.wins.refreshAll();
+  f.level(2);f.click('#atlasPlaces');f.click('#atlas-list-market-huyen-nham');
+  assert.deepEqual(routes,['world:shop']);
+  assert.equal(f.UI.worldLocation?.id,'market-huyen-nham');
+  assert.equal(f.UI.worldLocation?.name,'Huyền Nham Vạn Bảo Phường');
 });
 
 test('fullscreen atlas uses the renamed map image for the active world',()=>{
@@ -147,50 +145,6 @@ test('1x, 2x and 3x reveal province, organization and local-site layers',()=>{
   assert.equal(f.calls.commands.length,0,'changing geographic detail is read-only');
 });
 
-test('dungeons remain visible at 3x without duplicate markers or missing directory entries',()=>{
-  for(const zone of [0,5,13]){
-    const f=fixture({zone,realm:13}),world=f.env.HU_ASSETS.worldOf(zone);
-    const dungeons=f.env.HU_WORLD_ATLAS.entries(world,2).filter(p=>p.kind==='dungeon');
-    const persistent=f.host().querySelector('.atlas-dungeon-layer');
-    assert.ok(persistent,'dungeons need a layer shared by 2x and 3x');
-    assert.equal(persistent.hidden,true,'overview stays at province scale');
-    const markers=new Map(dungeons.map(p=>[p.id,f.host().querySelector('#atlas-node-'+p.id)]));
-    for(const n of [2,3,2,3,1]){
-      f.level(n);assert.equal(persistent.hidden,n===1,'dungeon visibility at '+n+'x');
-      for(const p of dungeons){
-        assert.equal(f.host().querySelectorAll('#atlas-node-'+p.id).length,1,p.id+' must have one marker');
-        assert.equal(f.host().querySelector('#atlas-node-'+p.id),markers.get(p.id),'zoom preserves marker identity');
-        const listed=f.host().querySelector('#atlas-list-'+p.id);
-        assert.ok(listed,'directory lists every dungeon in the world at '+n+'x: '+p.id);
-      }
-    }
-    assert.equal(f.calls.commands.length,0,'zoom and browsing never issue gameplay commands');
-  }
-});
-
-test('every unlocked dungeon can still open its existing route from the 3x directory',()=>{
-  const H=require('../engine/game.js'),D=require('../client/ui/world-atlas-data.js');
-  for(const dungeon of H.DUNGEONS){
-    const place=D.places.find(p=>p.dungeonId===dungeon.id),f=fixture({zone:place.zone,realm:dungeon.realm}),routes=[];
-    f.UI.go=route=>routes.push(route);
-    f.level(3);f.click('#atlas-list-'+place.id);
-    assert.deepEqual(routes,['world:dungeons'],dungeon.id+' mở thẳng route cũ');
-    assert.equal(f.UI.worldLocation?.dungeonId,dungeon.id);
-    assert.equal(f.UI.worldLocation?.zone,place.zone);
-    assert.equal(f.calls.commands.length,0);
-  }
-});
-
-test('3x dungeon markers preserve realm and travel-zone access checks',()=>{
-  const locked=fixture({zone:1,realm:0});locked.level(3);locked.click('#atlas-list-dungeon-hoa');
-  assert.equal(locked.host().querySelector('[data-atlas-route]'),null,'a locked dungeon cannot open');
-  assert.match(locked.host().querySelector('.atlas-detail').innerHTML,/Bí cảnh mở từ<\/dt><dd>Trúc Cơ/);
-  const remote=fixture({zone:0,realm:13});remote.level(3);remote.click('#atlas-node-dungeon-kim');
-  assert.equal(remote.host().querySelector('[data-atlas-route]'),null,'another travel zone remains gated');
-  assert.equal(remote.host().querySelector('[data-act="travel"]').dataset.index,'2');
-  assert.equal(remote.calls.commands.length,0);assert.equal(locked.calls.commands.length,0);
-});
-
 test('selecting a province does not travel and drill-down focuses its geographic area',()=>{
   const f=fixture(),before=JSON.stringify(f.s);
   assert.ok(f.host().querySelector('.atlas-node[data-atlas-entry="province-1"]'),'province markers must be separate from travel destinations');
@@ -231,7 +185,7 @@ test('keyboard zoom and reset change the real camera rather than only the percen
 
 test('focusing a visible marker clears native viewport scrolling without moving the camera',()=>{
   const f=fixture();f.level(3);
-  const vp=f.host().querySelector('.atlas-viewport'),marker=f.host().querySelector('#atlas-node-sect-thanhvan-work');
+  const vp=f.host().querySelector('.atlas-viewport'),marker=f.host().querySelector('#atlas-node-province-0');
   const before=f.host().querySelector('.atlas-stage').style.transform;
   vp.scrollLeft=349;vp.scrollTop=88;
   f.event('focusin',marker);
@@ -278,33 +232,3 @@ test('touch capture transferring from terrain to the viewport does not end a liv
   assert.equal(vp.classList.contains('is-dragging'),false);
 });
 
-test('sect interiors open only the matching membership and update when membership changes',()=>{
-  const f=fixture(),routes=[];f.UI.go=route=>routes.push(route);
-  f.level(3);f.click('#atlas-list-sect-thanhvan-library');
-  assert.equal(f.host().querySelector('[data-atlas-route]'),null);
-  f.s.sect={joined:true,id:'thanhvan'};f.UI.wins.refreshAll();
-  assert.equal(f.host().dataset.atlasLevel,'3');f.click('[data-atlas-route]');
-  assert.deepEqual(routes,['sect:library']);
-  f.s.sect.id='huyetsat';f.UI.wins.refreshAll();
-  assert.equal(f.host().querySelector('[data-atlas-route]'),null);
-  const forged=new f.Element({'data-atlas-route':'sect-thanhvan-library'});f.event('click',forged);
-  assert.deepEqual(routes,['sect:library'],'a stale private shortcut cannot open the wrong sect');
-});
-
-test('a dungeon keeps its real minimum even when its containing travel zone opens later',()=>{
-  const f=fixture({zone:1,realm:0}),routes=[];f.UI.go=route=>routes.push(route);
-  f.level(2);
-  f.click('#atlas-list-dungeon-moc');
-  assert.equal(f.host().querySelector('[data-act="travel"]').disabled,true);
-  assert.match(f.host().querySelector('.atlas-detail').innerHTML,/Bí cảnh mở từ<\/dt><dd>Luyện Khí/);
-  assert.deepEqual(routes,['world:dungeons']);
-  assert.equal(f.UI.worldLocation?.dungeonId,'moc');
-});
-
-test('a different sect home never sends a member to their own sect under an admission label',()=>{
-  const f=fixture(),routes=[];f.UI.go=route=>routes.push(route);f.s.sect={joined:true,id:'huyetsat'};f.UI.wins.refreshAll();
-  f.level(2);f.click('#atlas-list-sect-thanhvan');
-  assert.equal(!!f.host().querySelector('[data-atlas-route]'),false,'the other sect is geographic context, not your private hub');
-  f.s.sect={joined:false,id:''};f.UI.wins.refreshAll();
-  f.click('[data-atlas-route]');assert.deepEqual(routes,['sect:missions']);
-});

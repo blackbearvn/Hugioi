@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="css/creation.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/screens.css">
-<link rel="stylesheet" href="css/relations.css">
 <link rel="stylesheet" href="css/game-icons.css">
 <link rel="stylesheet" href="css/path-cultivation.css">
 <link rel="stylesheet" href="css/custom-media.css">
@@ -38,13 +37,12 @@
 <link rel="stylesheet" href="css/popup-ui.css">
 <link rel="stylesheet" href="css/landscape-ui.css">
 <link rel="stylesheet" href="css/settings.css">
-<link rel="stylesheet" href="css/quest-dock.css">
+<link rel="stylesheet" href="css/wide-menu.css">
 <link rel="stylesheet" href="css/ux-polish.css">
 <link rel="stylesheet" href="css/create-slides.css">
 <link rel="stylesheet" href="css/ui-kit.css">
 <link rel="stylesheet" href="css/tribulation-redo.css">
 <link rel="stylesheet" href="css/redesign.css">
-<link rel="stylesheet" href="css/dialogue-hud.css">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/auth-showcase.css">
 <link rel="stylesheet" href="css/beasts.css">
@@ -175,7 +173,7 @@
   </div>
 </section>
 <section id="mainMenu" aria-labelledby="menuTitle" hidden>
-  <video class="mm-background-video" src="media/assets/backgrounds/main_menu.mp4" data-poster="media/assets/backgrounds/nen_chinh.webp" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+  <video class="mm-background-video" src="media/assets/backgrounds/main_menu.mp4" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
   <div class="mm-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p id="menuQuote" class="mm-motto" aria-live="off"></p>
   <div class="main-menu-content">
@@ -204,67 +202,71 @@
   <div class="welcome-bg" aria-hidden="true"></div>
   <div class="welcome-veil" aria-hidden="true"></div>
   <div class="welcome-card create-screen">
-    <figure class="create-art" aria-hidden="true"><img class="cs-art-img create-art-img" src="media/assets/characters/classes/logo/nam/nho_tu.webp" alt="" decoding="async" draggable="false"></figure>
+    <figure class="create-art" aria-hidden="true"><img id="creationHero" class="cs-art-img create-art-img" alt="" decoding="async" draggable="false"></figure>
     <form id="createForm" class="create-right" autocomplete="off" novalidate>
       <div class="create-heading">
-        <span class="eyebrow">THIÊN THƯ <span aria-hidden="true">/</span> KHỞI NGUYÊN</span>
-        <h1 id="welcomeTitle">Khai mở đạo thân</h1>
+        <span class="eyebrow">HƯ GIỚI <span aria-hidden="true">/</span> KHỞI NGUYÊN</span>
+        <h1 id="welcomeTitle">Chọn đạo lộ</h1>
         <p>Định danh một kiếp, bắt đầu một con đường.</p>
         <p id="welcomeRebirth" class="create-rebirth">Bước đầu khai mở tiên lộ</p>
       </div>
-      <div class="cs-step" data-step="1">
-      <figure class="cs-art" aria-hidden="true"><img class="cs-art-img" alt="" decoding="async" draggable="false"></figure>
-      <div class="creation-divider"><span>01</span> CHỌN ĐẠO THÂN <i></i></div>
-      <div class="seg-row" role="group" aria-label="Giới tính">
-        <button type="button" class="seg active" data-gender="nam" aria-pressed="true">Nam</button>
-        <button type="button" class="seg" data-gender="nu" aria-pressed="false">Nữ</button>
+      <div class="cs-step creation-select" data-step="1" aria-label="Chọn đạo lộ và giới tính">
+        <div class="creation-paths">
+          <div id="pathGrid" class="path-grid" role="radiogroup" aria-label="Đạo lộ"></div>
+          <div id="branchPicker" class="branch-picker" role="group" aria-label="Nhánh tu" hidden></div>
+        </div>
+        <div class="creation-path-info" aria-live="polite" aria-atomic="true">
+          <span id="creationPathName" class="creation-path-name"></span>
+          <h2 id="creationBranchName" class="creation-branch-name"></h2>
+          <p id="pathHint" class="hint"></p>
+        </div>
+        <div class="seg-row creation-gender" role="group" aria-label="Giới tính">
+          <button type="button" class="seg active" data-gender="nam" aria-pressed="true" aria-label="Chọn đạo thân nam">
+            <img class="creation-gender-img" alt="" decoding="async" draggable="false">
+            <span class="creation-gender-symbol" aria-hidden="true">♂</span><span class="creation-gender-name">Nam</span>
+          </button>
+          <button type="button" class="seg" data-gender="nu" aria-pressed="false" aria-label="Chọn đạo thân nữ">
+            <img class="creation-gender-img" alt="" decoding="async" draggable="false">
+            <span class="creation-gender-symbol" aria-hidden="true">♀</span><span class="creation-gender-name">Nữ</span>
+          </button>
+        </div>
       </div>
-      <div class="form-grid">
-        <label for="nameInput">Đạo hiệu :</label>
-        <input id="nameInput" class="field name-in" maxlength="8" placeholder="Nhập đạo hiệu" aria-describedby="nameNote">
-        <button type="button" id="randomName" class="dice" title="Gieo đạo hiệu ngẫu nhiên" aria-label="Gieo đạo hiệu ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
-        <label>Tuổi :</label>
-        <div id="ageValue" class="field">…</div>
-        <button type="button" id="rollAge" class="dice" title="Gieo tuổi ngẫu nhiên" aria-label="Gieo tuổi ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
-        <label for="raceValue">Xuất thân :</label>
-        <button type="button" id="raceValue" class="field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin xuất thân">…</button>
-        <button type="button" id="rollRace" class="dice" title="Gieo xuất thân ngẫu nhiên" aria-label="Gieo xuất thân ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
-        <label for="creationLife">Thọ nguyên :</label>
-        <button type="button" id="creationLife" class="field life-field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin thọ nguyên">…</button>
-        <p id="nameNote" class="name-note form-note" role="alert" hidden></p>
+      <div class="cs-step creation-identity" data-step="2" aria-label="Định danh đạo thân">
+        <div class="creation-divider"><span>02</span> ĐỊNH DANH ĐẠO THÂN <i></i></div>
+        <p class="creation-step-copy">Một đạo hiệu theo suốt tiên lộ.</p>
+        <div class="form-grid">
+          <label for="nameInput">Đạo hiệu :</label>
+          <input id="nameInput" class="field name-in" maxlength="8" placeholder="Nhập đạo hiệu" aria-describedby="nameNote">
+          <button type="button" id="randomName" class="dice" title="Gieo đạo hiệu ngẫu nhiên" aria-label="Gieo đạo hiệu ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+          <label>Tuổi :</label>
+          <div id="ageValue" class="field">…</div>
+          <button type="button" id="rollAge" class="dice" title="Gieo tuổi ngẫu nhiên" aria-label="Gieo tuổi ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+          <label for="raceValue">Xuất thân :</label>
+          <button type="button" id="raceValue" class="field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin xuất thân">…</button>
+          <button type="button" id="rollRace" class="dice" title="Gieo xuất thân ngẫu nhiên" aria-label="Gieo xuất thân ngẫu nhiên"><img src="media/assets/ui/buttons/xuc_xac.webp" alt="" decoding="async" loading="lazy"></button>
+          <label for="creationLife">Thọ nguyên :</label>
+          <button type="button" id="creationLife" class="field life-field creation-info-trigger" aria-haspopup="dialog" aria-label="Xem thông tin thọ nguyên">…</button>
+          <p id="nameNote" class="name-note form-note" role="alert" hidden></p>
+        </div>
+        <button type="button" id="creationShopOpen" class="creation-shop-trigger" aria-haspopup="dialog" aria-controls="creationShopDialog">
+          <span class="creation-shop-step" aria-hidden="true">✧</span>
+          <span class="creation-shop-title">Thiên Mệnh Các · Quầy Khởi Nguyên</span>
+          <i aria-hidden="true"></i>
+          <span id="creationShopSummary" class="creation-shop-summary">0 ✧</span>
+          <span class="creation-shop-chevron" aria-hidden="true">›</span>
+        </button>
       </div>
-      <button type="button" id="creationShopOpen" class="creation-shop-trigger" aria-haspopup="dialog" aria-controls="creationShopDialog">
-        <span class="creation-shop-step" aria-hidden="true">02</span>
-        <span class="creation-shop-title">Thiên Mệnh Các · Quầy Khởi Nguyên</span>
-        <i aria-hidden="true"></i>
-        <span id="creationShopSummary" class="creation-shop-summary">0 ✧</span>
-        <span class="creation-shop-chevron" aria-hidden="true">›</span>
-      </button>
-      </div>
-      <div class="cs-step" data-step="2">
-      <figure class="cs-art" aria-hidden="true"><img class="cs-art-img" alt="" decoding="async" draggable="false"></figure>
-      <div class="creation-divider path-divider"><span>03</span> CHỌN ĐẠO LỘ <i></i></div>
-      <div id="pathGrid" class="path-grid" role="radiogroup" aria-label="Đạo lộ"></div>
-      <div id="branchPicker" class="branch-picker" role="radiogroup" aria-label="Nhánh tu" hidden>
-        <span class="branch-picker-label">Nhánh tu</span>
-        <button type="button" class="branch-choice" data-branch="" role="radio" aria-checked="true">Nho tu</button>
-        <button type="button" class="branch-choice" data-branch="kiem" role="radio" aria-checked="false">Kiếm tu</button>
-        <button type="button" class="branch-choice" data-branch="dan" role="radio" aria-checked="false">Đan tu</button>
-      </div>
-      <p id="pathHint" class="hint" aria-live="polite"></p>
-      </div>
-      <div class="cs-step" data-step="3">
-      <div class="creation-divider talent-divider"><span>04</span> PHÂN BỔ THIÊN PHÚ <i></i></div>
+      <div class="cs-step creation-talents" data-step="3" aria-label="Phân bổ thiên phú">
+      <div class="creation-divider talent-divider"><span>03</span> PHÂN BỔ THIÊN PHÚ <i></i></div>
       <p id="pointsValue" class="points points-pending" role="status" tabindex="-1">Còn 8/8 điểm — cần phân bổ hết để bắt đầu.</p>
       <div id="statGrid" class="stat-grid" aria-label="Phân bổ thiên phú"></div>
       <p id="statHint" class="hint" aria-live="polite">Rê chuột hoặc chạm vào tên thiên phú để xem mô tả.</p>
-      <div class="account-switch"><span id="accountLabel">Tài khoản</span><button type="button" id="switchAccount">Về menu chính</button></div>
        <div class="create-actions">
         <button type="button" id="previewGame" class="btn btn-gold btn-wide" hidden>Vào giao diện chính · Xem trước</button>
         <button id="startNew" class="btn btn-gold btn-wide" type="submit" aria-describedby="pointsValue" disabled>Bắt đầu tu tiên</button>
-        <button type="button" class="btn btn-outline btn-wide" id="backToMenu" hidden>Quay lại menu chính</button>
         <p id="engineNotice" class="engine-notice" role="status" hidden><b>Bản xem trước giao diện</b> · Luật chơi đang được hoàn thiện. Bạn có thể thử tạo đạo thân và xem giao diện chính, nhưng chưa thể chơi hay lưu tiến trình.</p>
       </div>
+      <div class="account-switch"><span id="accountLabel">Tài khoản</span><button type="button" id="switchAccount">Về menu chính</button></div>
       </div>
     </form>
     <dialog id="creationInfoDialog" class="creation-info-dialog" aria-labelledby="creationInfoTitle">
@@ -383,9 +385,6 @@
     <div class="more-menu-head"><span class="eyebrow gold">Giao du</span><b>Thêm</b></div>
     <button type="button" role="menuitem" data-more-go="character:beasts">
       <span class="more-ico" aria-hidden="true"><img src="media/assets/characters/linh_thu/1.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span><b>Linh thú</b><small>Linh khế, dưỡng thành và xuất chiến</small></span>
-    </button>
-    <button type="button" role="menuitem" data-more-go="relations:characters">
-      <span class="more-ico" aria-hidden="true">☯</span><span><b>Quan hệ</b><small>Nhân vật, hảo hữu và đạo lữ</small></span>
     </button>
     <button type="button" role="menuitem" data-more-go="more:online">
       <span class="more-ico" aria-hidden="true">☯</span><span><b>Đạo hữu</b><small>Kết giao, gửi lời mời</small></span>

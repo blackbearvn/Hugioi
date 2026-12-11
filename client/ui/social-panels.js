@@ -27,7 +27,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     if (domain === 'sect' && UI.windows?.has('sect')) UI.windows.render('sect');
     if (['partner', 'arena'].includes(domain) && UI.windows?.has('more') &&
         UI.tabState.more === (domain === 'arena' ? 'pvp' : 'partner')) UI.windows.render('more');
-    if (domain === 'partner' && UI.windows?.has('relations') && UI.tabState.relations === 'partner') UI.windows.render('relations');
   }
   function mount(domain, force = false) {
     if (!UI.session.ready || (domain === 'sect' ? !UI.s().sect.joined : !UI.g().featureOpen('social'))) return Promise.resolve(null);

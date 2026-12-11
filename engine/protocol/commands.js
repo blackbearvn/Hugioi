@@ -62,7 +62,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     setEnemyKind: { kind: oneOf(Object.keys(F.MONSTER_MULT)) },
     travel: { zone: integer(0, D.ZONES.length - 1) },
     // world
-    claimQuest: { id: string },
     claimFragments: {},
     manualEncounter: { index: integer(0, 2) },
     measureRoots: {},
@@ -72,39 +71,19 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     leaveSect: {},
     donateSect: {},
     setBlessing: { enabled: boolean },
-    setSectRepeat: { enabled: boolean },
-    startSectMission: { id: string },
-    claimSectMission: {},
-    abortSectMission: {},
     buySect: { id: string, element: optional(integer(0, 4)) },
-    storyMark: { id: string, option: optional(string) },
-    questChoose: { quest: string, stage: string, option: oneOf(['A', 'B', 'C']) },
     // adventures
     startDungeon: { id: string },
     abortDungeon: {},
     enterDungeon: { id: string },
-    dungeonAct: { action: oneOf(['attack', 'power', 'guard', 'heal', 'manual', 'artifact', 'item', 'retreat']), code: optional(string), skillIndex: optional(integer(0, 4)) },
-    // social
-    meetFriend: { id: string },
-    giftFriend: { id: string },
-    claimBond: { id: string, at: integer(25, 100) },
-    bindPartner: { id: string },
-    songTu: {},
-    breakPartner: {},
-    discuss: { id: string },
-    npcGift: { id: string, code },
-    npcOffer: { id: string },
-    npcQuest: { id: string },
-    relationInteract: { id: string, action: oneOf(['meet', 'visit', 'gift', 'discuss']), code: optional(code) },
-    relationPin: { id: string, pinned: boolean },
-    duel: { id: string }
+    dungeonAct: { action: oneOf(['attack', 'power', 'guard', 'heal', 'manual', 'artifact', 'item', 'retreat']), code: optional(string), skillIndex: optional(integer(0, 4)) }
   });
 
   const types = Object.freeze(Object.keys(SCHEMAS));
 
   const trainingActions = new Set(['absorb', 'upgrade', 'craft', 'mixCraft', 'forge', 'mergeManual', 'upgradeEquipment', 'rerollAffix', 'craftProfessionBook', 'enlightenManual', 'garden', 'startDungeon', 'enterDungeon',
-    'startExploration', 'startSectMission', 'breakthrough', 'openAcupoint', 'upgradeCultivation', 'manualEncounter', 'setAuto', 'startRetreat', 'buyStudyItem', 'studyMentor']);
-  const legacyEscape = new Set(['exploreChoice', 'battleAct', 'abortDungeon', 'dungeonAct', 'abortSectMission', 'setPreference']);
+    'startExploration', 'breakthrough', 'openAcupoint', 'upgradeCultivation', 'manualEncounter', 'setAuto', 'startRetreat', 'buyStudyItem', 'studyMentor']);
+  const legacyEscape = new Set(['exploreChoice', 'battleAct', 'abortDungeon', 'dungeonAct', 'setPreference']);
   function activityConflict(state, type) {
     if (state.retreat?.active && !['stopRetreat', 'setPreference'].includes(type))
       return 'Đang bế quan: hãy xuất quan trước khi làm việc khác.';
@@ -113,8 +92,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
       return 'Đang lịch luyện: tu hành và nghề phụ tạm dừng đến khi trở về.';
     if ((state.dungeon?.active || state.dungeon?.run) && trainingActions.has(type))
       return 'Đang ở bí cảnh: hãy hoàn tất hoặc rút lui trước khi tu luyện, đột phá hay bắt đầu việc khác.';
-    if (state.sect?.mission && type === 'craft')
-      return 'Đang nhận ủy thác tông môn: hãy hoàn tất hoặc hủy ủy thác trước khi luyện đan.';
     if (state.craftQueue?.length && type !== 'craft')
       return 'Đang luyện đan: hãy chờ hoàn tất các mẻ trước khi làm việc khác.';
     return '';

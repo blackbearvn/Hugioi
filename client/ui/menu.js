@@ -119,7 +119,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     });
     const moreBtn = $('moreMenuBtn');
     if (moreBtn) {
-      const on = !trib.pageOpen && ['relations', 'more', 'meta', 'ranking', 'quests'].includes(current);
+      const on = !trib.pageOpen && ['more', 'meta', 'ranking', 'quests'].includes(current);
       moreBtn.classList.toggle('on', on);
       moreBtn.setAttribute('aria-pressed', String(on));
     }
@@ -186,7 +186,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     nav.hidden = true;
     nav.innerHTML = '<button type="button" class="page-nav-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="pageNavigationMenu">' +
       UI.kit.icon('☰') + '<span class="page-nav-toggle-current"></span><span class="page-nav-toggle-chevron" aria-hidden="true">⌄</span></button>' +
-      '<div id="pageNavigationMenu" class="page-nav-menu">' + [...WINDOW_ORDER, 'relations', 'settings', 'more', 'meta'].filter(id => UI.screens[id]).map(id => {
+      '<div id="pageNavigationMenu" class="page-nav-menu">' + [...WINDOW_ORDER, 'settings', 'more', 'meta'].filter(id => UI.screens[id]).map(id => {
         const def = UI.screens[id];
         return '<button type="button" data-open-page="' + id + '">' + UI.kit.icon(def.icon) + '<span>' + esc(def.label) + '</span></button>';
       }).join('') + '</div>';

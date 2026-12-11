@@ -205,10 +205,6 @@ body:has(.world-atlas) .chat-bubble{display:none}
 }
 
 /* Điểm có việc đang chờ: dấu "!" vàng nhấp nháy nhẹ */
-.atlas-node.has-quest .atlas-node-icon{position:relative}
-.atlas-node.has-quest .atlas-node-icon::after{content:"!";position:absolute;right:-6px;top:-8px;width:20px;height:20px;border-radius:50%;background:#f0c65a;color:#2a1a05;font:700 14px/20px var(--sans,sans-serif);text-align:center;box-shadow:0 0 0 2px #2a1a05,0 0 12px #f0c65acc;animation:atlas-quest-pulse 1.8s ease-in-out infinite}
-@keyframes atlas-quest-pulse{50%{transform:scale(1.15);box-shadow:0 0 0 2px #2a1a05,0 0 18px #f0c65a}}
-@media(prefers-reduced-motion:reduce){.atlas-node.has-quest .atlas-node-icon::after{animation:none}}
 
 /* ===== Thiết kế lại thao tác (v2) ===== */
 /* Zoom lớn hiện đủ mọi tầng: châu lùi về làm nhãn vùng mờ, địa danh nổi lên trên. */
@@ -228,8 +224,6 @@ body:has(.world-atlas) .chat-bubble{display:none}
 .atlas-chip.is-on{border-color:var(--atlas-gold);background:#e6c1641f;color:var(--atlas-gold)}
 .atlas-group{margin:12px 0 2px;padding:0;color:var(--atlas-accent);font:500 11px/1.4 var(--font,sans-serif);letter-spacing:.1em;text-transform:uppercase}
 .atlas-empty{margin:18px 0;color:var(--atlas-muted);font-size:13px;text-align:center}
-.atlas-place.has-quest .atlas-place-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f0c65a;color:#2a1a05;font-weight:700;font-size:13px}
-.atlas-place.has-quest b{color:#ffe9a8}
 .atlas-places{max-height:min(52dvh,460px)}
 
 /* Điện thoại: bảng địa danh thành ngăn kéo dưới, dễ chạm bằng một tay. */
@@ -241,12 +235,8 @@ body:has(.world-atlas) .chat-bubble{display:none}
   .atlas-panel:not([hidden])~* .atlas-toolbar,.atlas-body:has(.atlas-panel:not([hidden])) .atlas-toolbar{display:none}
   .atlas-body:has(.atlas-panel:not([hidden])) .atlas-scale{display:none}
 }
-.atlas-quest-cta{margin-top:12px;border-color:#f0c65a;background:#f0c65a24;color:#ffe9a8;font-weight:600}
 
 /* Nút nổi "Việc": luôn thấy, nhấp nháy nhẹ để dẫn người chơi tới nhiệm vụ. */
-.atlas-quests-fab{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border:1px solid #f0c65a;border-radius:0;background:#2a2108;color:#ffe9a8;font-size:14px;font-weight:600}
-.atlas-quests-fab>span:first-child{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f0c65a;color:#2a1a05;font-weight:700}
-.atlas-quests-fab:hover{background:#3a2d0c}
 
 /* ===== Điện thoại: bản đồ toàn màn hình, điều khiển nổi, thẻ nhỏ phía dưới ===== */
 @media(max-width:760px){
@@ -254,12 +244,11 @@ body:has(.world-atlas) .chat-bubble{display:none}
   .atlas-heading{padding:0;border-radius:22px;overflow:hidden}
   .atlas-heading>div{display:none}
   .atlas-back{border-right:0;border-radius:22px;width:44px;height:44px}
-  /* Điều khiển xếp dọc bên phải: định vị, danh mục, việc, rồi thu phóng. */
+  /* Điều khiển xếp dọc bên phải: định vị, danh mục, rồi thu phóng. */
   .atlas-controls{top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));flex-direction:column;align-items:flex-end;gap:8px}
-  .atlas-home,.atlas-places-toggle,.atlas-quests-fab{min-width:48px;min-height:48px;border-radius:24px;box-shadow:0 3px 12px #000a}
   .atlas-home>span:not(:first-child),.atlas-places-toggle>span:not(:first-child){display:none}
   .atlas-home,.atlas-places-toggle{width:48px;padding:0}
-  .atlas-quests-fab{padding:0 14px 0 8px;animation:atlas-quest-pulse 2.2s ease-in-out infinite}
+  .atlas-home,.atlas-places-toggle{min-width:48px;min-height:48px;border-radius:24px;box-shadow:0 3px 12px #000a}
   .atlas-compass{display:none}
   .atlas-toolbar{border-radius:24px;grid-template-columns:48px;box-shadow:0 3px 12px #000a}
   .atlas-toolbar button{width:48px;height:48px}

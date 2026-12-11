@@ -26,13 +26,13 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     power: ['Lực chiến', 'Thiên bảng 50 tu sĩ mạnh nhất.'],
     realm: ['Cảnh giới', 'Thiên bảng 50 tu sĩ có cảnh giới cao nhất.']
   };
-  const leaderboardState = { data: null, error: '', at: 0, owner: '', mode: 'power', pending: null };
+  const leaderboardState = { data: null, error: '', at: 0, owner: '', mode: 'power', pending: null, pendingMode: '' };
   async function loadLeaderboard(force = false) {
     const owner = UI.session?.accountId, mode = leaderboardState.mode;
     if (!owner || !LIVE_BOARDS.includes(mode)) return;
     if (leaderboardState.owner !== owner)
       Object.assign(leaderboardState, { data: null, error: '', at: 0, owner, pending: null });
-    if (leaderboardState.pending) return leaderboardState.pending;
+    if (leaderboardState.pending && leaderboardState.pendingMode === mode) return leaderboardState.pending;
     if (!force && Date.now() - leaderboardState.at < 30000) return;
     const task = UI.session.request('/social/ranking', 'POST', { mode })
       .then(data => { if (leaderboardState.owner === owner && leaderboardState.mode === mode) {
@@ -49,6 +49,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
         }
       });
     leaderboardState.pending = task;
+    leaderboardState.pendingMode = mode;
     return task;
   }
 
@@ -59,7 +60,6 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   UI.friendRequests = () => buddy.owner === UI.session?.accountId ? (buddy.data?.incoming?.length || 0) : 0;
   function refreshBuddyViews() {
     if (UI.windows?.has('more') && UI.tabState.more === 'online') UI.windows.render('more');
-    if (UI.windows?.has('relations') && UI.tabState.relations === 'online') UI.windows.render('relations');
   }
   async function buddyCall(body, force = true) {
     const owner = UI.session?.accountId;
@@ -133,37 +133,45 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   function ranking() {
     const mode = leaderboardState.mode, data = leaderboardState.data;
     const entries = data?.entries || [], me = data?.me;
+    const isLive = LIVE_BOARDS.includes(mode);
+    const emblem = UI.kit.icon('♛');
     const modeNav = '<div class="ranking-modes" role="group" aria-label="Loại bảng xếp hạng">' +
-      Object.entries(BOARDS).map(([id,[label]]) =>
+      [...LIVE_BOARDS, ...Object.keys(BOARDS).filter(id => !LIVE_BOARDS.includes(id))].map(id =>
         '<button type="button" data-act="rankingMode" data-mode="' + id +
         '" aria-pressed="' + (mode === id) + '" class="btn ' + (mode === id ? 'btn-gold' : 'btn-outline') +
-        '">' + label + '</button>').join('') + '</div>';
-    const realmText = e => H.realmLabelOf(e.realm, e.stage, e.path || (e.you ? UI.s().path : ''));
-    const value = e => mode === 'realm'
-      ? esc(realmText(e))
-      : num(e.power) + ' lực chiến';
-    const myCard = me ? card('Thứ hạng của bạn',
-      '<div class="rank-me"><b>#' + num(me.rank) + '</b><span>' + esc(me.name) +
-      '</span><em>' + value(me) + '</em></div>' +
-      row('Lực chiến', num(me.power)) +
-      row('Cảnh giới', esc(H.realmLabelOf(me.realm, me.stage, me.path || UI.s().path))),
-      { eyebrow: 'Nhân vật hiện tại' }) : '';
-    const items = entries.map((e,i) => '<div class="rank-row ' + (e.you ? 'you' : '') + ' ' +
-      (i < 3 ? 'top' : '') + '"><span class="rank-no">' +
-      (i < 3 ? ['Ⅰ','Ⅱ','Ⅲ'][i] : '#' + (i + 1)) + '</span><span class="rank-name"><b>' +
-      esc(e.name) + '</b><small>' + esc(realmText(e)) +
-      (e.you ? ' · Bạn' : '') + '</small></span><span class="rank-rating">' +
-      (mode === 'realm' ? esc(H.realmName(e.realm, e.path || (e.you ? UI.s().path : ''))) : num(e.power)) +
-      '<small>' + (mode === 'realm' ? 'tầng ' + num(e.stage) : 'lực chiến') + '</small></span></div>').join('');
+        '">' + BOARDS[id][0] + '</button>').join('') + '</div>';
+    const pathOf = e => e.path || (e.you || e === me ? UI.s().path : '');
+    const realmText = e => H.realmLabelOf(e.realm, e.stage, pathOf(e));
+    const score = e => mode === 'realm' ? esc(H.realmName(e.realm, pathOf(e))) : num(e.power);
+    const unit = e => mode === 'realm' ? 'Tầng ' + num(e.stage) : 'Lực chiến';
+    const secondary = e => mode === 'realm' ? num(e.power) + ' lực chiến' : esc(realmText(e));
+    const ownMark = e => e.you ? '<small class="ranking-you">Bạn</small>' : '';
+    const myCard = me ? '<section class="ranking-self" aria-label="Thứ hạng của bạn">' +
+      '<b class="ranking-self-place">' + (me.rank > 0 ? '#' + num(me.rank) : '—') + '</b>' +
+      '<span class="ranking-self-name"><small>Danh vị của bạn</small><strong>' + esc(me.name) +
+      '</strong><small>' + secondary(me) + '</small></span>' +
+      '<span class="ranking-self-value"><strong>' + score(me) + '</strong><small>' + unit(me) + '</small></span></section>' : '';
+    const podium = entries.length ? '<ol class="ranking-podium" aria-label="Tu sĩ dẫn đầu">' +
+      entries.slice(0, 3).map((e, i) => '<li class="ranking-champion ' + ['rank-first', 'rank-second', 'rank-third'][i] + (e.you ? ' you' : '') + '">' +
+        '<span class="ranking-medallion" aria-hidden="true">' + emblem + '</span>' +
+        '<span class="ranking-place">Hạng ' + (i + 1) + '</span><h3 class="ranking-player">' + esc(e.name) + ownMark(e) + '</h3>' +
+        '<span class="ranking-realm">' + secondary(e) + '</span>' +
+        '<div class="ranking-score"><strong>' + score(e) + '</strong><small>' + unit(e) + '</small></div></li>').join('') + '</ol>' : '';
+    const roster = entries.length > 3 ? '<section class="ranking-roster" aria-label="Các danh vị tiếp theo"><header class="ranking-roster-head"><h3>Danh vị tiếp theo</h3><span>Hạng 4–' + num(entries.length) + '</span></header><ol class="rank-list" start="4">' +
+      entries.slice(3).map((e, i) => '<li class="rank-row ' + (e.you ? 'you' : '') + '"><span class="rank-no">#' + (i + 4) +
+        '</span><span class="rank-name"><b>' + esc(e.name) + ownMark(e) + '</b><small>' + secondary(e) + '</small></span>' +
+        '<span class="rank-rating">' + score(e) + '<small>' + unit(e) + '</small></span></li>').join('') + '</ol></section>' : '';
     const art = root.HU_ASSETS?.BG?.ranking ? UI.kit.abs(root.HU_ASSETS.BG.ranking) : '';
-    const hero = '<header class="page-hero" style="--hero-art:url(\'' + esc(art) + '\')"><span class="eyebrow gold">Thiên bảng</span><h2>' + esc(BOARDS[mode]?.[0] || '') + '</h2><p>' + esc(BOARDS[mode]?.[1] || '') + '</p></header>';
-    if (!LIVE_BOARDS.includes(mode)) return hero + modeNav + '<p class="info-note" role="status">Bảng này đang được chuẩn bị, chưa có thứ hạng. Khi máy chủ mở bảng, danh sách sẽ hiện tại đây.</p>';
-    return hero + '<p class="screen-lead">Thiên bảng ghi danh 50 tu sĩ đứng đầu về Lực chiến hoặc Cảnh giới. Khi lập đạo thân mới sau tọa hóa, danh vị của đạo thân cũ sẽ được xóa.</p>' +
-      modeNav +
-      (leaderboardState.error ? '<p class="info-note" role="alert">' + esc(leaderboardState.error) + '</p>' : '') +
-      (!data && !leaderboardState.error ? '<p class="info-note" role="status">Đang tải bảng xếp hạng…</p>' : '') +
-      myCard + '<div class="rank-list">' + (items || (data ? '<p class="empty-note">Chưa có tu sĩ trong bảng xếp hạng.</p>' : '')) + '</div>' +
-      '<button type="button" class="btn btn-outline" data-act="rankingRefresh">Làm mới thứ hạng</button>';
+    const hero = '<header class="page-hero ranking-hero" style="--hero-art:url(\'' + esc(art) + '\')"><div class="ranking-hero-copy"><span class="eyebrow gold">Thiên bảng</span><h2>' + esc(BOARDS[mode]?.[0] || '') + '</h2>' +
+      '<p>' + (isLive ? 'Nơi ghi danh tu sĩ đứng đầu thiên hạ' : esc(BOARDS[mode][1])) + '</p></div>' +
+      (isLive && data ? '<span class="ranking-summary"><b>' + num(entries.length) + '</b><small> / ' + num(data.limit || 50) + ' danh vị</small></span>' : '') + '</header>';
+    const status = (title, text, error = false) => '<section class="ranking-empty" role="' + (error ? 'alert' : 'status') + '"><span class="ranking-empty-emblem" aria-hidden="true">' + emblem + '</span><h3>' + title + '</h3><p>' + text + '</p></section>';
+    if (!isLive) return '<div class="ranking-screen">' + hero + modeNav + status('Chưa khai bảng', 'Danh vị sẽ xuất hiện khi bảng được mở') + '</div>';
+    const notice = leaderboardState.error ? (data ? '<p class="info-note" role="alert">' + esc(leaderboardState.error) + '</p>' : status('Chưa thể xem thiên bảng', esc(leaderboardState.error), true)) :
+      !data ? status('Đang tải thiên bảng', 'Đang lấy thứ hạng từ máy chủ') : !entries.length ? status('Thiên bảng còn trống', 'Chưa có tu sĩ được ghi danh') : '';
+    return '<div class="ranking-screen">' + hero + modeNav + notice + myCard + podium + roster +
+      '<footer class="ranking-footer"><details class="ranking-help"><summary>Quy tắc thiên bảng</summary><p>Thiên bảng ghi danh 50 tu sĩ đứng đầu theo lực chiến hoặc cảnh giới. Khi lập đạo thân mới sau tọa hóa, danh vị của đạo thân cũ sẽ được xóa.</p></details>' +
+      '<button type="button" class="btn btn-outline" data-act="rankingRefresh"' + (leaderboardState.pending ? ' disabled' : '') + '>Làm mới</button></footer></div>';
   }
 
   const body = { online, partner, pvp, ranking };
@@ -194,7 +202,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
     signature: tab => {
       const s = UI.s(), now = Date.now(), pvp = s.social.pvp;
       if (['partner', 'pvp'].includes(tab)) return UI.multiplayer.signature(tab === 'pvp' ? 'arena' : 'partner') + '|' + s.social.pvp.lastAt + '|' + (s.social.pvp.lastAt + PVP_CD <= now ? 1 : 0) + '|' + s.social.partner?.sessions + '|' + s.social.partnerRebindAt;
-      const f = Object.values(s.social.friends).map(v => v.affinity + ':' + (v.discussAt <= now ? 1 : 0) + ':' + (v.claimed || []).join('.')).join(',') + '|' + (s.social.partner ? s.social.partner.id + ':' + s.social.partner.sessions + ':' + (s.social.partner.songTuAt <= now ? 1 : 0) : '-') + '|' + (s.social.partnerRebindAt <= now ? 1 : 0);
+      const f = (s.social.partner ? s.social.partner.id + ':' + s.social.partner.sessions + ':' + (s.social.partner.songTuAt <= now ? 1 : 0) : '-') + '|' + (s.social.partnerRebindAt <= now ? 1 : 0);
       return (tab === 'ranking' ? leaderboardState.at + ':' + leaderboardState.owner : tab === 'online' ? buddy.at + ':' + buddy.suggAt + ':' + buddy.owner + ':' + buddy.busy + ':' + (Date.now() >= buddy.refreshAt ? 1 : 0) : '') + '|' + s.realm + '|' + f + '|' + pvp.rating + '|' + pvp.wins + '|' + pvp.losses + '|' + pvp.streak + '|' + pvp.best + '|' + (pvp.lastAt + PVP_CD <= now ? 1 : 0);
     }
   });
@@ -208,7 +216,7 @@ const root = typeof window !== 'undefined' ? window : globalThis;
   });
   UI.action('rankingMode', (el,data) => {
     const mode = data.mode;
-    if (!!BOARDS[mode] || leaderboardState.mode === mode) return UI.KEEP;
+    if (!Object.prototype.hasOwnProperty.call(BOARDS, mode) || leaderboardState.mode === mode) return UI.KEEP;
     leaderboardState.mode = mode; leaderboardState.data = null;
     leaderboardState.error = ''; leaderboardState.at = 0;
     if (UI.windows?.has('ranking')) UI.windows.render('ranking');

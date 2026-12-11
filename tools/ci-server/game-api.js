@@ -39,7 +39,7 @@ function createGameApi({ service, dailyService = null, auctionService = null, mu
     clock: service.clock, contentVersion: service.contentVersion
   }) : null);
   const needDaily = () => {
-    if (!daily) throw new GameError('NOT_IMPLEMENTED', 'Nhiệm vụ ngày chưa được bật trên máy chủ này.');
+    if (!daily) throw new GameError('NOT_IMPLEMENTED', 'Điểm danh chưa được bật trên máy chủ này.');
     return daily;
   };
   const needAuction = () => {
@@ -125,7 +125,6 @@ function createGameApi({ service, dailyService = null, auctionService = null, mu
         case 'reset-after-death': limit('create:' + who, LIMITS.create); out = await service.resetAfterDeath(who, route.id); break;
         case 'commands': limit('cmd:' + who, LIMITS.command); out = await service.command(who, route.id, body); break;
         case 'daily': limit('read:' + who, LIMITS.read); out = await needDaily().daily(who); break;
-        case 'dailyClaim': limit('cmd:' + who, LIMITS.command); out = await needDaily().claimQuest(who, body); break;
         case 'dailyCheckin': limit('cmd:' + who, LIMITS.command); out = await needDaily().checkIn(who, body); break;
         case 'mail': limit('read:' + who, LIMITS.read); out = await needDaily().mail(who); break;
         case 'mailClaim': limit('cmd:' + who, LIMITS.command); out = await needDaily().claimMail(who, body); break;
@@ -160,7 +159,6 @@ function createGameApi({ service, dailyService = null, auctionService = null, mu
     if (method === 'POST' && pathname === '/api/v1/creation/preview') return { name: 'preview' };
     if (method === 'POST' && pathname === '/api/v1/players') return { name: 'create' };
     if (method === 'GET' && pathname === '/api/v1/daily') return { name: 'daily' };
-    if (method === 'POST' && pathname === '/api/v1/daily/claim') return { name: 'dailyClaim' };
     if (method === 'POST' && pathname === '/api/v1/daily/checkin') return { name: 'dailyCheckin' };
     if (method === 'GET' && pathname === '/api/v1/mail') return { name: 'mail' };
     if (method === 'POST' && pathname === '/api/v1/mail/claim') return { name: 'mailClaim' };

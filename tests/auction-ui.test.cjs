@@ -12,7 +12,7 @@ const D = require('../client/ui/world-atlas-data.js');
 const NOW = 1_800_000_000_000;
 const profile = { name: 'Vân Lam', gender: 'nu', age: 18, race: 'pham', roots: [72, 61, 45, 44, 33], rootType: 'Song', talent: { tuongMao: 2, phucDuyen: 2, canCot: 2, ngoTinh: 1, vanKhi: 1 }, destiny: 'exp' };
 
-function screenFor(auction, { zone = 4, realm = 4, locationId = 'market-thien-tan', route = 'world:auction' } = {}) {
+function screenFor(auction, { zone = 4, realm = 4, locationId = null, route = '' } = {}) {
   const code = H.ITEMS.find(x => x.kind === 'EQ' && x.tier === realm)?.code;
   const game = new H.Game(H.createCharacter(profile, NOW, () => .5), () => .5);
   game.s.zone = zone;
@@ -52,8 +52,6 @@ test('auction tab shows live player listings, price rules, and eligible seller c
   }] });
   const html = ui.screens.world.render('auction');
   assert.match(html, /pháp bảo cùng các đạo hữu/);
-  assert.match(html, /Thiên Tân Thương Phố/);
-  assert.match(html, /Khu đấu giá · Hạ Giới/);
   assert.match(html, /60 phút/);
   assert.match(html, /cao hơn ít nhất 5%/);
   assert.match(html, /data-act="auctionBid"/);
@@ -62,13 +60,8 @@ test('auction tab shows live player listings, price rules, and eligible seller c
   assert.doesNotMatch(html, /Phiên mô phỏng|Đặt mỗi lô một lần/);
 });
 
-test('opening a dungeon from the map shows only the mapped dungeon; direct legacy tabs return to the map', () => {
-  const { ui } = screenFor({ lots: [] }, { zone: 1, realm: 1, locationId: 'dungeon-hoa', route: 'world:dungeons' });
-  const html = ui.screens.world.render('dungeons');
-  assert.match(html, /Xích Viêm Động/);
-  assert.match(html, /map-dungeon">hoa/);
-  assert.doesNotMatch(html, /all/);
-  ui.worldLocation = null;
+test('direct legacy dungeon tab returns to the map', () => {
+  const { ui } = screenFor({ lots: [] }, { zone: 1, realm: 1 });
   const fallback = ui.screens.world.render('dungeons');
   assert.match(fallback, /class="world-atlas"/);
   assert.equal(ui.tabState.world, 'map');

@@ -21,7 +21,6 @@ import '../data/social.js';
 import '../data/society.js';
 import '../data/adventures.js';
 import '../data/story.js';
-import '../data/opening-story.js';
 import '../engine/state/player.js';
 import '../engine/rules/progression.js';
 import '../engine/rules/cultivation.js';

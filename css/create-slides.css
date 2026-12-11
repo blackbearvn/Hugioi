@@ -1,82 +1,230 @@
-/* Màn tạo đạo thân trên điện thoại: các trang trượt ngang (bật bởi client/ui/create-slides.js → .welcome.cs-slides).
-   Máy tính để bàn không có lớp này nên bố cục cũ giữ nguyên; thanh điều hướng chỉ hiện khi đang ở chế độ trượt. */
-.cs-nav{display:none}
-.cs-step{display:contents}
-/* Các khối trong bước là phần tử flex của .create-right (display:contents) nên phải giữ luật không co như .create-right>* */
-.create-right .cs-step>*{flex-shrink:0}
+/* Tạo đạo thân: sân khấu chọn nhánh → định danh → thiên phú.
+   Một tranh toàn thân; các trang ẩn không giữ layer GPU toàn màn hình. */
+#welcome.cs-slides{--cs-gold:#f0d895;--cs-paper:#f7f0de;--cs-nav:88px;padding:0;overflow:hidden;background:#101e2b}
+#welcome .welcome-bg{background-image:url('../media/assets/backgrounds/tao_ngang.webp');background-position:center;background-size:cover;filter:saturate(.86) brightness(.9);transform:none}
+#welcome .welcome-veil{background:linear-gradient(90deg,#07111d70,transparent 35%,#07111d12 64%,#07111d88),linear-gradient(0deg,#08121e8c,transparent 35%,#08121e12 72%,#08121e42);pointer-events:none}
+#welcome.cs-slides .welcome-card.create-screen{position:relative;display:block;width:100%;height:100dvh;max-height:none;min-height:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;animation:none}
+#welcome.cs-slides .create-right{display:contents;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#welcome .create-right::before{display:none}
+#welcome .create-art{display:block;position:absolute;z-index:1;inset:8% 25% 16%;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible;pointer-events:none;transition:opacity .2s ease}
+#welcome .create-art::before,#welcome .create-art::after{display:none}
+#welcome .create-art-img{display:block;width:100%;height:100%;max-height:none;margin:0;padding:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 16px #06101c70)}
+#welcome .create-screen:not([data-step="1"]) .create-art{opacity:.19}
+#welcome .cs-step{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;gap:16px;margin:0;padding:0;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease;overflow:hidden}
+#welcome .create-screen[data-step="1"] .cs-step[data-step="1"],
+#welcome .create-screen[data-step="2"] .cs-step[data-step="2"],
+#welcome .create-screen[data-step="3"] .cs-step[data-step="3"]{visibility:visible;opacity:1;pointer-events:auto}
+#welcome .create-screen[data-step="1"] .cs-step[data-step="1"],
+#welcome .create-screen[data-step="2"] .cs-step[data-step="2"],
+#welcome .create-screen[data-step="3"] .cs-step[data-step="3"]{transform:none}
+#welcome .create-heading{position:absolute;z-index:3;top:28px;left:40px;right:40px;padding:0;margin:0;text-align:left;pointer-events:none}
+#welcome .create-heading .eyebrow{display:block;color:#d7cdb5;font-size:11px;letter-spacing:.16em}
+#welcome .create-heading .eyebrow span{margin:0 8px;opacity:.5}
+#welcome .create-heading h1{margin:6px 0 0;color:var(--cs-paper);font:400 34px/1.2 var(--display,var(--serif));text-shadow:0 2px 10px #0008,0 0 26px #c9a24e2e;text-wrap:balance}
+#welcome .create-heading p{display:none}
+#welcome .create-screen[data-step="1"] .create-heading h1{font-size:22px;color:#e8dfcd}
 
-.welcome.cs-slides{--cs-nav:calc(62px + env(safe-area-inset-bottom,0px));padding:0;overflow:hidden}
-.welcome.cs-slides .welcome-card{display:block;position:relative;width:100%;height:100dvh;max-height:none;min-height:0;border:0;border-radius:0;overflow:hidden;animation:none}
-.welcome.cs-slides .create-right{display:contents}
-.welcome.cs-slides .create-right::before{display:none}
+/* Đạo lộ gốc và bốn nhánh tu hiện có. */
+#welcome .creation-paths{position:absolute;left:7%;top:23%;width:235px}
+#welcome .path-grid{display:flex;gap:16px;margin:0 0 25px;padding:0;border-bottom:1px solid #d5c49b45}
+#welcome .path-card{display:block;min-height:44px;min-width:0;margin:0;padding:3px 0 8px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;text-align:left;font:inherit;color:#b0c1c5;filter:none}
+#welcome .path-card b{color:inherit;font:400 23px/1.3 var(--display,var(--serif))}
+#welcome .path-card.on,#welcome .path-card[aria-checked="true"]{color:var(--cs-gold);border-bottom-color:#e4c274;background:none;box-shadow:none;filter:none}
+#welcome .path-card small,#welcome .path-card .path-role{display:none}
+#welcome .branch-picker{display:block;margin:0;padding:0}
+#welcome .branch-picker[hidden]{display:none}
+#welcome .branch-options,#welcome .branch-picker[data-path="the"] .branch-options{display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+#welcome .branch-picker-label{display:none}
+#welcome .branch-choice{position:relative;display:block;max-width:100%;min-height:48px;margin:0;padding:4px 12px 4px 0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:#a9cdd4;font:400 31px/1.2 var(--display,var(--serif));text-shadow:0 2px 9px #081422;transition:color .15s ease,transform .18s ease;transform:translateX(var(--arc-x,0px)) rotate(var(--arc-r,0deg));transform-origin:left center}
+/* Xếp cong về phải: các nhánh giữa cong ra xa nhân vật ở giữa màn hình. */
+#welcome .branch-choice:nth-of-type(1){--arc-x:0px;--arc-r:-7deg}
+#welcome .branch-choice:nth-of-type(2){--arc-x:30px;--arc-r:-3.5deg}
+#welcome .branch-choice:nth-of-type(3){--arc-x:52px;--arc-r:0deg}
+#welcome .branch-choice:nth-of-type(4){--arc-x:30px;--arc-r:3.5deg}
+#welcome .branch-choice:nth-of-type(5){--arc-x:0px;--arc-r:7deg}
+#welcome .branch-choice:nth-of-type(6){--arc-x:-14px;--arc-r:10deg}
+#welcome .creation-paths{isolation:isolate}
+#welcome .creation-paths::before{content:'';position:absolute;z-index:-1;right:-150px;top:34px;width:330px;height:330px;border:1px solid #d6c6992e;border-radius:50%;pointer-events:none}
+#welcome .path-card:nth-of-type(1){transform:translateY(7px) rotate(-4deg);transform-origin:right center}
+#welcome .path-card:nth-of-type(2){transform:translateY(-3px) rotate(1.5deg);transform-origin:left center}
+#welcome .branch-choice:hover{transform:translateX(calc(var(--arc-x,0px) + 4px)) rotate(var(--arc-r,0deg))}
+#welcome .branch-choice:nth-of-type(3){color:#b6a1ca}
+#welcome .branch-choice:nth-of-type(4){color:#97cab6}
+#welcome .branch-choice small{display:none}
+#welcome .branch-choice[aria-checked="true"]{color:#ffe4a1;background:none;border:0;box-shadow:none;transform:translateX(calc(var(--arc-x,0px) + 10px)) rotate(var(--arc-r,0deg));text-shadow:0 2px 8px #15202a,0 0 15px #e0b95b60}
+#welcome .branch-choice[aria-checked="true"]::after{content:'';display:block;width:100%;height:5px;margin-top:3px;background:url('../media/assets/ui/kit/divider.webp') center/100% 100% no-repeat}
+#welcome :is(.branch-choice,.path-card):hover{color:#fff1bd;filter:none}
+#welcome :is(.branch-choice,.path-card,.seg,.cs-nav button):focus-visible{outline:2px solid #f8e1a1;outline-offset:4px}
+#welcome .creation-path-info{position:absolute;top:21%;right:7%;width:220px;color:var(--cs-paper);text-align:right;text-shadow:0 2px 5px #06101e,0 0 12px #06101e}
+#welcome .creation-path-name{display:block;margin-bottom:8px;font-size:12px;letter-spacing:.16em;color:#d7ddda}
+#welcome .creation-branch-name{margin:0 0 15px;color:var(--cs-gold);font:400 52px/1.1 var(--display,var(--serif));text-wrap:balance}
+#welcome .creation-path-info #pathHint{margin:0;min-height:0;color:#efeade;font:400 15px/1.85 var(--serif);text-align:right;text-wrap:pretty}
 
-/* Mỗi trang chiếm trọn vùng phía trên thanh điều hướng, trượt theo --cur. */
-.welcome.cs-slides .create-screen{--cur:0}
-.welcome.cs-slides .create-screen[data-step="1"]{--cur:1}
-.welcome.cs-slides .create-screen[data-step="2"]{--cur:2}
-.welcome.cs-slides .create-screen[data-step="3"]{--cur:3}
-.welcome.cs-slides .create-left,.welcome.cs-slides .cs-step{
-  position:absolute;top:0;left:0;right:0;bottom:var(--cs-nav);
-  transform:translateX(calc((var(--i) - var(--cur)) * 100%));
-  transition:transform .5s cubic-bezier(.22,.8,.2,1),opacity .35s ease;
-  opacity:0;will-change:transform}
-.welcome.cs-slides .create-left{--i:0;min-height:0;height:auto;padding:22px 22px 18px}
-.welcome.cs-slides .cs-step[data-step="1"]{--i:1}
-.welcome.cs-slides .cs-step[data-step="2"]{--i:2}
-.welcome.cs-slides .cs-step[data-step="3"]{--i:3}
-.welcome.cs-slides .create-screen[data-step="0"] .create-left,
-.welcome.cs-slides .create-screen[data-step="1"] .cs-step[data-step="1"],
-.welcome.cs-slides .create-screen[data-step="2"] .cs-step[data-step="2"],
-.welcome.cs-slides .create-screen[data-step="3"] .cs-step[data-step="3"]{opacity:1}
+/* Hai chân dung giới tính trên thanh chọn phía dưới nhân vật. */
+#welcome .creation-gender{position:absolute;z-index:3;left:50%;bottom:calc(var(--cs-nav) + 12px);transform:translateX(-50%);display:flex;gap:0;width:350px;max-width:80%;height:76px;margin:0;padding:0;border:0;border-radius:0;background:none}
+#welcome .creation-gender .seg{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0;min-height:56px;margin:12px 0 0;padding:0 16px 0 74px;isolation:isolate;border:0;border-top:1px solid #c5d3d44d;border-bottom:1px solid #c5d3d44d;border-radius:0;background:#0b1b2b82;color:#c2d3d7;font-size:12px;box-shadow:none;cursor:pointer;transition:color .15s ease,background-color .15s ease}
+#welcome .creation-gender .seg.active{color:#3b2a0c;border-color:#efd48d;background:#dfc382;box-shadow:inset 0 0 0 2px #fff2}
+#welcome .creation-gender-img{position:absolute;z-index:-1;left:7px;bottom:0;width:83px;height:87px;object-fit:contain;object-position:center bottom;pointer-events:none}
+#welcome .creation-gender-symbol{font:400 28px/1 var(--serif)}
+#welcome .creation-gender-name{font-size:12px}
 
-.welcome.cs-slides .cs-step{display:flex;flex-direction:column;gap:10px;padding:84px 20px 14px;overflow-y:auto;overscroll-behavior:contain;
-  background:linear-gradient(160deg,#161a21,#0e1116 65%);scrollbar-width:thin}
-.welcome.cs-slides .create-left .scene-copy{padding-top:70px}
-.welcome.cs-slides .create-left .scene-footer{margin-top:14px}
-@media(max-height:760px){.welcome.cs-slides .create-left .journey-features{display:none}.welcome.cs-slides .create-left .scene-copy{padding-top:44px}}
-@media(max-height:600px){.welcome.cs-slides .create-left .scene-copy .story{display:none}}
+/* Điều hướng cố định, dùng ảnh nút vàng từ bộ UI của game. */
+#welcome .cs-nav{position:absolute;z-index:4;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:52px;align-content:start;align-items:center;justify-items:start;column-gap:14px;height:var(--cs-nav);padding:6px 34px calc(30px + env(safe-area-inset-bottom,0px));background:none;border:0;box-sizing:border-box}
+#welcome .cs-nav button{font:400 19px/1.2 var(--display,var(--serif));cursor:pointer}
+#welcome .cs-next{grid-column:2;grid-row:1;justify-self:start;width:220px;min-height:52px;padding:2px 0;color:#3b2a0c;border:solid transparent;border-width:10px 26px;border-image:url('../media/assets/ui/kit/btn_gold_up.webp') 29 72 fill / 10px 26px stretch;border-radius:0;background:none;box-shadow:none;text-shadow:0 1px #fff7}
+#welcome .cs-next:hover{border-image-source:url('../media/assets/ui/kit/btn_gold_hover.webp')}
+#welcome .cs-next:active{border-image-source:url('../media/assets/ui/kit/btn_gold_down.webp')}
+#welcome .cs-back{grid-column:1;grid-row:1;justify-self:start;width:170px;min-height:52px;padding:2px 0;color:#eadfc3;border:solid transparent;border-width:10px 26px;border-image:url('../media/assets/ui/kit/btn_navy_up.webp') 29 72 fill / 10px 26px stretch;border-radius:0;background:none;box-shadow:none;text-shadow:0 1px #0009}
+#welcome .cs-back:hover{border-image-source:url('../media/assets/ui/kit/btn_navy_hover.webp')}
+#welcome .cs-back:active{border-image-source:url('../media/assets/ui/kit/btn_navy_down.webp')}
+#welcome .cs-back[hidden],#welcome .cs-next[hidden]{display:block;visibility:hidden}
 
-/* Tiêu đề thu gọn nằm trên cùng khi đã qua trang giới thiệu. */
-.welcome.cs-slides .create-heading{position:absolute;z-index:3;top:0;left:0;right:0;padding:14px 20px 10px;margin:0;
-  background:linear-gradient(#0e1116 70%,#0e111600);opacity:0;pointer-events:none;transition:opacity .35s ease}
-.welcome.cs-slides .create-screen:not([data-step="0"]) .create-heading{opacity:1}
-.welcome.cs-slides .create-heading h1{font-size:22px;margin:3px 0 0}
-.welcome.cs-slides .create-heading p{display:none}
+/* Biểu mẫu ngắn, cho phép cuộn trên màn hình thấp. */
+#welcome .cs-step:not(.creation-select){inset:92px 18px 10px;padding:30px 38px calc(var(--cs-nav) + 20px);gap:18px;
+#welcome .cs-step:not(.creation-select)>*{width:min(760px,100%);align-self:center}background:#0a0f1a;border:solid transparent;border-width:20px;border-image:url('../media/assets/ui/kit/panel_navy_md.webp') 64 fill / 20px stretch;box-shadow:0 20px 70px #0009;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b5a34 transparent}
+#welcome .cs-step:not(.creation-select)::-webkit-scrollbar{width:8px}
+#welcome .cs-step:not(.creation-select)::-webkit-scrollbar-thumb{background:#6b5a34;border-radius:4px}
+#welcome .cs-step:not(.creation-select)::-webkit-scrollbar-track{background:transparent}
+#welcome ::selection{background:#c9a24e55}
+#welcome .create-screen:not([data-step="1"]) .create-heading{text-align:center}
+#welcome .creation-divider{display:flex;align-items:center;gap:12px;margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:#d8c9a3}
+#welcome .creation-divider span{font:400 21px/1 var(--display,var(--serif));letter-spacing:0;color:#ead08d}
+#welcome .creation-divider i{flex:1;height:1px;background:linear-gradient(90deg,#d6c69966,transparent)}
+#welcome .creation-divider span{color:#ead08d}
+#welcome .creation-step-copy{margin:0;color:#c8d3d6;font:400 19px/1.55 var(--serif)}
+#welcome .form-grid{width:100%;grid-template-columns:118px minmax(0,1fr) 44px;gap:16px 10px;margin:10px 0}
+#welcome .form-grid label{align-self:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cbbd97}
+#welcome .create-right .field,#welcome .create-right .field:not(input){min-height:54px;border-radius:3px;background:#06080bcc;font-size:17px;color:#fbf4df;caret-color:#e8c268}
+#welcome .create-right .field:focus-visible{border-color:#c9a24e;box-shadow:0 0 0 3px #c9a24e33;outline:none}
+#welcome .create-right .dice{border:1px solid #6b5a34;border-radius:3px;background:#0d1420d9}
+#welcome .create-right .dice:hover{border-color:#e8c268;background:#16202e}
+#welcome .create-right .dice:active{transform:translateY(1px)}
+#welcome .create-right .dice{min-width:40px;width:40px;height:44px;min-height:44px}
+#welcome .creation-shop-trigger{margin-top:auto;padding:14px 0;min-height:64px;gap:8px}
+#welcome .creation-shop-title{font-size:13px}
+#welcome .creation-shop-step{display:none}
+#welcome .points{margin:0;padding:13px 16px;border:1px solid;border-radius:3px;text-align:center;font-size:15px;font-weight:700;line-height:1.6}
+#welcome #pointsValue.points-pending{border-color:#8a6d3b;background:#241a0d99;color:#f0d195}
+#welcome #pointsValue.points-complete{border-color:#3f7d5a;background:#0e2419a6;color:#a9dfb2}
+#welcome .stat-grid{display:grid;gap:8px}
+#welcome .stat-row{grid-template-columns:minmax(90px,1fr) 30px 48px 48px 26px;min-height:56px;gap:8px;padding:0 2px;border:0;border-bottom:1px solid #b8bdba30;background:none}
+#welcome .stat-name{font-size:14px}
+#welcome .stat-pm{width:48px;height:48px;min-height:48px;border-color:#4a3d24;background:#0d1420d9;transition:border-color .15s ease,transform .1s ease}
+#welcome .stat-pm:not(:disabled):hover{border-color:#e8c268}
+#welcome .stat-pm:not(:disabled):active{transform:translateY(1px)}
+#welcome .stat-row b{font-variant-numeric:tabular-nums}
+#welcome .cs-step #statHint{font-size:12px;line-height:1.6;color:#c2cbd0;min-height:3em}
+#welcome .account-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid #d6c69933;font-size:12px;color:#a5a99f}
+#welcome #accountLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#welcome #switchAccount{flex:none;min-height:44px;padding:6px 10px;border:0;background:none;color:#e8c268;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#welcome .cs-step .create-actions{position:absolute;left:calc(38px + 184px);bottom:2px;z-index:3;display:flex;flex-direction:row;align-items:flex-end;margin:0;padding:0;background:none}
+#welcome .cs-step .create-actions .btn-wide{width:220px;align-self:flex-start}
+#welcome .create-actions .btn-gold,#welcome .create-actions .btn-gold:not(:disabled):hover{background:none;box-shadow:none;border-color:transparent;color:#3b2a0c}
+#welcome .create-actions .btn-gold{font:400 19px/1.2 var(--display,var(--serif))}
+#welcome .create-actions .btn-gold:disabled{border-image-source:url('../media/assets/ui/kit/btn_gold_off.webp');color:#8a7a5c;opacity:.75;text-shadow:none}
 
-/* Nút gửi bám đáy trang thiên phú. */
-.welcome.cs-slides .cs-step .create-actions{position:sticky;bottom:-14px;margin:auto -20px -14px;padding:12px 20px 14px;z-index:2;
-  background:linear-gradient(#0e111600,#0e1116 28%)}
-
-.welcome.cs-slides .cs-nav{display:grid;grid-template-columns:minmax(92px,1fr) auto minmax(92px,1fr);align-items:center;gap:8px;position:absolute;z-index:4;left:0;right:0;bottom:0;
-  height:var(--cs-nav);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:#0b0d12f2;border-top:1px solid #c5c49a33;box-sizing:border-box}
-.cs-nav button{font:inherit}
-.cs-back,.cs-next{min-height:44px;border-radius:3px;border:1px solid #c5ad7766;background:#171b24;color:#f1e6c8;font-size:14px;font-weight:650;padding:0 12px;cursor:pointer}
-.cs-back{justify-self:start}
-.cs-next{justify-self:end;background:linear-gradient(180deg,#d9bd84,#b8964f);border-color:#fae6bd80;color:#201808;grid-column:3}
-.cs-back[hidden],.cs-next[hidden]{display:block;visibility:hidden}
-.cs-dots{grid-column:2;display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.cs-dots button{width:26px;height:44px;border:0;background:none;padding:0;position:relative;cursor:pointer}
-.cs-dots button::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:99px;background:#5a5f6e;transition:width .35s,background .35s,margin .35s}
-.cs-dots .on button::after{width:22px;margin-left:-11px;background:#d9bd84}
-
-@media(max-height:520px) and (orientation:landscape){
-  .welcome.cs-slides{--cs-nav:calc(50px + env(safe-area-inset-bottom,0px))}
-  .welcome.cs-slides .cs-step{padding-top:52px}
-  .welcome.cs-slides .create-heading{padding:8px 20px 6px}
-  .welcome.cs-slides .create-heading .eyebrow{display:none}
-  .welcome.cs-slides .create-heading h1{font-size:18px;margin:0}
-  .welcome.cs-slides .cs-nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
-  .cs-back,.cs-next{min-height:38px}
-  .welcome.cs-slides .create-left .journey-features,.welcome.cs-slides .create-left .story{display:none}
-  .welcome.cs-slides .create-left .scene-copy{padding-top:12px}
+@media(orientation:portrait){
+  #welcome .welcome-veil{background:linear-gradient(90deg,#09182730,transparent 50%,#09182740),linear-gradient(0deg,#0817259c,transparent 27%,transparent 75%,#08121e38)}
 }
-@media(prefers-reduced-motion:reduce){.welcome.cs-slides .create-left,.welcome.cs-slides .cs-step,.welcome.cs-slides .create-heading,.cs-dots button::after{transition:none}}
-body.device-reduced-motion .welcome.cs-slides .create-left,body.device-reduced-motion .welcome.cs-slides .cs-step{transition:none}
+@media(max-width:760px){
+  #welcome.cs-slides{--cs-nav:calc(84px + env(safe-area-inset-bottom,0px))}
+  #welcome .create-heading{top:max(24px,env(safe-area-inset-top,0px));left:22px;right:22px}
+  #welcome .create-heading .eyebrow{font-size:10px;letter-spacing:.12em}
+  #welcome .create-screen[data-step="1"] .create-heading h1{font-size:18px;margin-top:7px}
+  #welcome .create-heading h1{font-size:29px}
+  #welcome .create-art{inset:19% 13% 24%;}
+  #welcome .creation-paths{top:15%;left:5%;width:39%}
+  #welcome .path-grid{gap:10px;margin-bottom:20px;white-space:nowrap}
+  #welcome .path-card{min-height:40px;padding:4px 0 6px}
+  #welcome .path-card b{font:400 17px/1.3 var(--serif)}
+  #welcome .branch-options,#welcome .branch-picker[data-path="the"] .branch-options{gap:14px}
+  #welcome .branch-choice{max-width:115px;min-height:48px;font-size:25px;padding-right:0;text-wrap:balance}
+  #welcome .branch-picker[data-path="the"] .branch-choice{font-size:21px;line-height:1.1}
+  #welcome .branch-choice[aria-checked="true"]{transform:translateX(3px)}
+  #welcome .creation-path-info{top:14%;right:4%;width:30%;max-width:145px}
+  #welcome .creation-path-name{font-size:10px;letter-spacing:.08em;margin-bottom:6px}
+  #welcome .creation-branch-name{font-size:35px;line-height:1.12;margin-bottom:12px}
+  #welcome .creation-path-info #pathHint{font-size:12px;line-height:1.7}
+  #welcome .creation-gender{bottom:calc(var(--cs-nav) + 16px);width:300px;max-width:79%;height:72px}
+  #welcome .creation-gender .seg{padding-left:64px;padding-right:12px}
+  #welcome .creation-gender-img{width:76px;height:84px;left:2px}
+  #welcome .creation-gender-name{font-size:11px}
+  #welcome .cs-nav{grid-template-columns:auto auto 1fr;padding:4px 18px calc(24px + env(safe-area-inset-bottom,0px));column-gap:10px}
+  #welcome .cs-next{width:190px;font-size:19px}
+  #welcome .cs-back{font-size:12px;padding:8px 4px;justify-self:start}
+  #welcome .cs-step:not(.creation-select){inset:88px 10px 8px;padding:24px 20px calc(var(--cs-nav) + 16px);gap:16px;border-width:14px;border-image-width:14px}
+  #welcome .cs-step .create-actions{left:calc(20px + 160px);bottom:0}
+  #welcome .cs-step .create-actions .btn-wide{width:190px}
+  #welcome .branch-choice:nth-of-type(1){--arc-x:0px;--arc-r:-4deg}
+  #welcome .branch-choice:nth-of-type(2){--arc-x:12px;--arc-r:-2deg}
+  #welcome .branch-choice:nth-of-type(3){--arc-x:20px;--arc-r:0deg}
+  #welcome .branch-choice:nth-of-type(4){--arc-x:12px;--arc-r:2deg}
+  #welcome .branch-choice:nth-of-type(5){--arc-x:0px;--arc-r:4deg}
+  #welcome .branch-choice:nth-of-type(6){--arc-x:-6px;--arc-r:5deg}
+  #welcome .creation-paths::before{display:none}
+  #welcome .cs-back{width:150px}
+  #welcome .form-grid{grid-template-columns:80px minmax(0,1fr) 40px;gap:10px 4px}
+  #welcome .creation-shop-trigger{flex-wrap:wrap}
+  #welcome .creation-shop-title{font-size:12px}
+}
+@media(max-width:380px){
+  #welcome .branch-choice{font-size:22px}
+  #welcome .creation-branch-name{font-size:31px}
+  #welcome .creation-path-info #pathHint{font-size:11px}
+  #welcome .creation-gender-name{display:none}
+}
+@media(max-height:620px) and (orientation:portrait){
+  #welcome.cs-slides{--cs-nav:76px}
+  #welcome .create-art{top:18%;bottom:28%}
+  #welcome .creation-paths{top:16%}
+  #welcome .path-grid{margin-bottom:8px}
+  #welcome .branch-options,#welcome .branch-picker[data-path="the"] .branch-options{gap:3px}
+  #welcome .creation-gender{bottom:calc(var(--cs-nav) + 4px);height:60px}
+  #welcome .creation-gender-img{height:70px}
+  #welcome .cs-nav{grid-template-rows:48px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #welcome.cs-slides{--cs-nav:66px}
+  #welcome .create-heading{top:14px;left:24px}
+  #welcome .create-heading h1{font-size:23px}
+  #welcome .create-heading .eyebrow{display:none}
+  #welcome .creation-paths{top:20%;left:5%;width:155px}
+  #welcome .path-grid{margin-bottom:7px;gap:15px}
+  #welcome .path-card b{font-size:19px}
+  #welcome .branch-options,#welcome .branch-picker[data-path="the"] .branch-options{gap:0}
+  #welcome .branch-choice{min-height:40px;font-size:22px;padding:2px 0}
+  #welcome .creation-path-info{top:16%;right:5%;width:165px;max-width:none}
+  #welcome .creation-branch-name{font-size:34px;margin-bottom:8px}
+  #welcome .creation-path-info #pathHint{font-size:12px;line-height:1.5}
+  #welcome .create-art{inset:7% 30% 22%}
+  #welcome .creation-gender{left:auto;right:4%;bottom:calc(var(--cs-nav) + 6px);transform:none;width:220px;height:55px}
+  #welcome .creation-gender .seg{min-height:44px;padding:0 8px 0 52px}
+  #welcome .creation-gender-img{width:62px;height:64px}
+  #welcome .creation-gender-name{display:none}
+  #welcome .cs-nav{grid-template-rows:44px;padding:0 18px calc(20px + env(safe-area-inset-bottom,0px))}
+  #welcome .cs-next{min-height:44px}
+  #welcome .cs-step:not(.creation-select){inset:46px 12px 6px;padding:18px 28px calc(var(--cs-nav) + 14px);gap:10px;border-width:14px;border-image-width:14px}
+  #welcome .cs-step .create-actions{left:calc(28px + 182px);bottom:0}
+}
+@media(prefers-reduced-motion:reduce){#welcome :is(.cs-step,.create-art,.branch-choice,.seg,.cs-step){transition:none}}
+body.device-reduced-motion #welcome :is(.cs-step,.create-art,.branch-choice,.seg){transition:none}
 
-/* Ảnh minh họa đạo thân (tranh nhánh tu theo giới tính) ở đầu trang chọn đạo thân và đạo lộ; chỉ có ở chế độ trượt. */
-.cs-art{display:none}
-.welcome.cs-slides .cs-art{display:block;flex:0 0 auto;margin:0 -20px -6px;height:clamp(190px,36dvh,340px);position:relative;pointer-events:none;
-  -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.welcome.cs-slides .cs-art-img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 18px #000a)}
-@media(max-height:620px){.welcome.cs-slides .cs-art{height:clamp(140px,30dvh,200px)}}
-@media(max-height:520px) and (orientation:landscape){.welcome.cs-slides .cs-art{display:none}}
+/* Màn hình thấp: panel vẫn chứa nút trong khung nhưng nội dung gọn lại để không tràn. */
+@media(max-height:720px){
+  #welcome .cs-step:not(.creation-select){inset:80px 14px 8px;padding:22px 30px calc(var(--cs-nav) + 16px);gap:12px}
+  #welcome .cs-step .create-actions{left:calc(30px + 182px);bottom:1px}
+  #welcome .creation-shop-trigger{margin-top:10px;min-height:52px}
+  #welcome .form-grid{gap:8px 8px;margin:2px 0}
+  #welcome .create-right .field,#welcome .create-right .field:not(input){min-height:44px}
+  #welcome .stat-row{min-height:44px}
+}
+@media(max-height:720px){
+  #welcome.cs-slides{--cs-nav:76px}
+  #welcome .cs-nav{grid-template-rows:48px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  #welcome .cs-step:not(.creation-select){inset:64px 14px 8px;padding:18px 26px calc(var(--cs-nav) + 18px);gap:8px}
+  #welcome .cs-step .create-actions{left:calc(26px + 182px);bottom:1px}
+  #welcome .points{padding:7px 12px}
+  #welcome .stat-row{min-height:38px}
+  #welcome .cs-step #statHint{min-height:0}
+  #welcome .account-switch{margin-top:10px;padding-top:10px}
+}
