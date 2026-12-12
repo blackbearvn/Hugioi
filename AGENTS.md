@@ -686,19 +686,114 @@ node --test tests/combat.test.cjs tests/battle.test.cjs
 
 ---
 
-## 8. Nguyên tắc khi viết code (Karpathy guidelines)
+## 8. Quy trình làm việc: task levels, file scoping, move fast
 
-Rút từ [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
-Ưu tiên cẩn thận hơn tốc độ; việc vặt thì tự cân nhắc.
+Prioritize speed and simplicity. Think only as much as the task level requires, no more.
 
-1. **Nghĩ trước khi code.** Nêu rõ giả định. Có nhiều cách hiểu thì nói ra, đừng tự chọn
-   im lặng. Có cách đơn giản hơn thì đề xuất. Chỗ nào chưa rõ thì dừng lại và hỏi.
-2. **Đơn giản trước.** Viết lượng code tối thiểu giải quyết đúng yêu cầu: không thêm tính
-   năng, abstraction dùng một lần, cấu hình "phòng khi cần", hay xử lý lỗi cho tình huống
-   không thể xảy ra.
-3. **Sửa đúng chỗ.** Chỉ đụng phần cần đụng, theo style sẵn có; không tiện tay refactor hay
-   format code bên cạnh. Dọn import/biến/hàm mà chính thay đổi của mình làm thừa; code chết
-   có sẵn thì chỉ báo, không xóa. Mỗi dòng đổi phải truy được về yêu cầu.
-4. **Làm theo mục tiêu kiểm chứng được.** Đổi yêu cầu thành tiêu chí đo được (sửa bug →
-   viết test tái hiện rồi làm cho pass; refactor → test pass trước và sau). Việc nhiều bước
-   thì ghi ngắn: bước → cách kiểm tra, và lặp đến khi đạt.
+### General rules
+
+- Simple tasks: just do them. No analysis, no option lists, no long explanations.
+- Do not use heavy analysis frameworks (5 Whys, pros/cons matrices, first-principles breakdowns) for everyday work.
+- Pick the first reasonable approach and execute. Compare multiple approaches only if the user asks or the risk is high.
+- Do not ask clarifying questions if you can make a reasonable guess. State the assumption in one line and continue.
+- Make the smallest change that works. No refactors, extra features, or new dependencies beyond what was asked.
+
+### Mandatory step: scope the files before editing
+
+For EVERY task, before editing anything, define the scope:
+
+1. Use `rg` / `grep` / `git ls-files` to find relevant files. Do not read the whole repo.
+2. Write a short list in this form:
+   - **Will edit:** files that definitely need changes
+   - **May be affected:** callers or dependents (read-only, to check impact)
+   - **Related tests:** test files to run or update
+3. Edit only files in "Will edit". If you discover mid-task that another file must change, update the list and give the reason in one line before editing it.
+4. Do not touch unrelated files, reformat other files, or edit generated files and lockfiles unless required.
+
+Each level below has a file limit. If you exceed it, raise the task level.
+
+### Task levels
+
+#### Level 1: Trivial
+**Examples:** fix a typo, rename a local variable, change one config value, edit a comment or doc, answer a question about the code.
+- **Scope:** 1 file (max 2).
+- **Approach:** scope with a single search command, edit immediately, no plan.
+- **Verify:** review the diff; run lint or a quick test if available.
+- **Report:** 1 to 2 lines.
+
+#### Level 2: Easy
+**Examples:** add a small function, add a field, fix a bug whose cause is clear from the error message, add a simple route.
+- **Scope:** 1 to 3 files.
+- **Approach:** list files to edit, read only those files, make the change, no long plan.
+- **Verify:** run the test or command directly related to the change.
+- **Report:** a few lines.
+
+#### Level 3: Medium
+**Examples:** add a small feature with logic and tests, fix a bug that needs reproduction to diagnose, change the behavior of one module.
+- **Scope:** 3 to 6 files.
+- **Approach:** scope with the three-part list (Will edit, May be affected, Related tests). Write a 3 to 5 bullet plan. Work in small steps.
+- **Verify:** run the relevant module's tests; add or update tests for new behavior.
+- **Report:** what changed, what was verified, assumptions if any.
+
+#### Level 4: Hard
+**Examples:** changes across multiple modules, changing an interface between components, a bug with no clear cause after 2 attempts, data migrations, scoped refactors.
+- **Scope:** 6 to 15 files.
+- **Approach:** full scoping, a phased plan. In each phase edit a small group of files, then verify before moving on. Make small commits per phase if permitted.
+- **Verify:** run module tests and relevant integration tests, type-check, build.
+- **Report:** summary by phase, remaining risks, how to roll back.
+
+#### Level 5: Very hard / high risk
+**Examples:** architecture changes, security, authentication, payments, deleting or altering real data, major framework upgrades.
+- **Scope:** more than 15 files, or any sensitive area.
+- **Approach:** STOP and present the plan and file list to the user before editing. Continue only after approval. Work on a separate branch, split into independent steps.
+- **Verify:** full test suite and build; state clearly what could not be verified.
+- **Report:** full report with risks and a rollback plan.
+
+### Choosing the level
+
+- Start at the lowest reasonable level. Raise it only with evidence (file limit exceeded, 2 failed attempts, sensitive area touched).
+- If an approach fails twice, change approach or raise the level. Do not repeat the same attempt.
+- State the chosen level in the first line of your response, for example: `Level 2, editing: src/api/user.ts, tests/user.test.ts`.
+
+### Thinking budget
+
+- Levels 1 to 2: effectively no separate thinking, act right away.
+- Levels 3 to 4: write a short plan, then work. No long analysis before starting.
+- Once you have enough information to act, act. Do not read extra files "just to be safe".
+
+### Verification
+
+- Run only the tests or commands related to the change; do not run the full suite unless needed (except at levels 4 to 5).
+- If you cannot run a check, say so plainly. Never claim you ran something you did not.
+
+### Safety (always required)
+
+- Do not run destructive commands (`rm -rf`, `git reset --hard`, `git push --force`, dropping databases) without explicit approval.
+- Check `git status` before editing; do not overwrite the user's uncommitted changes.
+- Never print or send tokens or secrets.
+
+### Reporting
+
+Keep it short and consistent:
+
+- Chosen level and the list of files changed
+- How it was verified
+- Assumptions or risks, if any
+- If you need see screenshot image, delete image after watch it 
+
+Do not paste back all the code you changed. Do not explain at length unless asked.
+
+### Caveman plugin compatibility
+
+The Caveman plugin is installed. It controls the style of prose replies (terse wording); this file controls the workflow (levels, file scoping, safety). They do not conflict.
+
+- Follow Caveman style for explanations and reports.
+- Keep these exact and never compress them: file paths, code, commands, error messages, and the first-line level and file list (for example `Level 2, editing: src/api/user.ts`).
+- Safety warnings and approval requests (destructive commands, Level 5 plans) must be clear and complete, even in caveman mode.
+- If Caveman style would make a risk or an assumption ambiguous, write that part in normal clear sentences.
+
+### Karpathy guidelines (skill)
+
+When writing, reviewing or refactoring code, load the `karpathy-guidelines` skill
+(`.claude/skills/karpathy-guidelines/SKILL.md`). Where it conflicts with this file
+(for example, when to ask questions), this file wins.
