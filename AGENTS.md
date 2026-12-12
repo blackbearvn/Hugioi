@@ -683,3 +683,22 @@ head -5 <file>                        # header tự khai nguồn sinh/lệnh ch�
 # Chạy đúng một nhóm test
 node --test tests/combat.test.cjs tests/battle.test.cjs
 ```
+
+---
+
+## 8. Nguyên tắc khi viết code (Karpathy guidelines)
+
+Rút từ [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+Ưu tiên cẩn thận hơn tốc độ; việc vặt thì tự cân nhắc.
+
+1. **Nghĩ trước khi code.** Nêu rõ giả định. Có nhiều cách hiểu thì nói ra, đừng tự chọn
+   im lặng. Có cách đơn giản hơn thì đề xuất. Chỗ nào chưa rõ thì dừng lại và hỏi.
+2. **Đơn giản trước.** Viết lượng code tối thiểu giải quyết đúng yêu cầu: không thêm tính
+   năng, abstraction dùng một lần, cấu hình "phòng khi cần", hay xử lý lỗi cho tình huống
+   không thể xảy ra.
+3. **Sửa đúng chỗ.** Chỉ đụng phần cần đụng, theo style sẵn có; không tiện tay refactor hay
+   format code bên cạnh. Dọn import/biến/hàm mà chính thay đổi của mình làm thừa; code chết
+   có sẵn thì chỉ báo, không xóa. Mỗi dòng đổi phải truy được về yêu cầu.
+4. **Làm theo mục tiêu kiểm chứng được.** Đổi yêu cầu thành tiêu chí đo được (sửa bug →
+   viết test tái hiện rồi làm cho pass; refactor → test pass trước và sau). Việc nhiều bước
+   thì ghi ngắn: bước → cách kiểm tra, và lặp đến khi đạt.
